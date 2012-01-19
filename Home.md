@@ -1,1 +1,1 @@
-Welcome to the grbl wiki!
+Welcome to the grbl wiki! Please feel free to modify these pages to keep grbl up-to-date! 

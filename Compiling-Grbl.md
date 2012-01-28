@@ -4,7 +4,7 @@ _This wiki is intended to provide various instructions on how to compile grbl. O
 _Last updated: 2012-01-20_.
 _Tested on OS X 10.7, 10.4 and the Arduino IDE r22,v1.0_
 
-Thanks to the great people working on the Arduino IDE, just about everything you need to compile grbl is included in their [software](http://arduino.cc/en/Main/Software) package. (NOTE: You may or may not need the _**free**_ [Mac OS X Developer Tools](http://developer.apple.com/xcode/). Not sure, since I've always had them installed. Only install this if the following instructions do not work.)
+Thanks to the great people working on the Arduino IDE, just about everything you need to compile grbl is included in their [software](http://arduino.cc/en/Main/Software) package. 
 
 The trickiest part is setting up the environment path for the compilers included in the Arduino software. To do this, you'll need to first locate where they are. Depending on where you place your Arduino.app software, this will usually be located in: _/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/avr/bin_
 

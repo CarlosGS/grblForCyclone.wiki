@@ -21,8 +21,26 @@ Press _Crtl-X_ to exit and select _Yes_ to save the file. Now you have added the
 
  
 # For Windows:   
-_To be done_
+You can use the Arduino platform as well since it comes with "win-avr" avrgcc. 
 
+
+You must add the paths the the executable's like make.exe and avrdude.exe to windows environment variables.  Right click my computer on the start menu and click Properties. Go to the Advanced tab and on the bottom there will be a button that says environment variables. Under system variables there will be a Variable with the name "Path". Click edit and add the paths to the executable's eg, C:\arduino-00xx\hardware\tools\avr\bin;C:\arduino-00xx\hardware\tools\avr\avr\bin;C:\arduino-00xx\hardware\tools\avr\utils\bin  
+Do not erase your previous paths just add the new ones. Once this is done you can compile the source.  
+
+Click start, in the run box, type cmd  or find the command prompt, usually in start -> programs -> accessories.
+Change your path to thr grbl path.
+
+cd  C:\gbrlpath
+
+type 
+
+make clean            press enter   
+
+make                 press enter
+
+if all goes well grbl.hex should be created
+
+Ruby is optional, but if you don't edit the Makefile you will need to download ruby and in the installation settings add the path to environment variables again. Then you can compile the full source with flash calculation. If you dont want to install ruby, edit the Makefile  everything after ruby (on line 84 only).
 
 # Other references:
 

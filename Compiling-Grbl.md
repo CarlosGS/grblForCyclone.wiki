@@ -1,28 +1,26 @@
 _This wiki is intended to provide various instructions on how to compile grbl. Once compiled, you should have a brand new .hex file to flash to your Arduino. Please feel free to contribute more up-to-date or alternative methods._
 
 # For Mac OS X: 
-_Last updated: 2012-01-28_.
-_Tested on OS X 10.7, 10.4 and the Arduino IDE r22,v1.0_
+_Last updated: 2012-01-29 by chamnit. (Tested on OS X 10.7, 10.6, 10.4 and the Arduino IDE r22,v1.0)_
 
 Thanks to the great people working on the Arduino IDE, just about everything you need to compile grbl is included in their [software](http://arduino.cc/en/Main/Software) package. 
 
-The trickiest part is setting up the environment path for the compilers included in the Arduino software. To do this, you'll need to first locate where they are. Depending on where you place your Arduino.app software, this will usually be located in: _/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/avr/bin_
+The trickiest part is setting up the environment path for the compilers included in the Arduino software. To do this, you'll need to first locate where they are. Depending on where you place your Arduino.app software, this will usually be located in _/Applications/Arduino.app_ for most people. The complete path is then: `/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/avr/bin`
 
 **To add the compiler path:** Open the Terminal.app in /Applications/Utilities. 
 
-Then type: _nano ~/.bashrc_ to edit your shell config file.  
+Then type: `nano ~/.bashrc` to edit your shell config file.  
 
-Now add this line at the end of the file: _export PATH=$PATH:/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/avr/bin_ or whatever your path happens to be.
+Now add this line at the end of the file: `export PATH=$PATH:/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/avr/bin` or whatever your path happens to be.
 
 Press _Crtl-X_ to exit and select _Yes_ to save the file. Now you have added the compiler path. You will need to close the current working window and re-open a new one for the path to be loaded correctly.
 
-**To compile:** Once your paths are setup, all you will need to do is go to your grbl directory and type _make_. (Type _make clean_ to clear all old compilation files.) This should call _avr-gcc_, begin compiling grbl, and create a brand new firmware file called _grbl.hex_ that may then be flashed to your Arduino.
+**To compile:** Once your paths are setup, all you will need to do is go to your grbl directory and type `make`. (To clear all of the old compilation files from a previous build, type `make clean` first.) This should call _avr-gcc_, begin compiling grbl, and create a brand new firmware file called _grbl.hex_ that may then be flashed to your Arduino.
 
 
  
-# For Windows:   
-_Tested on Win Xp and the Arduino IDE r23_
-
+# For Windows:
+_Last updated: 2012-01-28 by txjammer. (Tested on Win Xp and the Arduino IDE r23)_
 
 You can use the Arduino platform as well since it comes with "win-avr" avrgcc. 
 
@@ -33,17 +31,19 @@ Click start, in the run box, type cmd  or find the command prompt, usually in st
 
 Change your path to the grbl path.
 
-cd  C:\gbrlpath
+`cd  C:\gbrlpath`
 
 type 
 
-make clean            press enter   
+`make clean`
+`make grbl.hex`
 
-make grbl.hex         press enter
-
-if all goes well grbl.hex should be created and you can upload to your atmega328p using avrdude.
+If all goes well grbl.hex should be created and you can upload to your atmega328p using avrdude.
 
 **Ruby is optional**, __but if you don't edit the Makefile you will need to download ruby__ and in the installation settings add the path to environment variables again. Then you can compile the full source with flash calculation. If you don't want to install ruby, edit the Makefile  everything after ruby (on line 84 only).
+
+# For Linux:
+_Last updated: To Do_
 
 # Other references:
 

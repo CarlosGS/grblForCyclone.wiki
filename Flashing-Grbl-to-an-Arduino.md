@@ -86,7 +86,7 @@ The part that says ttyACM0 is _my_ Arduino, you're Arduino should be similarly n
 Note that the only change between the two versions is the change from `-cstk500v1` and `-carduino`; the _stk500v1_ programmer to the _arduino_ programmer. This programmer flag was updated in the v1.0 IDE. If all goes according to plan, you should see three sequential progress bars of reading, writing, and verifying and you're good to go! 
 
 ### Additional Linux Resources:
-* **[An easy linux flashing script by Atrixium](http://dl.dropbox.com/u/54312401/grblflash)**
+* **[An easy linux flashing script by Atrixium](http://dl.dropbox.com/u/54312401/grbl/grblflash)**
 
 
 # Other General References for Flashing Grbl:

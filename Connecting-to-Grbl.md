@@ -21,3 +21,4 @@ _Last Updated: To be done._
 
 # Other Resources:
 * **[DANK](http://dank.bengler.no/-/page/show/5473_connectinggrbl)** Last updated 2/2011.
+* **[GRBL Pinout](http://github.com/grbl/grbl/wiki/GRBL-Pinout)**

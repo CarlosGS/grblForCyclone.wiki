@@ -1,7 +1,7 @@
 _This wiki is intended to provide various instructions on how to connect to grbl in various ways. Please feel free to contribute more up-to-date or alternative methods._
 
 # Method One: EasyDriver V4.4
-_Last Updated: 2012-01-29 by Atrixium._
+_Last Updated: 2012-01-29 by aldenhart._
 
 This is a fairly straightforward interface for a 3 axis machine.  
 
@@ -18,7 +18,8 @@ The 'Dir' pin for the X,Y and Z axes is attached to digital pins 5, 6 and 7 resp
 
 # Method Two:
 [grblshield](http://www.synthetos.com/wiki/index.php?title=Projects:grblShield) - plugs on to arduino for 3 axes of motor control - up to 2.5 amps per winding
-![grblshield v2](http://www.flickr.com/photos/rileyporter/6251974637/sizes/z/in/photostream)
+![grblshield v2](http://dl.dropbox.com/u/45988398/6251974637_3aea9c2e08_z.jpg)
+
 _Last Updated: To be done._  
 
 # Other Resources:

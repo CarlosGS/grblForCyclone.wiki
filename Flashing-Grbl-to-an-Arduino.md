@@ -1,11 +1,4 @@
-_This wiki is intended to provide various instructions on how to flash grbl to an Arduino. Please feel free to contribute more up-to-date or alternative methods._
-
-# General Information:  
-_Last Updated: 2012-01-30 by Atrixium._  
-
-#### Does grbl overwrite the Arduino bootloader?  
-No, grbl fits on the ATmega328P without having to overwrite the bootloader; you will still be able to upload Arduino sketches after flashing without having to re-burn the bootloader.  
-  
+_This wiki is intended to provide various instructions on how to flash grbl to an Arduino. Please feel free to contribute more up-to-date or alternative methods._  
 
 # For Mac OS X: 
 _Last updated: 2012-01-20 by chamnit. (Tested on OS X 10.7, 10.6, and 10.4 and the Arduino Uno and IDE v1.0/r22)_

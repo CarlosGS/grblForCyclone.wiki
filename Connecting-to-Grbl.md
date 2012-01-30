@@ -16,7 +16,9 @@ The 'Dir' pin for the X,Y and Z axes is attached to digital pins 5, 6 and 7 resp
 [Fritzing File](http://dl.dropbox.com/u/54312401/grbl/GRBL%20EasyDriver.fz)  
 [EasyDriver Website](http://www.schmalzhaus.com/EasyDriver/)  
 
-# Method Two: 
+# Method Two:
+[grblshield](http://www.synthetos.com/wiki/index.php?title=Projects:grblShield) - plugs on to arduino for 3 axes of motor control - up to 2.5 amps per winding
+![grblshield v2](http://www.flickr.com/photos/rileyporter/6251974637/sizes/z/in/photostream)
 _Last Updated: To be done._  
 
 # Other Resources:

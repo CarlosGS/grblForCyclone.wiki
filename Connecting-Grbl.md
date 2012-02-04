@@ -26,7 +26,7 @@ _Last Updated: 2012-01-29 by aldenhart._
 ***
 
 # Method Three: stepper shield
-_Last Updated:
+_Last Updated: 2012-02-03 by edwardrford._
 
 [buildlog.net arduino stepper shield](http://www.buildlog.net/blog/2011/08/stepper-driver-arduino-shield/) - pololu driver carrier arduino shield for 3 axes of motor control. Replaceable drivers in case of damage.
 ![stepper shield](http://buildlog.net/cnc_laser/store/images/stepper_shield.JPG)

@@ -21,8 +21,19 @@ _Last Updated: 2012-01-29 by aldenhart._
 
 [grblshield](http://www.synthetos.com/wiki/index.php?title=Projects:grblShield) - plugs on to arduino for 3 axes of motor control - up to 2.5 amps per winding
 ![grblshield v2](http://dl.dropbox.com/u/45988398/6251974637_3aea9c2e08_z.jpg)
- 
 
-# Other Resources:
+
+***
+
+# Method Three: stepper shield
+_Last Updated:
+
+[buildlog.net arduino stepper shield](http://www.buildlog.net/blog/2011/08/stepper-driver-arduino-shield/) - pololu driver carrier arduino shield for 3 axes of motor control. Replaceable drivers in case of damage.
+![stepper shield](http://buildlog.net/cnc_laser/store/images/stepper_shield.JPG)
+[user guide](http://www.buildlog.net/cnc_laser/erp/get_doc.php?docNumber=A40008)
+
+***
+
+## Other Resources:
 * **[DANK](http://dank.bengler.no/-/page/show/5473_connectinggrbl)** Last updated 2/2011.
 * **[GRBL Pinout](http://github.com/grbl/grbl/wiki/GRBL-Pinout)**

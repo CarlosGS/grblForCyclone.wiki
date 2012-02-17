@@ -26,4 +26,6 @@ _Last updated: 2012-01-31 by Atrixium. (Tested on Linux Mint 9 (Ubuntu 10.04))_
 _Last updated: To be done._  
 
 ### For Windows:  
-_Last updated: To be done._  
+
+CNCinfusion - currently under development in C#   https://github.com/nm156/CNCInfusion
+_Last updated: Feb 16 2012 by nm156_  

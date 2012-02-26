@@ -17,8 +17,6 @@ The G-code interpreter implements a subset of the NIST rs274/ngc standard and is
 
 * Supported G-Codes on **v0.7 master**: Linear Motions (G0,G1), Arc Motions (G2,G3), Dwell (G4), Plane Selection (G17,G18,G19), Units (G20,G21), Homing* (G28,G30), Distance Modes (G90,G91), Feedrate Modes (G93,G94), Coordinate Offset (G92), Spindle Control (M3,M4,M5), and Others (G53,G80).
 
-* Additional _New_ G-Codes on **v0.8 edge**: Coordinate System Select (G54+), Set Coordinate System Data (G10), Coordinate Offset Disable (G92.1), and Program Stop (M0,M1,M2,M30).
-
 Most configuration options can be set at runtime and is saved in eeprom between sessions and even retained between different versions of Grbl as you upgrade the firmware.
 
 ###Acceleration management
@@ -30,6 +28,19 @@ The most requested feature that we really wanted to have was a nice and advanced
 We have limited g-code-support by design. Grbl supports all the common operations encountered in output from CAM-tools, but leave some human g-coders frustrated. No variables, no tool offsets, no functions, no canned cycles, no arithmetic and no control structures. Just the basic machine operations and capabilities. We have yet to find a CAM-generated file that failed to run, though.
 
 _Grbl is licenced under the GNU General Public License and developed by Simen Svale Skogsrud and Sungeun K. Jeon._
+
+## Development
+
+Grbl is under-going heavy development and new features are being added all the time. The current development branch is called [**v0.8 edge**](https://github.com/grbl/grbl/tree/edge), and these firmware builds are available for testing on the Downloads page. Please report any bugs to administrators to help make Grbl rock-solid!
+
+Here's a short list of new features that are available or will soon be available on the new version:
+
+* Additional _New_ G-Codes: Coordinate System Select (G54+), Set Coordinate System Data (G10), Coordinate Offset Disable (G92.1), and Program Stop (M0,M1,M2,M30).
+* Multi-Tasking Run-time Commands: Feed Hold with Controlled Deceleration for No Loss of Location, Resume After Feed Hold, Reset, and Status Reporting.
+* Robust G-Code Parser with Error Checking Feedback.
+* _In Development_: Jogging, Advanced and Complete Status Reports, Run-time Settings, and Improved Homing Cycles.
+
+**[Development Path and Future Needs](https://github.com/grbl/grbl/wiki/Development-Path-and-Future-Needs)**
 
 ## Help
 * **[F.A.Q.](https://github.com/grbl/grbl/wiki/Frequently-Asked-Questions)**
@@ -47,7 +58,3 @@ _Grbl is licenced under the GNU General Public License and developed by Simen Sv
 * **[Using Grbl](https://github.com/grbl/grbl/wiki/Using-Grbl)**
 
 * **[G-Code Examples](https://github.com/grbl/grbl/wiki/G-Code-Examples)**
-
-## Development Path
-
-* **[Development Path and Future Needs](https://github.com/grbl/grbl/wiki/Development-Path-and-Future-Needs)**

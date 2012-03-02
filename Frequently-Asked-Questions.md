@@ -4,7 +4,7 @@ _Please feel free to contribute more up-to-date answers or questions!_
 ## Compiling Grbl
 
 ## Dowloading HEX File GRBL
-The GRPL Pre assemble HEX Files for various Atmel are at the front page under download
+The GRPL Pre assemble HEX Files for various Atmel are at the front page under [DOWNLOAD](https://github.com/grbl/grbl/downloads)
 
 ## Flashing Grbl
 

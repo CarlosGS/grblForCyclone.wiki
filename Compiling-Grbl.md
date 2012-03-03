@@ -43,7 +43,7 @@ If all goes well grbl.hex should be created and you can upload to your atmega328
 **Ruby is optional**, __but if you don't edit the Makefile you will need to download ruby__ and in the installation settings add the path to environment variables again. Then you can compile the full source with flash calculation. If you don't want to install ruby, edit the Makefile  everything after ruby (on line 84 only).
 
 # For Linux:
-_Last updated: 2012-03-02 by speters. (Tested on ???)
+_Last updated: 2012-03-02 by speters. (Tested on ???)_
 
 Make sure you have the prerequisite libraries installed: _avr-gcc_ and _arduino_ (_sudo aptitude install arduino_)
 

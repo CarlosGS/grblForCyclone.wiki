@@ -3,8 +3,8 @@ _Please feel free to contribute more up-to-date answers or questions!_
 
 ## Compiling Grbl
 
-## Dowloading HEX File GRBL
-The GRPL Pre assemble HEX Files for various Atmel are at the front page under [DOWNLOAD](https://github.com/grbl/grbl/downloads)
+#### Where can I download a pre-compiled Grbl HEX file to flash onto my Arduino?
+The pre-compiled Grbl HEX files are located in the [Downloads](https://github.com/grbl/grbl/downloads) tab on the main front page.
 
 ## Flashing Grbl
 

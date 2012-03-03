@@ -63,11 +63,11 @@ My cnc-stepper controller needs its values inverted. Signal lines are normally h
 
 If you wanted to invert the X and Y direction in this setup you would calculate a value like this (in your favourite calculating environment):
 
->> (1<<X_DIRECTION_BIT)|(1<<Y_DIRECTION_BIT)
+> (1<<X_DIRECTION_BIT)|(1<<Y_DIRECTION_BIT)
 
 Which is equal to 24 so issuing this command would invert them:
 
->> $7=24
+> $7=24
 
 $8 – acceleration
 

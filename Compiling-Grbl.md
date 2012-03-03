@@ -43,13 +43,16 @@ If all goes well grbl.hex should be created and you can upload to your atmega328
 **Ruby is optional**, __but if you don't edit the Makefile you will need to download ruby__ and in the installation settings add the path to environment variables again. Then you can compile the full source with flash calculation. If you don't want to install ruby, edit the Makefile  everything after ruby (on line 84 only).
 
 # For Linux:
-Having the _arduino_ package installed (_sudo aptitude install arduino_), all prerequisites (_avr-gcc_) should be fullfilled.
+_Last updated: 2012-03-02 by speters. (Tested on ???)
 
-With the _grbl_ sources in _~/grbl/_ (_cd ~/ && git clone https://github.com/grbl/grbl/ && cd grbl_), the firmware can be build with:
+Make sure you have the prerequisite libraries installed: _avr-gcc_ and _arduino_ (_sudo aptitude install arduino_)
 
-`make clean`
-`make grbl.hex`
+At a terminal prompt, change directories to where the _grbl_ source code located. Then type the following to compile and build the firmware:
 
+```
+make clean
+make grbl.hex
+```
 # Other references:
 
 * **[DANK](http://dank.bengler.no/-/page/show/5471_gettinggrbl)** _(Last updated 2/2011)_

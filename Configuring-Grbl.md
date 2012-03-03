@@ -1,8 +1,8 @@
+All this documentation first started from the http://dank.bengler.no web page, no update as been done for a years so i uploaded what they wrote on ths site.
+
 Grbl has the neat ‘$’-command to tweak the settings at runtime.
 
 Connect to Grbl using the serial terminal of your choice (baud rate 9600 unless you changed that in config.h).
-
-All this documentation first started from the http://dank.bengler.no web page, no update as been done for a years so i uploaded what they wrote on ths site.
 
 Once connected you should get the Grbl-prompt. 
 Write $ and press enter. 

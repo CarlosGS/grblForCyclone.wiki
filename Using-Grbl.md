@@ -31,4 +31,7 @@ CNCinfusion - currently under development in C#   https://github.com/nm156/CNCIn
 
 Gcode Sender https://github.com/downloads/OttoHermansson/GcodeSender/gcodesender.exe
 
+http://www.contraptor.org/forum/t-287260/gcode-sender-program
+
+
 _Last updated: Mar 4 2012 by patgadget_  

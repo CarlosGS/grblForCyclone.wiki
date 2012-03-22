@@ -17,6 +17,8 @@ The G-code interpreter implements a subset of the NIST rs274/ngc standard and is
 
 * Supported G-Codes on **v0.7 master**: Linear Motions (G0,G1), Arc Motions (G2,G3), Dwell (G4), Plane Selection (G17,G18,G19), Units (G20,G21), Homing* (G28,G30), Distance Modes (G90,G91), Feedrate Modes (G93,G94), Coordinate Offset (G92), Spindle Control (M3,M4,M5), and Others (G53,G80).
 
+* Supported G-Codes on **v0.8 edge**: Same as v0.7 plus feedback command '?' and ...
+
 Most configuration options can be set at runtime and is saved in eeprom between sessions and even retained between different versions of Grbl as you upgrade the firmware.
 
 ###Acceleration management

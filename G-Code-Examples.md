@@ -2,9 +2,10 @@ _This wiki is intended to provide example g-code programs to test and proof Grbl
 
 ## Tips
 - It's always good practice to insert a comment header at the beginning of your program to remind you of what your program does, if it's been proven to work, when you wrote it, what tool it's been written for, what size stock you'll need, and where the part origin (beginning point) is located. Most of the time, good CAM programs will automatically do this for you, but if yours doesn't, here's an example.
-``` 
+
+```    
 (DIAMOND, CIR, SQ TEST PROGRAM)
-(FEB-08-12, 12:05)
+(FEB-08-12, 12:05) 
 ( *** UNPROVEN PROGRAM *** )
 ( RUN IN VISE ON PARALLELS )
 (Z OFFSET: TOP OF MATERIAL WITH )
@@ -25,6 +26,7 @@ G17 G20 G90 G94 G54
 
 ### Draw a Circle
 This program draws a 1" diameter circle about the origin in the X-Y plane. It should begin by seeking the Z-axis to 0.25", travel to X=-0.5 and Y=0.0, and lower back to Z=0.0. The program will then draw a clockwise circle at a slow feedrate. When finished, it will lift the Z-axis up 0.1" and then seek back to X=0.0, Y=0.0, and Z=0.25 to complete.
+
 ```
 G17 G20 G90 G94 G54
 G0 Z0.25

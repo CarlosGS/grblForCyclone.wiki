@@ -63,7 +63,7 @@ On a brand new ubuntu box, the install process goes like this:
 sudo apt-get install gcc-avr avrdude avr-libc
 ```
 
-2) Compile the GRBL source code and create the firmware file by running:
+2) Compile the GRBL source code and create the firmware file:
 ```
 wget https://github.com/downloads/bubbapizza/grbl/grbl-0.7.tar.gz
 tar zxvf grbl-0.7.tar.gz

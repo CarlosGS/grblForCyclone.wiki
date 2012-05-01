@@ -54,23 +54,26 @@ make grbl.hex
 ```
 
 # For Ubuntu:
-The following has been tested on Ubuntu 11.10 and an Arduino Uno.  It will compile grbl from source and flash it to your Arduino.  It should in theory work with other flavours of debian too.
+The following has been tested on Ubuntu 11.10 and an Arduino Uno.  It will compile grbl from source code and flash it to your Arduino.  It should in theory work with other flavours of debian too.
 
 On a brand new ubuntu box, the install process goes like this:
 
-install the avr build tools by running:
+1) install the avr build tools by running:
 ```
 sudo apt-get install gcc-avr avrdude avr-libc
 ```
 
-Plug in your arduino Uno and run the following commands:
-
+2) Compile the GRBL source code and create the firmware file by running:
 ```
 wget https://github.com/downloads/bubbapizza/grbl/grbl-0.7.tar.gz
 tar zxvf grbl-0.7.tar.gz
 cd grbl-0.7
 ./configure
 make
+```
+
+3) To flash the firmware to your Arduino Uno, plug the arduino in using the USB cable and run the following command:
+```
 make install
 ```
 Thats it, the firmware should now be installed on your arduino.

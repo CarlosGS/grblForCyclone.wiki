@@ -5,8 +5,13 @@ _Please feel free to contribute more up-to-date answers or questions!_
 
 #### Where can I download a pre-compiled Grbl HEX file to flash onto my Arduino?
 The pre-compiled Grbl HEX files are located in the [Downloads](https://github.com/grbl/grbl/downloads) tab on the main front page.
+#### The HEX file is larger than 32K that the Arduino will hold. Will it not upload?
+No, the HEX file is in hexidecimal format, not binary. So it can be somewhat larger than the 32K flash limit on Arduinos.
 
 ## Flashing Grbl
+
+#### How do I flash Grbl to my Arduino?
+Please check the Wiki help pages for details. If they are not up-to-date, please notify us or update them if you found they were in error or have another method. Thanks!
 
 #### Does grbl overwrite the Arduino bootloader?  
 No, grbl fits on the ATmega328P without having to overwrite the bootloader; you will still be able to upload Arduino sketches after flashing without having to re-burn the bootloader.  

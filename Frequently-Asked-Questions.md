@@ -23,6 +23,8 @@ The Arduino bootloader takes a second or two to boot up before Grbl initializes.
 
 We are looking into this, but this may be an unavoidable problem with straight-up Arduinos. There a some solutions however. You can try to locate the source of the electronic noise and remove it (a fan too close the other electronics). You can place a pull-up resistor on the stepper enable line to disable the steppers during the boot-up process. You can also remove the Arduino bootloader altogether and install Grbl through the ISCP header, which requires specific hardware to do it.
 
+When the Arduino board is USB powered and the stepper drivers have their own logic voltage supply, don't forget to connect the ground of both circuits.
+
 ## Using Grbl
 
 #### How do I connect and start using Grbl?

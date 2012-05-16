@@ -4,10 +4,22 @@ _This wiki is intended to provide various instructions on how to use Grbl. Pleas
 
 ## How to Stream G-Code Programs to Grbl
   
-### Cross Plateform:
+### Cross Platform:
 #### grblUI
 A simple graphical user interface: https://github.com/jgeisler0303/grblUI. Programmed in Java, using rxtx for serial communication. Should theoretically run on Linux, Mac and Windows alike. Apparently some problems on Mac. Any feedback, tips and tricks appreciated (Issues or Wiki in grblUI). Check out the ready to use jar in the Downloads.
-  
+
+#### grblgui
+A graphical G-Code Streamer: https://github.com/cody82/grblgui. Programmed in Java, using rxtx for serial communication and OpenGL 2.0 for rendering.
+
+Notable features:
+* It displays the job duration and remaining time to complete in minutes.
+* It displays current speed.
+* You can toggle feed hold and enter G-Code commands.
+* It displays the buffer status graphically on the toolpath!
+
+In development:
+* Simulate the milling process and display the resulting model.
+
 ### For Linux:  
 _Last updated: 2012-01-31 by Atrixium. (Tested on Linux Mint 9 (Ubuntu 10.04))_  
 

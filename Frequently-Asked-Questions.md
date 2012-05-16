@@ -25,13 +25,13 @@ We are looking into this, but this may be an unavoidable problem with straight-u
 
 ## Using Grbl
 
-## How do I connect and start using Grbl?
+#### How do I connect and start using Grbl?
 Grbl communicates through the serial port, just as in the Arduino IDE. You may connect to it via any standard serial terminal program (Coolterm) at 9600 baud. Once you are connected, you should be presented with a short message indicating the Grbl version and settings how-to. Just type valid g-code commands followed by an enter and Grbl should respond with an **ok** or an **error:** message. Note: You won't see any character echos as you type commands to Grbl.
 
-** How do I stream a complete g-code program to Grbl?
+#### How do I stream a complete g-code program to Grbl?
 Streaming g-code programs to Grbl may be done by a simple call-and-response method through the serial port. Every command followed by a return is responded to when Grbl is ready to receive another command. See the **Using Grbl** wiki page for more details, as there are multiple streaming scripts and GUI's available to do this for you.
 
-** Why can't I just upload a file to Grbl? I swear XON/XOFF flow control used to work!
+#### Why can't I just upload a file to Grbl? I swear XON/XOFF flow control used to work!
 You would think that just uploading a file to Grbl would work, but it won't. This functionality requires some kind of serial flow control to indicate to the computer when the receiver's(Grbl) serial read buffer is full and when it's ready to get more data. The Arduino's hardware flow control lines are hardwired to reset and re-flash the Arduino, not for flow control. XON/XOFF software flow control is not officially supported by Arduinos, but they **used** to work on older Arduinos. This was due to a recent switch in the Arduino's USB-to-serial emulator chips, from FTDI to Atmega. The idea was to allow for people to flash their own firmware onto these emulator chips for their own nefarious needs, where FTDI chips were a closed-platform. This switch inadvertantly removed the FTDI's XON/XOFF software flow control support. As far as we know, there is no push to bring XON/XOFF flow control back. Although, since this firmware is now open-source, it may show up if someone does it or badgers the right people.
 
 

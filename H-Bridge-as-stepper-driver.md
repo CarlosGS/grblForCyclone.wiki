@@ -5,3 +5,5 @@ Only 3 files need to be changed. Support for limit switches is removed because a
 The code is [here](https://gist.github.com/3238961).
 
 The pin definitions can be adjusted in stepper.c
+
+This setup does not have current limiting!

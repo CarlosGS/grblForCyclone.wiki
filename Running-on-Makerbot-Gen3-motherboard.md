@@ -16,7 +16,6 @@ If I'm understanding things correctly;
 * X-direction D18
 * Y-direction D22
 * z-direction A3 (Is this the same as D28?)
-
 * X-max limit D20
 * X-min limit D21
 * Y-max limit A6 (Is this the same as D25?)

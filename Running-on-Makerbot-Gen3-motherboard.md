@@ -10,19 +10,19 @@ To enable the ATX power supply, DIO14 needs to be set high.  Not sure where or h
 
 **Pin Assignment:**
 If I'm understanding things correctly;
-X-Step D15
-Y-Step D23
-Z-Step A4 (Is this the same as D27?)
-X-direction D18
-Y-direction D22
-z-direction A3 (Is this the same as D28?)
+* X-Step D15
+* Y-Step D23
+* Z-Step A4 (Is this the same as D27?)
+* X-direction D18
+* Y-direction D22
+* z-direction A3 (Is this the same as D28?)
 
-X-max limit D20
-X-min limit D21
-Y-max limit A6 (Is this the same as D25?)
-Y-min limit A5 (Is this the same as D26?)
-Z-max limit A0 (Is this the same as D31?)
-Z-min limit A1 (Is this the same as D30?) 
+* X-max limit D20
+* X-min limit D21
+* Y-max limit A6 (Is this the same as D25?)
+* Y-min limit A5 (Is this the same as D26?)
+* Z-max limit A0 (Is this the same as D31?)
+* Z-min limit A1 (Is this the same as D30?) 
 
 Reference:
 http://www.hobbytronics.co.uk/atmega644-arduino

@@ -53,7 +53,8 @@ Here's a short list of new features that are available or will soon be available
 
 * **[Connecting Grbl](https://github.com/grbl/grbl/wiki/Connecting-Grbl)**
 
-* **[Configuring Grbl](https://github.com/grbl/grbl/wiki/Configuring-Grbl)**
+* **[Configuring Grbl v0.7](https://github.com/grbl/grbl/wiki/Configuring-Grbl)**
+* **[Configuring Grbl v0.8](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.8)**
 
 * **[Using Grbl](https://github.com/grbl/grbl/wiki/Using-Grbl)**
 

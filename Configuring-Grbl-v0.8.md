@@ -255,6 +255,8 @@ When toggled off, Grbl will perform an automatic soft-reset (^X). This is for tw
 ### `$S1` - Toggle dry run
 This toggles the Grbl's gcode parser to process the g-code as it would in normal operation, but it overrides all feed and seek rates to [$4 = default feed rate]. This provides the user a quick and controlled way to physically view how the machine moves with their program. It's recommended to use this switch carefully with their hands on the e-stop button, as crashes can come fast usually with unfavorable consequences.
 
+For the moment, the `$4` default feed rate controls the dry run rates. A user can adjust these in the middle of a dry run, but the changes will only effect the blocks sent to Grbl after the change has been made, meaning that the motions in Grbl's buffer will still run the old rate setting. To make it more immediate, a user can also enable single block mode and just increment through the blocks and lower the feed rate when getting close to a problem area or vice versa. When feedrate overrides are installed, which is slated for v0.9, the user will be able to adjust these dry run feed rates 'live'.
+
 When toggled off, Grbl automatically soft-resets (^X) for the same reasons as explained for the check g-code switch. However, if a cycle is running when toggled off and reset, Grbl will immediately stop everything like hitting a limit switch, and position will can't be guaranteed. So, make sure you either feed hold or wait until things come to an end before toggling off. Otherwise, Grbl's soft reset will keep your machine position.
 
 ### `$S2` - Toggle block delete

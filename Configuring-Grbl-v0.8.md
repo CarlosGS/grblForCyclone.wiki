@@ -250,12 +250,12 @@ Switches are Grbl internal state settings that can't be controlled directly by g
 ### `$S0` - Toggle check gcode
 This toggles the Grbl's gcode parser to take all incoming blocks process them completely, as it would in normal operation, but it does not move any of the axes, ignores dwells, and powers off the spindle and coolant. This is intended as a way to provide the user a way to check how their new g-code program fares with Grbl's parser and monitor for any errors. 
 
-When disabled, Grbl's behavior has yet to be determined, but it currently will re-enable for normal operation and the parser state is unchanged from the last program. If you are testing this, please let us know if you'd like to see a different type of behavior, because this is all still modifiable. One possible behavior is to perform a system reset when disabled, to ensure the system is fresh.
+When toggled off, Grbl will perform an automatic soft-reset (^X). This is for two purposes. It simplifies the code management a bit. But, it also prevents users from starting a job when their g-code modes are not what they think they are. A system reset always gives the user a fresh, consistent start. If you are testing this, please let us know if you'd like to see a different type of behavior, because this is all still modifiable.
 
 ### `$S1` - Toggle dry run
-This toggles the Grbl's gcode parser to process the g-code as it would in normal operation, but moves all axes motions at a RAPIDS speed (This will be updated to run at a user set rate, so slower). This provides the user a quick way to physically view how the machine moves with their program. It's recommended to use this switch carefully with their hands on the e-stop button, as crashes can come fast usually with unfavorable consequences.
+This toggles the Grbl's gcode parser to process the g-code as it would in normal operation, but it overrides all feed and seek rates to [$4 = default feed rate]. This provides the user a quick and controlled way to physically view how the machine moves with their program. It's recommended to use this switch carefully with their hands on the e-stop button, as crashes can come fast usually with unfavorable consequences.
 
-When toggled off, Grbl behavior currently does nothing, just allows the user to continue on, but it may be changed to force the user to soft reset Grbl (^X command) or automatically reset so that the system starts fresh when running in normal operation. On pro CNC machines, it forces you to reset, so this may be the way to do it. Also, since Grbl's soft reset does not lose your position and keeps coordinates persistent, resetting should not be an issue.
+When toggled off, Grbl automatically soft-resets (^X) for the same reasons as explained for the check g-code switch. However, if a cycle is running when toggled off and reset, Grbl will immediately stop everything like hitting a limit switch, and position will can't be guaranteed. So, make sure you either feed hold or wait until things come to an end before toggling off. Otherwise, Grbl's soft reset will keep your machine position.
 
 ### `$S2` - Toggle block delete
 This toggles the block delete comment character '/', where if encounter and enabled, the g-code parser will comment and ignore any characters afterwards. Otherwise, if disabled, the parser will execute any commands after the block delete '/'. This is can be used to block delete out coolant commands when testing out a program like during a dry run, so you don't waste coolant or get things messy for no good reason.
@@ -279,6 +279,11 @@ This is the cycle start or resume command that can be issued at any time, as it 
 
 ### `!` - Feed hold
 The feed hold command will bring the active cycle to a stop via a controlled deceleration, so not to lose position. It is also real-time and may be activated at any time. Once finished or paused, Grbl will wait until a cycle start command is issued to resume to program. Feed hold can only pause a cycle and will not affect homing or any other process.
+
+### `^x` - Reset Grbl
+This is Grbl's soft reset command. It's real-time and can be sent at any time. As the name implies, it resets Grbl, but in a controlled way, *retains* your machine position, and all done without powering down your Arduino. The only times a soft-reset could lose position is when problems like if the steppers were killed while they were moving. If so, it will report if Grbl's tracking of the machine position has been lost. This is because an uncontrolled deceleration can lead to lost steps, and Grbl has no feedback to how much it lost (this is the problem with steppers in general). Otherwise, Grbl will just re-initialize, run the startup lines, and continue on its merry way. 
+
+Please note that it's recommended to do a soft-reset before starting a job. This guarantees that there aren't any g-code modes active that should be from playing around or setting up your machine. So, your machine will always starts fresh and consistently, and your machine does what you expect it to.
 
 
 # Other Resources:

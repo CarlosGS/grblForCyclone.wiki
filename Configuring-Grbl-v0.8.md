@@ -243,6 +243,41 @@ The `?` command immediately returns the real-time current position of Grbl, both
 MPos:[5.529,0.560,7.000],WPos:[1.529,-5.440,-0.000]
 ```
 
+# Switches `$S0 $S1 $S2 $S3 $S4` and Other Commands `$H $P ~ !`
+
+Switches are Grbl internal state settings that can't be controlled directly by g-code. These switches are often found on professional CNC machines as a way to improve their workflow or to test out their new g-code program. How these are used are dependent on the user, but they are always a handy tool to have.
+
+### `$S0` - Toggle check gcode
+This toggles the Grbl's gcode parser to take all incoming blocks process them completely, as it would in normal operation, but it does not move any of the axes, ignores dwells, and powers off the spindle and coolant. This is intended as a way to provide the user a way to check how their new g-code program fares with Grbl's parser and monitor for any errors. 
+
+When disabled, Grbl's behavior has yet to be determined, but it currently will re-enable for normal operation and the parser state is unchanged from the last program. If you are testing this, please let us know if you'd like to see a different type of behavior, because this is all still modifiable. One possible behavior is to perform a system reset when disabled, to ensure the system is fresh.
+
+### `$S1` - Toggle dry run
+This toggles the Grbl's gcode parser to move all incoming blocks at RAPIDS rate, ignore dwells, and disables the spindle or coolant. This provides the user a quick way to physically view how the machine moves with their program. It's recommended to use this switch carefully with their hands on the e-stop button, as crashes can come fast usually with unfavorable consequences. 
+
+### `$S2` - Toggle block delete
+This toggles the block delete comment character '/', where if encounter and enabled, the g-code parser will comment and ignore any characters afterwards. Otherwise, if disabled, the parser will execute any commands after the block delete '/'. This is can be used to block delete out coolant commands when testing out a program at normal rates (not dry run).
+
+### `$S3` - Toggle single block
+This toggles single block mode in the g-code parser. When enabled, the g-code parser will only parse and execute one valid g-code block at a time and feed holds after the movement. Only when a cycle-start command is issued will Grbl parse and execute the next block. This is way to test out a program one block at a time. When disabled, the program should resume as normal.
+
+### `$S4` - Toggle optional stop
+This toggles whether or not the g-code parser performs a program stop when encountering an M1 optional stop g-code command. If toggled on, it will execute an M2 program stop. If toggled off, it will ignore the command and resume to the next command. 
+
+### `$P` - Purge buffer and locks
+This is an advanced command that is intended to override Grbl's system locks and clear out the buffer. When homing is enabled via settings, if Grbl does not know it's position, it will lock all axes until a homing cycle is performed. However, there can be instances that a user may need to override the locks and move the axes. This command does that. It will purge any blocks that have been processed by the g-code parser and stored in the planner buffer and allow a user to issue motion commands. This should only by used in these types of emergency circumstances and homing should be perform immediately afterwards. 
+
+Note that this is very experimental and may be changing in upcoming pushes. Please help in reporting any issues or if you have any ideas on improving how Grbl can handle a situation as described above or other ones that may need this.
+
+### `$H` - Perform homing cycle
+This command is the only way to perform the homing cycle in Grbl. Previously, G28 and G30 would automatically start the homing cycle, but this is incorrect according to the g-code standards. Homing is a completely separate command handled by the controller. G28 and G30 only move to a 'home' position that is stored in the g-code parameters, which can be located anywhere in the machine.
+
+### `~` - Cycle start
+This is the cycle start or resume command that can be issued at any time, as it is a real-time command. When Grbl has motions queued in its buffer and is ready to go, the `~` cycle start command will start executing the buffer and Grbl will begin moving the axes. However, by default, auto-cycle start is enabled, so new users will not need this command unless a feed hold is performed. When a feed hold is executed, cycle start will resume the program. Cycle start will only be effective when there are motions in the buffer ready to go and will work with any other process like homing.
+
+### `!` - Feed hold
+The feed hold command will bring the active cycle to a stop via a controlled deceleration, so not to lose position. It is also real-time and may be activated at any time. Once finished or paused, Grbl will wait until a cycle start command is issued to resume to program. Feed hold can only pause a cycle and will not affect homing or any other process.
+
 
 # Other Resources:
 * **[DANK](http://dank.bengler.no/-/page/show/5474_configuringgrbl)** _Last updated 2/2011._ Only applies to grbl v0.6.

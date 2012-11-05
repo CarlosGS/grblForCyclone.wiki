@@ -25,7 +25,7 @@ $H (perform homing cycle)
 ```
 Of these commands, ony four of them are used to configure Grbl `[$SS, $x=value, $N, $Nx=line]`, while the rest are runtime commands that either report the current state in Grbl or tweak the behavior.
 
-#The four configuration commands:
+#The four configuration commands: `$$, $x=val, $N, $Nx=line`
 
 ### $$ - Print Grbl settings, $x=val - Store Grbl setting
 When connected to Grbl, type `$$` and press enter. Grbl should respond with a list of the current system settings, similar to as shown in the following. All of these settings are persistent and kept in EEPROM, so if you power down, these will be loaded back up the next time your power up your Arduino.
@@ -79,7 +79,7 @@ G21G54G17ok
 ```
 If you have multiple g-code startup blocks, they will print back to you in order upon every startup.
 
-# Grbl's $x settings and what they mean
+# Grbl's `$x=val` settings and what they mean
 
 ### $0, $1 and $2 – Steps/mm
 
@@ -199,7 +199,50 @@ Set how many decimal places all of the floating point values Grbl reports. Not m
 
 ### $22 - N-arc correction, int
 
-This is an advanced setting that shouldn't be changed unless there are circumstances that you need to. To make G02/03 arcs possible in Grbl, Grbl approximates the location of the next arc segment by small angle approximation. N-arc correction is the number of arc segments performed before Grbl computes and moves to the exact location for the next arc. Computing these exact locations are computationally expensive, but there are some extreme cases where the small angle approximations can introduce enough error to be noticeable, like very very small arcs with a large arc segment length. Change this setting only if find strange problems with arc, but it's not recommended to go below 3 because this can lead to buffer starvation (the axes slow down and hiccup).
+This is an advanced setting that shouldn't be changed unless there are circumstances that you need to. To make G02/03 arcs possible in Grbl, Grbl approximates the location of the next arc segment by a small angle approximation. N-arc correction is the number of approximate arc segments performed before Grbl computes an exact arc segment to correct for error drift. Computing these exact locations are computationally expensive, but there are some extreme cases where the small angle approximations can introduce enough error to be noticeable, like very very small arcs with a large arc segment length. Change this setting only if find strange problems with arcs, but it's not recommended to go below 3 because this may lead to buffer starvation, where the axes slow down and hiccup. But, results can vary.
+
+# The three current state commands: `$G, $#, ?`
+
+Grbl provides three commands to report its current state and where it is. Of the three, one of them is real-time, responding with current position. The other two are not, but respond with how incoming blocks are going to be processed depending on the states set by g-code, settings, or switches. The reason they are not realtime is that Grbl has an internal buffer that stores and plans the buffered motions. The incoming gcode blocks just tack on a new motion at the end of the buffer when it has room. The buffer basically ensures Grbl motion move at the fastest and safest rates possible, constantly re-calculating it real-time as motions finish and new ones come in.
+
+### `$G` - Print gcode parser state
+
+This command prints all of the active gcode modes that the parser will interpret any incoming command. These modes include G20/G21 inches/mm mode, G54-G59 active work coordinate system, G0/G1/G2/G3 active motion mode, G17/G18/G19 active plane selection, G90/G91 absolute mode, G93/G94 inverse feed rate mode, M0/M1/M2 program flow, M3/M4/M5 spindle state, M8/M9 coolant state, T tool number, and F active feed rate. It will also list any active `$Sx` Grbl switches, like `$S2` block delete. When called, Grbl will return a line like this:
+
+```
+G0 G54 G17 G21 G90 G94 M0 M5 M9 T0 F500.000
+```
+
+### `$#` - Print gcode parameters
+
+G-code parameters generally store the G54-G59 work coordinate offsets and G28/G30 home positions (must not be confused with homing and machine zero. These home positions can be set anywhere in the machine space by the G28.1/G30.1 commands). Most of these parameters are directly written to EEPROM anytime they are changed and are persistent. Meaning that they will remain the same, regardless of power-down, until they are explicitly changed. 
+
+G54-G59 work coordinates can be changed via the `G10 L2 Px` or `G10 L20 Px` command defined by the NIST gcode standard and the EMC2 (linuxcnc.org) standard. G28/G30 home positions can be changed via the `G28.1` and the `G30.1` commands, respectively. Please note that G92 is not persistent or held in EEPROM per g-code standards, and will reset to zero when Grbl is reset.  Please read these g-code standard to understand how they are used.
+
+When `$#` is called, Grbl will respond with the stored offsets from machine coordinates for each system as follows.
+
+```
+G54:[4.000,0.000,0.000]
+G55:[4.000,6.000,7.000]
+G56:[0.000,0.000,0.000]
+G57:[0.000,0.000,0.000]
+G58:[0.000,0.000,0.000]
+G59:[0.000,0.000,0.000]
+G28:[1.000,2.000,0.000]
+G30:[4.000,6.000,0.000]
+G92:[0.000,0.000,0.000]
+```
+
+For the most part, these offset are not particularly useful unless you have homing enabled. If you do have homing enabled, these are wonderfully awesome, because once you home, you can always move back to same stored position by using the work coordinate systems within the accuracy of your machine. Or if you are making multiple parts and have a tool path for just one part, all you have to do is setup your work coordinate systems to the location where the next part is going to be made and re-run that same code.
+
+### `?` - Current position
+
+The `?` command immediately returns the real-time current position of Grbl, both in machine coordinates and work coordinates. This may be sent at any time and works asynchronously with all other processes that Grbl is doing. The `$10` Grbl setting determines whether it reports millimeters or inches. When `?` is pressed, Grbl will immediately reply with something like the following:
+
+```
+MPos:[5.529,0.560,7.000],WPos:[1.529,-5.440,-0.000]
+```
+
 
 # Other Resources:
 * **[DANK](http://dank.bengler.no/-/page/show/5474_configuringgrbl)** _Last updated 2/2011._ Only applies to grbl v0.6.

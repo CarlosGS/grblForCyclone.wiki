@@ -16,7 +16,7 @@ $S1 (toggle dry run)
 $S2 (toggle block delete)
 $S3 (toggle single block)
 $S4 (toggle optional stop)
-$P (purge buffer and locks)
+$U (disable homing lock)
 $H (perform homing cycle)
 ~ (cycle start)
 ! (feed hold)
@@ -166,7 +166,7 @@ To set up the homing cycle for Grbl, you need to have limit switches in a fixed 
 
 To set up how your homing cycle behaves, there are more settings down the page describing what they do.
 
-Also, one more thing to note, when homing is enabled. Grbl assumes (at the moment) that you will perform a homing cycle everytime you startup your machine, so it will lock out all axes movement until you do. Most, if not all CNC controllers, do something similar, as it mostly a safety feature to help users from making positioning mistake, which is very easy to do and be saddening when a mistake ruins a part. If you find this annoying or find any weird bugs, please let us know and we'll try to work on it so everyone is happy. :)
+Also, one more thing to note, when homing is enabled. Grbl will lock out all g-code commands until you perform a homing cycle. Meaning no axes motions, unless the lock is disabled ($U) but more on that later. Most, if not all CNC controllers, do something similar, as it mostly a safety feature to help users from making positioning mistake, which is very easy to do and be saddening when a mistake ruins a part. If you find this annoying or find any weird bugs, please let us know and we'll try to work on it so everyone is happy. :)
 
 
 ### $15 - Homing direction mask, int:binary
@@ -243,17 +243,17 @@ The `?` command immediately returns the real-time current position of Grbl, both
 MPos:[5.529,0.560,7.000],WPos:[1.529,-5.440,-0.000]
 ```
 
-# Switches `$S0 $S1 $S2 $S3 $S4` and Other Commands `$H $P ~ !`
+# Switches `$S0 $S1 $S2 $S3 $S4` and Other Commands `$H $P ~ ! ^X`
 
 Switches are Grbl internal state settings that can't be controlled directly by g-code. These switches are often found on professional CNC machines as a way to improve their workflow or to test out their new g-code program. How these are used are dependent on the user, but they are always a handy tool to have.
 
 ### `$S0` - Toggle check gcode
-This toggles the Grbl's gcode parser to take all incoming blocks process them completely, as it would in normal operation, but it does not move any of the axes, ignores dwells, and powers off the spindle and coolant. This is intended as a way to provide the user a way to check how their new g-code program fares with Grbl's parser and monitor for any errors. 
+This toggles the Grbl's gcode parser to take all incoming blocks process them completely, as it would in normal operation, but it does not move any of the axes, ignores dwells, and powers off the spindle and coolant. This is intended as a way to provide the user a way to check how their new g-code program fares with Grbl's parser and monitor for any errors. This cannot be used when dry run is enabled or Grbl is doing anything else.
 
 When toggled off, Grbl will perform an automatic soft-reset (^X). This is for two purposes. It simplifies the code management a bit. But, it also prevents users from starting a job when their g-code modes are not what they think they are. A system reset always gives the user a fresh, consistent start. If you are testing this, please let us know if you'd like to see a different type of behavior, because this is all still modifiable.
 
 ### `$S1` - Toggle dry run
-This toggles the Grbl's gcode parser to process the g-code as it would in normal operation, but it overrides all feed and seek rates to [$4 = default feed rate]. This provides the user a quick and controlled way to physically view how the machine moves with their program. It's recommended to use this switch carefully with their hands on the e-stop button, as crashes can come fast usually with unfavorable consequences.
+This toggles the Grbl's gcode parser to process the g-code as it would in normal operation, but it overrides all feed and seek rates to [$4 = default feed rate]. This provides the user a quick and controlled way to physically view how the machine moves with their program. It's recommended to use this switch carefully with their hands on the e-stop button, as crashes can come fast usually with unfavorable consequences. Also, this cannot be used with the check g-code switch.
 
 For the moment, the `$4` default feed rate controls the dry run rates. A user can adjust these in the middle of a dry run, but the changes will only effect the blocks sent to Grbl after the change has been made, meaning that the motions in Grbl's buffer will still run the old rate setting. To make it more immediate, a user can also enable single block mode and just increment through the blocks and lower the feed rate when getting close to a problem area or vice versa. When feedrate overrides are installed, which is slated for v0.9, the user will be able to adjust these dry run feed rates 'live'.
 
@@ -268,10 +268,8 @@ This toggles single block mode in the g-code parser. When enabled, the g-code pa
 ### `$S4` - Toggle optional stop
 This toggles whether or not the g-code parser performs a program stop when encountering an M1 optional stop g-code command. If toggled on, it will execute an M2 program stop. If toggled off, it will ignore the command and resume to the next command. 
 
-### `$P` - Purge buffer and locks
-This is an advanced command that is intended to override Grbl's system locks and clear out the buffer. When homing is enabled via settings, if Grbl does not know it's position, it will lock all axes until a homing cycle is performed. However, there can be instances that a user may need to override the locks and move the axes. This command does that. It will purge any blocks that have been processed by the g-code parser and stored in the planner buffer and allow a user to issue motion commands. This should only by used in these types of emergency circumstances and homing should be perform immediately afterwards. 
-
-Note that this is very experimental and may be changing in upcoming pushes. Please help in reporting any issues or if you have any ideas on improving how Grbl can handle a situation as described above or other ones that may need this.
+### `$U` - Disable homing lock
+When homing is enabled via settings, Grbl will lock out all g-code functions until the homing cycle is performed to (re)locate machine zero. This happens if Grbl does not know it's position upon startup or some critical event threw off positioning like hard limits. However, there can be instances that a user may need to override the locks and move the axes. This command does that. It removes the lock, but since position may have been lost, tread carefully. This should only by used in these types of emergency circumstances and homing should be perform immediately afterwards. 
 
 ### `$H` - Perform homing cycle
 This command is the only way to perform the homing cycle in Grbl. Previously, G28 and G30 would automatically start the homing cycle, but this is incorrect according to the g-code standards. Homing is a completely separate command handled by the controller. G28 and G30 only move to a 'home' position that is stored in the g-code parameters, which can be located anywhere in the machine.

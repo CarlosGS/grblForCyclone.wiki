@@ -35,10 +35,14 @@ Grbl is under-going heavy development and new features are being added all the t
 
 Here's a short list of new features that are available or will soon be available on the new version:
 
-* Additional _New_ G-Codes: Coordinate System Select (G54+), Set Coordinate System Data (G10), Coordinate Offset Disable (G92.1), and Program Stop (M0,M1,M2,M30).
+* Additional _New_ G-Codes: Coordinate System Select (G54-G59), Set Coordinate System Data (G10,G28.1,G30.1), Coordinate Offset Disable (G92.1), and Program Stop (M0,M1,M2,M30). Coordinate system data is persistent and kept in EEPROM.
 * Multi-Tasking Run-time Commands: Feed Hold with Controlled Deceleration for No Loss of Location, Resume After Feed Hold, Reset, and Status Reporting.
+* Switches: Check g-code mode, single block, block delete, optional stop
+* Homing cycle and hard limits. Both configurable via settings. Only requires normally-open switches connected from the limit pins to ground.
+* Improved feedback: Reports real-time position, g-code modes, and stored coordinate parameters.
+* Startup blocks: Automatically runs user g-code blocks at startup or reset. Can be used to set your defaults.
 * Robust G-Code Parser with Error Checking Feedback.
-* _In Development_: Jogging, Advanced and Complete Status Reports, Run-time Settings, and Improved Homing Cycles.
+* And much more!
 
 **[Development Path and Future Needs](https://github.com/grbl/grbl/wiki/Development-Path-and-Future-Needs)**
 

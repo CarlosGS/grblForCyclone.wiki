@@ -245,7 +245,7 @@ G92:[0.000,0.000,0.000]
 
 For the most part, these offset are not particularly useful unless you have homing enabled. If you do have homing enabled, these are wonderfully awesome, because once you home, you can always move back to same stored position by using the work coordinate systems within the accuracy of your machine. Or if you are making multiple parts and have a tool path for just one part, all you have to do is setup your work coordinate systems to the location where the next part is going to be made and re-run that same code.
 
-### `?` - Current position
+### `?` - Position
 
 The `?` command immediately returns the real-time current position of Grbl, both in machine coordinates and work coordinates. This may be sent at any time and works asynchronously with all other processes that Grbl is doing. The `$13` Grbl setting determines whether it reports millimeters or inches. When `?` is pressed, Grbl will immediately reply with something like the following:
 
@@ -253,7 +253,7 @@ The `?` command immediately returns the real-time current position of Grbl, both
 MPos:[5.529,0.560,7.000],WPos:[1.529,-5.440,-0.000]
 ```
 
-# Switches `$S0 $S1 $S2 $S3` and Other Commands `$H $P ~ ! ^X`
+# Switches `$S0 $S1 $S2 $S3` and Other Commands `$H $X ~ ! Ctrl-X`
 
 Switches are Grbl internal state settings that can't be controlled directly by g-code. These switches are often found on professional CNC machines as a way to improve their workflow or to test out their new g-code program. How these are used are dependent on the user, but they are always a handy tool to have.
 
@@ -274,7 +274,7 @@ This toggles whether or not the g-code parser performs a program stop when encou
 ### `$X` - Kill homing lock
 When homing is enabled via settings, Grbl will lock out all g-code functions until the homing cycle is performed to (re)locate machine zero. This happens if Grbl does not know it's position upon startup or some critical event threw off positioning like hard limits. However, there can be instances that a user may need to override the locks and move the axes. This command does that. It removes the lock, but since position may have been lost, tread carefully. This should only by used in these types of emergency circumstances and homing should be perform immediately afterwards. 
 
-### `$H` - Perform homing cycle
+### `$H` - Run homing cycle
 This command is the only way to perform the homing cycle in Grbl. Previously, G28 and G30 would automatically start the homing cycle, but this is incorrect according to the g-code standards. Homing is a completely separate command handled by the controller. G28 and G30 only move to a 'home' position that is stored in the g-code parameters, which can be located anywhere in the machine.
 
 ### `~` - Cycle start

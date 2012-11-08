@@ -41,6 +41,7 @@ Here's a short list of new features that are available or will soon be available
 * Homing cycle and hard limits. Both configurable via settings. Only requires normally-open switches connected from the limit pins to ground.
 * Improved feedback: Reports real-time position, g-code modes, and stored coordinate parameters.
 * Startup blocks: Automatically runs user g-code blocks at startup or reset. Can be used to set your defaults.
+* Pin-outs: Cycle start, feed hold, and abort are now pinned-out to the A0, A1, and A2 pins. Just connect a normally-open switch to the pin and ground. That's it!
 * Robust G-Code Parser with Error Checking Feedback.
 * And much more!
 

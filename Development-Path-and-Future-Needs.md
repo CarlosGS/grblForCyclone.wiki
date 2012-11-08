@@ -4,16 +4,16 @@ Development finished. Only bug fixes will be applied to this branch.
 
 # v0.8 - Branch: grbl/edge - _(Alpha status: Currently under heavy development)_
 
-* **Run-time execution:** Code and implementation structure completed. Allows for asynchronous command execution, such as feed hold(pause), cycle start(resume), system abort, status reports, etc. The code structure can allow a simple modification to externally use spare Arduino I/O pins to set these commands. This is up to debate whether or not to include this.
-* **Feed hold and resume:** The feed hold and resume features are completed. The feed hold decelerates under control to ensure no loss of steps and the planner replans the entire buffer for the resume.
-* **System abort:** Resets grbl without having to physically reset the Arduino. Machine and work positions are retained and the appropriate coordinate offsets are reset, per NIST RS274-NGC protocol. Looking into cases when machine position should not be retained, if there is a chance of lost steps, i.e. tripped limit switch, but a physical reset of the Arduino will always clear the machine position.
-* **Program stops**: M0, M1, M2, and M30 have limited support. Optional stop toggle is in the works. Pallet shuttle will not be supported. These were enabled by the introduction of the resume and system abort run-time commands.
-* **Real-time status report / DRO**: Bare-bones status reporting complete. Reports machine position (aka home) and work position (G92). Possibly needed: Line numbers, buffer status, g-code modes, feed rate, distance to go, mm/inch mode, etc. A binary mode for interface systems or other modes that can be set by the user in EEPROM. The form is still up to debate.
-* **Updated user settings**: Many compile-time settings will be moved into the EEPROM flash memory for permanent storage, as an attempt to make grbl fully configurable as a single build. Will likely come in the form of an 'Advanced' settings module within the current '$' interface. However, depending on what needs to be placed in here, this could be moved to a v0.9 developmental feature.
-* **Run-time settings**: Not the same as run-time execution. This will set some run-time grbl modes that are not required to be real-time, such as toggling block delete, setting machine(home) position, toggling auto-cycle start, etc. The updated user settings will store the user specified defaults.
-* **Work coordinate systems**: G54+ work coordinate systems will be supported. One work coordinate system G54 will be integrated, but up to 6 (G59) will be a compile-time configurable option. This limit is temporary until development stabilizes.
-* **XON/XOFF software flow control**: Toggle-able simple streaming option by using a common terminal program to send a g-code file to grbl with no fuss or special interface. However, run-time commands will not work in this mode. NOTE: Not officially supported by Grbl since new Arduinos' USB-serial chips (atmega8u) have been found to not manage the flow control correctly. However, older Arduino with FTDI chips are confirmed to work.
-* **Jogging**: This is planned as a separate program to be run independent of grbl's planner and stepper programs. This is mainly for trying to keep things simple. In production CNC machines, this is the same behavior, where a program run locks out the ability to jog until the program is canceled or complete. Jogging will likely be the final feature added for v0.8.
+* **Run-time execution:** Done.
+* **Feed hold and resume:** Done.
+* **System abort:** Done.
+* **Program stops**: Done.
+* **Real-time status report / DRO**: Done.
+* **Updated user settings**: Done.
+* **Run-time settings**: Done.
+* **Work coordinate systems**: Done.
+* **Runtime Command Pins**: Done.
+* **XON/XOFF software flow control**: Done. But only possible on Arduinos with FTDI USB chips.
 
 # v0.9 - _(TBD: Future feature list...)_
 * **Axis acceleration independence**: Currently, grbl has one acceleration limit parameter, but in most machines the acceleration limits are not equal for all three axes. More often than not, they are much different, i.e. CNC router table movements or mill Z-axis spindle vertical movement. The planner will need to be re-written to account for these, but it's difficult to say how much of a cycle budget there will be when v0.8 is finished. So for now it's placed into v0.9 as a future development.
@@ -26,7 +26,8 @@ Development finished. Only bug fixes will be applied to this branch.
 
 * **Probing**: The use of a probe to locate a part or tool in machine coordinates. Up to debate.
 
-* **Runtime Command Pins**: The Arduino analog pins may be used to pin out the runtime commands (feed hold, cycle start, abort, etc.). This is for users that prefer to have physical buttons for direct control of Grbl. The major issue with this feature is creating a portable switch debounce routine for detecting false inputs. However, the command pinouts are up to debate to added as a supported feature in Grbl versus as an update of the controls branch/compile-time option.
+* **Jogging**: This is planned as a separate program to be run independent of grbl's planner and stepper programs. This is mainly for trying to keep things simple. In production CNC machines, this is the same behavior, where a program run locks out the ability to jog until the program is canceled or complete.
+
 
 ## Other Possibilities
 * **More hardware support**: At v1.0, the code should be stabilized enough to begin officially inserting more hardware support into the grbl codebase. A lot of this work is already going on by some great people, but from a development standpoint, it's difficult to write new code when multiple hardware systems need to be supported for each minute iteration. As this moves forward, the hard work people have already put in will be directly integrated when the time comes.

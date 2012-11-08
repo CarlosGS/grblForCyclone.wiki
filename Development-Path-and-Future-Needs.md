@@ -2,7 +2,7 @@ _This page is intended to be a central place where grbl future development path 
 # v0.7 - Branch: grbl/master
 Development finished. Only bug fixes will be applied to this branch.
 
-# v0.8 - Branch: grbl/edge - _(Alpha status: Currently under heavy development)_
+# v0.8 - Branch: grbl/edge
 
 * **Run-time execution:** Done.
 * **Feed hold and resume:** Done.

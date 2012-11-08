@@ -6,7 +6,7 @@ The light controller will also double as a case for the Arduino, grbl and relays
 
 ## Bill of Materials:
 
-### [MiniMax light controller] (PD-8 http://www.123dj.com/lighting/controllers/pd8.html)
+### [MiniMax light controller] (http://www.123dj.com/lighting/controllers/pd8.html)
 
 * 8 lighted switches
 * Maximum load capacity of 15 amps (1700 watts)

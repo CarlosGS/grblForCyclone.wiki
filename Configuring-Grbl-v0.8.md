@@ -68,10 +68,9 @@ So, when connected to Grbl, type `$N` and then enter. Grbl should respond with s
 ```
 $N0=
 $N1=
-$N2=
 ok
 ```
-Not much to go on, but this just means that there is no g-code block stored in line `N0` for Grbl to run upon startup. `$N1` is the next line to be run, then `$N2`. (If you re-compile to have more, it will execute on to `$N4`.)
+Not much to go on, but this just means that there is no g-code block stored in line `N0` for Grbl to run upon startup. `$N1` is the next line to be run. (If you re-compile to have more, it will execute in order on to `$N4`.)
 
 To set a startup block, type `$N0=` followed by a valid g-code block and an enter. Grbl will run the block to check if it's valid and then reply with an `ok` or an `error:` to tell you if it's successful or something went wrong. 
 

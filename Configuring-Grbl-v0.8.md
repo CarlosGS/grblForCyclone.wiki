@@ -62,7 +62,7 @@ If everything went well, Grbl will respond with an 'ok' and this setting is stor
 
 ### $N - View startup blocks, $Nx=line - Save startup block
 
-`$Nx` are the startup blocks that Grbl runs everytime you power on Grbl or reset Grbl. In other words, a startup block is a line of g-code that you can have Grbl auto-magically run to set your g-code defaults, or anything else you need Grbl to do everytime you start up your machine. At the moment, Grbl will store three blocks of g-code as a system default, but it can store anywhere from 1 to 5, as a compile-time option (changing config.h and re-compiling). 
+`$Nx` are the startup blocks that Grbl runs everytime you power on Grbl or reset Grbl. In other words, a startup block is a line of g-code that you can have Grbl auto-magically run to set your g-code defaults, or anything else you need Grbl to do everytime you start up your machine. At the moment, Grbl will store two blocks of g-code as a system default, but it can store anywhere from 1 to 5, as a compile-time option (changing config.h and re-compiling). 
 
 So, when connected to Grbl, type `$N` and then enter. Grbl should respond with something short like:
 ```
@@ -83,6 +83,8 @@ Grbl 0.8c ['$' for help]
 G21G54G17ok
 ```
 If you have multiple g-code startup blocks, they will print back to you in order upon every startup. And if you'd like to clear one of the startup blocks, type `N0=` without anything following the equal sign.
+
+IMPORTANT: Be very careful when storing any motion (G0/1,G2/3,G28/30) commands in the startup blocks. These motion commands will run everytime you reset or power up Grbl, so if you have an emergency situation and have to e-stop and reset, a startup block move can and will likely make things worse quickly.
 
 # Grbl's `$x=val` settings and what they mean
 

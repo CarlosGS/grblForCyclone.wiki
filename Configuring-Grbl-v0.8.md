@@ -207,7 +207,7 @@ Homing seek rate is the homing cycle search rate, or the rate at which it first 
 
 ### $21 - Homing debounce, ms
 
-Whenever a switch triggers, some of them can have electrical/mechanical noise that actually 'bounce' the signal high and low for a few microseconds before settling in. To solve this, you need to debounce the signal, either by hardware with some kind of signal conditioner or by software with a short delay to let the signal finish bouncing. Grbl performs a short delay only homing when locating machine zero. Set this delay value to whatever your switch needs to get repeatable homing. In most cases, 5-25 microseconds is fine.
+Whenever a switch triggers, some of them can have electrical/mechanical noise that actually 'bounce' the signal high and low for a few milliseconds before settling in. To solve this, you need to debounce the signal, either by hardware with some kind of signal conditioner or by software with a short delay to let the signal finish bouncing. Grbl performs a short delay only homing when locating machine zero. Set this delay value to whatever your switch needs to get repeatable homing. In most cases, 5-25 milliseconds is fine.
 
 ### $22 - Homing pull-off, mm
 
@@ -275,7 +275,7 @@ This toggles the block delete comment character '/', where if encounter and enab
 This toggles single block mode in the g-code parser. When enabled, the g-code parser will only parse and execute one valid g-code block at a time and feed holds after the movement. Only when a cycle-start command is issued will Grbl parse and execute the next block. This is way to test out a program one block at a time. When disabled, the program should resume as normal.
 
 ### `$S3` - Toggle optional stop
-This toggles whether or not the g-code parser performs a program stop when encountering an M1 optional stop g-code command. If toggled on, it will execute an M2 program stop. If toggled off, it will ignore the command and resume to the next command. 
+This toggles whether or not the g-code parser performs a program stop when encountering an M1 optional stop g-code command. If toggled on, it will execute an M0 program pause/stop, where a cycle start will resume. If toggled off, it will ignore the command and resume to the next command. 
 
 ### `$X` - Kill alarm lock
 Grbl's alarm mode is a state when something has gone critically wrong, like a hard limit or an abort during a cycle, or if Grbl doesn't know its position. By default, if you have homing enabled and power-up the Arduino, Grbl enters the alarm state, because it does not know its position. The alarm mode will lock all all g-code blocks until the '$H' homing cycle has been performed. Or if a user needs to override the alarm lock to move their axes off their limit switches, for example, '$X' kill alarm lock will override the locks and allow g-code functions to work again.  

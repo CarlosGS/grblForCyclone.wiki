@@ -14,7 +14,7 @@ $S0 (toggle check gcode)
 $S1 (toggle blk del)
 $S2 (toggle single blk)
 $S3 (toggle opt stop)
-$X (kill homing lock)
+$X (kill alarm lock)
 $H (run homing cycle)
 ~ (cycle start)
 ! (feed hold)
@@ -82,6 +82,8 @@ Grbl 0.8c ['$' for help]
 G21G54G17ok
 ```
 If you have multiple g-code startup blocks, they will print back to you in order upon every startup. And if you'd like to clear one of the startup blocks, type `N0=` without anything following the equal sign.
+
+Also, if you have homing enabled, the startup blocks will execute immediately after the homing cycle, not at startup. 
 
 IMPORTANT: Be very careful when storing any motion (G0/1,G2/3,G28/30) commands in the startup blocks. These motion commands will run everytime you reset or power up Grbl, so if you have an emergency situation and have to e-stop and reset, a startup block move can and will likely make things worse quickly.
 
@@ -177,7 +179,8 @@ To use hard limits with Grbl, the limit pins are held high with an internal pull
 
 Just know, that a hard limit event is considered to be critical event, where steppers immediately stop and will have likely lost steps. Grbl doesn't have any feedback on position, so it can't guarantee it has any idea where it is. So, if a hard limit is triggered, Grbl will go into an infinite loop ALARM mode, giving you a chance to check your machine and forcing you to reset Grbl. Remember it's a purely a safety feature.
 
-(May need a soft-reset or power cycle to load the change.)
+If you have issues with the hard limit switch constantly triggering after you reset, a soft-reset will reset Grbl into an alarm state, where you can access the settings and Grbl commands, but all g-codes and startup blocks will be locked out. So you can disable the hard limits setting and then $X unlock the alarm. Or, you can wire in a normally-closed switch in series with ground to all the limit switches to disconnect the switches temporarily so you can have Grbl move your axes off the switches.
+
 
 ### $17 - Homing cycle, bool
 
@@ -200,7 +203,7 @@ The homing cycle first searches for the limit switches at a higher seek rate, an
 
 ### $20 - Homing seek, mm/min
 
-Homing seek rate is the homing cycle search rate, or the rate at which it first tries to find the limit switches. Adjust to whatever rate gets to the limit switches in a short enough time without crashing into your limit switches if they come in too fast.
+Homing seek rate is the homing cycle search rate, or the rate at which it first tries to find the limit switches. Adjust to whatever rate gets to the limit switches in a short enough time without crashing into your limit switches if they come in too fast. This seek rate behaves a little differently than the main stepper driver. Instead of the rate from point to point, it just moves all of the axes at the same individual rate, regardless of how many axes are moving at the same time. So, the XY seek move will seem to move about 41% faster than if you would move it with a G1 command. (You can disable this in config.h if it bothers you. It's there to speed up the homing cycle.)
 
 ### $21 - Homing debounce, ms
 
@@ -208,7 +211,9 @@ Whenever a switch triggers, some of them can have electrical/mechanical noise th
 
 ### $22 - Homing pull-off, mm
 
-To play nice with the hard limits feature, where homing can share the same limit switches, the homing cycle will move off the all of the limit switches by this pull-off travel after it completes. In other words, it helps to prevent accidental triggering of the hard limit after a homing cycle.
+To play nice with the hard limits feature, where homing can share the same limit switches, the homing cycle will move off the all of the limit switches by this pull-off travel after it completes. In other words, it helps to prevent accidental triggering of the hard limit after a homing cycle. 
+
+The homing seek rate setting controls how quickly the pull-off maneuver moves, like a G1 command.
 
 
 
@@ -272,8 +277,10 @@ This toggles single block mode in the g-code parser. When enabled, the g-code pa
 ### `$S3` - Toggle optional stop
 This toggles whether or not the g-code parser performs a program stop when encountering an M1 optional stop g-code command. If toggled on, it will execute an M2 program stop. If toggled off, it will ignore the command and resume to the next command. 
 
-### `$X` - Kill homing lock
-When homing is enabled via settings, Grbl will lock out all g-code functions until the homing cycle is performed to (re)locate machine zero. This happens if Grbl does not know it's position upon startup or some critical event threw off positioning like hard limits. However, there can be instances that a user may need to override the locks and move the axes. This command does that. It removes the lock, but since position may have been lost, tread carefully. This should only by used in these types of emergency circumstances and homing should be perform immediately afterwards. 
+### `$X` - Kill alarm lock
+Grbl's alarm mode is a state when something has gone critically wrong, like a hard limit or an abort during a cycle, or if Grbl doesn't know its position. By default, if you have homing enabled and power-up the Arduino, Grbl enters the alarm state, because it does not know its position. The alarm mode will lock all all g-code blocks until the '$H' homing cycle has been performed. Or if a user needs to override the alarm lock to move their axes off their limit switches, for example, '$X' kill alarm lock will override the locks and allow g-code functions to work again.  
+
+But, tread carefully!! This should only be used in emergency situations. The position has likely been lost, and Grbl may not be where you think it is. So, it's advised to use G91 incremental mode to make short moves. Then, perform a homing cycle or reset immediately afterwards. 
 
 ### `$H` - Run homing cycle
 This command is the only way to perform the homing cycle in Grbl. Previously, G28 and G30 would automatically start the homing cycle, but this is incorrect according to the g-code standards. Homing is a completely separate command handled by the controller. G28 and G30 only move to a 'home' position that is stored in the g-code parameters, which can be located anywhere in the machine.

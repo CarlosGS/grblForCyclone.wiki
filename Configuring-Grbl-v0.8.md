@@ -10,10 +10,7 @@ $G (view parser state)
 $N (view startup blocks)
 $x=value (save Grbl setting)
 $Nx=line (save startup block)
-$S0 (toggle check gcode)
-$S1 (toggle blk del)
-$S2 (toggle single blk)
-$S3 (toggle opt stop)
+$C (check gcode mode)
 $X (kill alarm lock)
 $H (run homing cycle)
 ~ (cycle start)
@@ -259,23 +256,12 @@ The `?` command immediately returns the real-time current position of Grbl, both
 MPos:[5.529,0.560,7.000],WPos:[1.529,-5.440,-0.000]
 ```
 
-# Switches `$S0 $S1 $S2 $S3` and Other Commands `$H $X ~ ! Ctrl-X`
+#  Other Commands `$C $X $H` `~ ! Ctrl-X`
 
-Switches are Grbl internal state settings that can't be controlled directly by g-code. These switches are often found on professional CNC machines as a way to improve their workflow or to test out their new g-code program. How these are used are dependent on the user, but they are always a handy tool to have.
-
-### `$S0` - Toggle check gcode
+### `$C` - Check gcode mode
 This toggles the Grbl's gcode parser to take all incoming blocks process them completely, as it would in normal operation, but it does not move any of the axes, ignores dwells, and powers off the spindle and coolant. This is intended as a way to provide the user a way to check how their new g-code program fares with Grbl's parser and monitor for any errors.
 
 When toggled off, Grbl will perform an automatic soft-reset (^X). This is for two purposes. It simplifies the code management a bit. But, it also prevents users from starting a job when their g-code modes are not what they think they are. A system reset always gives the user a fresh, consistent start. 
-
-### `$S1` - Toggle block delete
-This toggles the block delete comment character '/', where if encounter and enabled, the g-code parser will comment and ignore any characters afterwards. Otherwise, if disabled, the parser will execute any commands after the block delete '/'. This is can be used to block delete out coolant commands when testing out a program like during a dry run, so you don't waste coolant or get things messy for no good reason.
-
-### `$S2` - Toggle single block
-This toggles single block mode in the g-code parser. When enabled, the g-code parser will only parse and execute one valid g-code block at a time and feed holds after the movement. Only when a cycle-start command is issued will Grbl parse and execute the next block. This is way to test out a program one block at a time. When disabled, the program should resume as normal.
-
-### `$S3` - Toggle optional stop
-This toggles whether or not the g-code parser performs a program stop when encountering an M1 optional stop g-code command. If toggled on, it will execute an M0 program pause/stop, where a cycle start will resume. If toggled off, it will ignore the command and resume to the next command. 
 
 ### `$X` - Kill alarm lock
 Grbl's alarm mode is a state when something has gone critically wrong, like a hard limit or an abort during a cycle, or if Grbl doesn't know its position. By default, if you have homing enabled and power-up the Arduino, Grbl enters the alarm state, because it does not know its position. The alarm mode will lock all all g-code blocks until the '$H' homing cycle has been performed. Or if a user needs to override the alarm lock to move their axes off their limit switches, for example, '$X' kill alarm lock will override the locks and allow g-code functions to work again.  

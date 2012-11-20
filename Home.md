@@ -44,7 +44,7 @@ The most requested feature that we really wanted to have was a nice and advanced
 
 ###Limitations by design
 
-We have limited g-code-support by design. Grbl supports all the common operations encountered in output from CAM-tools, but leave some human g-coders frustrated. No variables, no tool offsets, no functions, no canned cycles, no arithmetic and no control structures. Just the basic machine operations and capabilities. We have yet to find a CAM-generated file that failed to run, though.
+We have limited g-code-support by design. Grbl supports all the common operations encountered in output from CAM-tools, but leave some human g-coders frustrated. No variables, no tool offsets, no functions, no canned cycles, no arithmetic and no control structures. Just the basic machine operations and capabilities. Anything more complex, we think interfaces can handle those quite easily and translate them for Grbl.
 
 ### New features in v0.8!
 A lot has happened since the v0.7. We're pushing real hard to create a simple, yet powerful CNC controller for the venerable Arduino. Here's a list of the new things that have come to v0.8.

@@ -40,7 +40,7 @@ Most configuration options can be set at runtime and is saved in eeprom between 
 
 ###Acceleration management
 
-The most requested feature that we really wanted to have was a nice and advanced look-ahead acceleration manager. In early versions, some users were not able to run their CNCs at full speed without some kind of easing. Grbl’s full acceleration-management with look ahead planner will ease into the fastest feed rates and brake before sharp corners for fast yet jerk free operation.
+The most requested feature that we really wanted to have was a nice and advanced look-ahead acceleration manager. In early versions, some users were not able to run their CNCs at full speed without some kind of easing. Grbl’s full acceleration-management with look ahead planner will ease into the fastest feed rates and brake before sharp corners for fast yet jerk free operation. A lot of work went into this to make sure motions are solid. Here's a [link](http://onehossshay.wordpress.com/2011/09/24/improving_grbl_cornering_algorithm/) describing our high speed cornering algorithm.
 
 ###Limitations by design
 

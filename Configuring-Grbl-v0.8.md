@@ -67,18 +67,18 @@ $N0=
 $N1=
 ok
 ```
-Not much to go on, but this just means that there is no g-code block stored in line `N0` for Grbl to run upon startup. `$N1` is the next line to be run. (If you re-compile to have more, it will execute in order on to `$N4`.)
+Not much to go on, but this just means that there is no g-code block stored in line `$N0` for Grbl to run upon startup. `$N1` is the next line to be run. (If you re-compile to have more, it will execute in order on to `$N4`.)
 
 To set a startup block, type `$N0=` followed by a valid g-code block and an enter. Grbl will run the block to check if it's valid and then reply with an `ok` or an `error:` to tell you if it's successful or something went wrong. 
 
-For example, say that you want to use your first startup block `N0` to set your g-code parser modes like G54 work coordinate, G21 inches mode, G17 XY-plane. You would type `N0=G21 G54 G17` with an enter and you should see an 'ok' response. You can then check if it got stored by typing `$N` and you should now see a response like `$N0=G21G54G17`.
+For example, say that you want to use your first startup block `$N0` to set your g-code parser modes like G54 work coordinate, G21 inches mode, G17 XY-plane. You would type `$N0=G21 G54 G17` with an enter and you should see an 'ok' response. You can then check if it got stored by typing `$N` and you should now see a response like `$N0=G21G54G17`.
 
 Once you have a startup block stored in Grbl's EEPROM, everytime you startup or reset you will see your startup block printed back to you and a response from Grbl to indicate if it ran ok. So for the previous example, you'll see:
 ```
 Grbl 0.8c ['$' for help]
 G21G54G17ok
 ```
-If you have multiple g-code startup blocks, they will print back to you in order upon every startup. And if you'd like to clear one of the startup blocks, type `N0=` without anything following the equal sign.
+If you have multiple g-code startup blocks, they will print back to you in order upon every startup. And if you'd like to clear one of the startup blocks, type `$N0=` without anything following the equal sign.
 
 Also, if you have homing enabled, the startup blocks will execute immediately after the homing cycle, not at startup. 
 
@@ -223,7 +223,7 @@ Grbl provides three commands to report its current state and where it is. Of the
 This command prints all of the active gcode modes that the parser will interpret any incoming command. These modes include G20/G21 inches/mm mode, G54-G59 active work coordinate system, G0/G1/G2/G3 active motion mode, G17/G18/G19 active plane selection, G90/G91 absolute mode, G93/G94 inverse feed rate mode, M0/M1/M2 program flow, M3/M4/M5 spindle state, M8/M9 coolant state, T tool number, and F active feed rate. It will also list any active `$Sx` Grbl switches, like `$S1` block delete. When called, Grbl will return a line like this:
 
 ```
-G0 G54 G17 G21 G90 G94 M0 M5 M9 T0 F500.000
+[G0 G54 G17 G21 G90 G94 M0 M5 M9 T0 F500.000]
 ```
 
 ### `$#` - View gcode parameters
@@ -235,15 +235,15 @@ G54-G59 work coordinates can be changed via the `G10 L2 Px` or `G10 L20 Px` comm
 When `$#` is called, Grbl will respond with the stored offsets from machine coordinates for each system as follows.
 
 ```
-G54:[4.000,0.000,0.000]
-G55:[4.000,6.000,7.000]
-G56:[0.000,0.000,0.000]
-G57:[0.000,0.000,0.000]
-G58:[0.000,0.000,0.000]
-G59:[0.000,0.000,0.000]
-G28:[1.000,2.000,0.000]
-G30:[4.000,6.000,0.000]
-G92:[0.000,0.000,0.000]
+[G54:4.000,0.000,0.000]
+[G55:4.000,6.000,7.000]
+[G56:0.000,0.000,0.000]
+[G57:0.000,0.000,0.000]
+[G58:0.000,0.000,0.000]
+[G59:0.000,0.000,0.000]
+[G28:1.000,2.000,0.000]
+[G30:4.000,6.000,0.000]
+[G92:0.000,0.000,0.000]
 ```
 
 For the most part, these offset are not particularly useful unless you have homing enabled. If you do have homing enabled, these are wonderfully awesome, because once you home, you can always move back to same stored position by using the work coordinate systems within the accuracy of your machine. Or if you are making multiple parts and have a tool path for just one part, all you have to do is setup your work coordinate systems to the location where the next part is going to be made and re-run that same code.
@@ -253,7 +253,7 @@ For the most part, these offset are not particularly useful unless you have homi
 The `?` command immediately returns Grbl's active state and the real-time current position, both in machine coordinates and work coordinates. This may be sent at any time and works asynchronously with all other processes that Grbl is doing. The `$13` Grbl setting determines whether it reports millimeters or inches. When `?` is pressed, Grbl will immediately reply with something like the following:
 
 ```
-[Idle,MPos:5.529,0.560,7.000,WPos:1.529,-5.440,-0.000]
+<Idle,MPos:5.529,0.560,7.000,WPos:1.529,-5.440,-0.000>
 ```
 
 The active states Grbl can be in are: **Idle, Queue, Run, Hold, Home, Alarm, Check** 

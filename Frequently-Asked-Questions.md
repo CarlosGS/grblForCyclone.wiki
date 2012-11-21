@@ -54,7 +54,7 @@ Also, if you are dropping lines when streaming, this could be caused by a proble
 ## G-codes
 
 #### Where are g-codes defined? What do each of them do? 
-Grbl follows the NIST NGC/RS274 v3 standard for numerical control, aka g-code. EMC2 and Mach3 follows this standard very closely as well. Click the [link](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.15.7813) to download and read the g-code standard document.
+Grbl follows the NIST NGC/RS274 v3 standard for numerical control, aka g-code. EMC2 and Mach3 follows this standard very closely as well. Click the [link](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.15.7813) to download and read the g-code standard document. LinuxCNC.org also provides great documentation on their g-codes, which follow the same standard as we do (for the most part). [G-codes](http://www.linuxcnc.org/docs/2.5/html/gcode/gcode.html) [M-codes](http://www.linuxcnc.org/docs/2.5/html/gcode/m-code.html) [Other codes] (http://www.linuxcnc.org/docs/2.5/html/gcode/other-code.html)
 
 #### Why are some of Grbl's g-codes a little different as on some other CNC machines?
 While we follow the NIST NGC/RS274 v3 standard, this is actually not completely standardized between all existing CNC machines and manufacturers. Numerical control is pretty old, arcane, and predates MS-DOS. In other words, it's a mess. There have been pushes to standardized it, like by NIST, and it has been successful for the most of common g-code commands. Yet, there are a few g-codes that are not standardized, like the g-codes G28/G30, G92.X, etc. It's a goal of Grbl to strictly follow one published standard so that people may build off of it, so that not to muddy the g-code waters even more.

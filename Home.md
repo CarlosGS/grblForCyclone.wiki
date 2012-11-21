@@ -21,7 +21,7 @@ The G-code interpreter implements a subset of the NIST rs274/ngc standard and is
  * Dwell (G4)
  * Plane Selection (G17,G18,G19)
  * Units (G20,G21)
- * Go Home* (G28,G30)
+ * Go Home* (G28,G30) *[Incorrectly performed the homing cycle]
  * Distance Modes (G90,G91)
  * Feedrate Modes (G93,G94)
  * Coordinate Offset (G92)

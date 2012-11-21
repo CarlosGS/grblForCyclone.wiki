@@ -36,7 +36,7 @@ The G-code interpreter implements a subset of the NIST rs274/ngc standard and is
  * Program Pause and End (M0,M2,M30)
  * Coolant Control (M8,M9)
 
-Most configuration options can be set at runtime and is saved in eeprom between sessions and even retained between different versions of Grbl as you upgrade the firmware.
+Most configuration options can be set at runtime and is saved in eeprom between sessions and even retained between different versions of Grbl as you upgrade the firmware. For descriptions of these g-codes, we follow the [NIST g-code guidelines](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.15.7813) and LinuxCNC.org also provides great documentation for these as well. [(G-codes)](http://www.linuxcnc.org/docs/2.5/html/gcode/gcode.html) [(M-codes)](http://www.linuxcnc.org/docs/2.5/html/gcode/m-code.html) [(Other codes)] (http://www.linuxcnc.org/docs/2.5/html/gcode/other-code.html)
 
 ###Acceleration management
 

@@ -49,4 +49,4 @@ _Last Updated: 2012-02-03 by edwardrford._
 
 ## Other Resources:
 * **[DANK](http://dank.bengler.no/-/page/show/5473_connectinggrbl)** Last updated 2/2011.
-* **[GRBL Pinout](http://github.com/grbl/grbl/wiki/GRBL-Pinout)**
+* **[Connecting Grbl to an H-bridge Driver](https://github.com/grbl/grbl/wiki/H-Bridge-as-stepper-driver)

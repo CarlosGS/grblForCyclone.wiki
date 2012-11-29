@@ -35,4 +35,4 @@ See https://github.com/grbl/grbl/issues/145 for more info
 * http://www.eetimes.com/design/other/4026992/Linear-motor-control-without-the-math-item-1
  * source: https://gist.github.com/4167138
 * http://fab.cba.mit.edu/classes/MIT/961.09/projects/i0/doc8017.pdf
-
+* http://www.hwml.com/LeibRamp.htm

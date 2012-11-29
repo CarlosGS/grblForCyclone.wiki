@@ -6,6 +6,8 @@ See https://github.com/grbl/grbl/issues/145 for more info
 ## Requirements
 - Depending on the highest supported step rate, currently at 30kHz, the step generation interrupt must complete, in the worst case scenario, to within about 50%-70% of the step period. So for 30kHz, a step is generated every 33 microseconds, hence the interrupt must complete within 15-25 microseconds. Build v0.8c testing showed the step generation during cruising was an acceptable 20-25 microseconds per step pulse, but a lengthy calculation during every velocity change was found to add another 45 microseconds. This causes occasional steps to be delayed (not lost) and is particularly noticeable with acceleration transitions at high step rates greater than 15 kHz as audible "thumps".
 
+- The algorithm must be simple and flexible, meaning that it's not strictly tuned for one particular microcontroller and can be easily modified later. 
+
 - The step generation must play nice with the execution of feed holds and feed rate overrides. The current implementation of feed holds may be modified but functionality cannot. Feed rate overrides have yet to be installed and this should be a major consideration when surveying new step generation algorithms. 
 
 - A user configurable direction pin delay must be installed. Some users have experienced issues with the current implementation of the direction pin setting, as their systems require delays reportly ranging from 10usec to 30usec.

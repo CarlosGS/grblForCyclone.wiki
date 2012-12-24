@@ -25,7 +25,7 @@ We are looking into this, but this may be an unavoidable problem with straight-u
 
 When the Arduino board is USB powered and the stepper drivers have their own logic voltage supply, don't forget to connect the ground of both circuits.
 
-## Connecting Grbl
+## Configuring Grbl
 
 #### Writing individual settings is tedious. Is there a way to speed this up?
 Yes, there is a very simple way to write all of your settings at once. Just copy and paste the current settings to a text file, meaning the whole print-out of the '$$' command with labels and all. Grbl will ignore those labels because they are inside '()' comments. Change the values after the '=' characters to whatever you need. Save the file and stream it to grbl using the 'simple_stream.py' streaming script in the '/script' folder of our repo. (You must use the simple_stream.py, not stream.py. There is an issue with the EEPROM writing interfering with how stream.py manipulates the read buffer.) Once it's streamed, all your settings are updated!

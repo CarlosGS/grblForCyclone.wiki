@@ -4,7 +4,8 @@ _Please feel free to contribute more up-to-date answers or questions!_
 ## Compiling Grbl
 
 #### Where can I download a pre-compiled Grbl HEX file to flash onto my Arduino?
-The pre-compiled Grbl HEX files are located in the [Downloads](https://github.com/grbl/grbl/downloads) tab on the main front page.
+Links to pre-compiled Grbl HEX files are located down near the bottom of the main front page in the README area.
+
 #### The HEX file is larger than 32K that the Arduino will hold. Will it still upload?
 Yes, it should. The compiled HEX file is in hexidecimal format, not binary. So it can be somewhat larger than the 32K flash limit on Arduinos. No more than about double the 32K, though.
 

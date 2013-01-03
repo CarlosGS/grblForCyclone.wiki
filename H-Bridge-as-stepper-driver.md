@@ -1,4 +1,4 @@
-UPDATE: This page is out-dated and works only with Grbl v0.7 branch. Recent versions do not work with this and contain too-many-to-list bug fixes since then. Grbl doesn't officially support H-bridge drivers, but if you have updated code to work with the new version, please let us know!
+_UPDATE: This page is out-dated and works only with the Grbl v0.7 branch.  Grbl doesn't officially support H-bridge drivers and recent versions do not work with this code. There are also have been too-many-to-list bug fixes pushed since v0.7. But if you have updated code to work with the new versions, please let us know!_
 
 GRBL can also be used to create the step pulses. This allows simple transistor arrays such as the uln2003 to be used as stepper driver. 
 Example wiring can be found [here](http://ssecganesh.blogspot.de/2008/05/driving-stepper-motor-using-uln2003.html).

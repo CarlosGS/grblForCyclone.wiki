@@ -26,7 +26,7 @@ Note the only change between the two versions is the _-c_ flag from the _stk500v
 
 
 # For Windows: 
-_Last updated: 2012-01-19 by edwardrford. (Tested on Windows XP/7 and Arduino ?)_
+_Last updated: 2013-01-24 by dmalicky. (Tested on Windows XP/7 and Arduino Uno)_
 
 Flashing a hex file to your Arduino is simple with windows. First, plug in your Arduino into any USB port of your Windows machine and then determine the assigned COM port of your Arduino.
 
@@ -44,19 +44,19 @@ To Determine your Arduino's COM port:
 
 To flash a grbl hex to an Arduino:
 
-1. Download and extract [**xloader**.](http://xloader.russemotto.com)
+1. Download and extract [**XLoader**.](http://xloader.russemotto.com)
 
-2. Open **xloader** and select your Arduino's COM port from the drop down menu on the lower left.
+2. Open **XLoader** and select your Arduino's COM port from the drop down menu on the lower left.
 
-3. Set the BAUD Speed to 57600.
+3. Select the appropriate device from the dropdown list titled "_Device_".
 
-4. Select the appropriate device from the dropdown list titled "_Device_".
+4. Check that Xloader set the correct baud rate for the device: 57600 for Duemilanove/Nano (ATmega 328) or 115200 for Uno (ATmega 328).
 
 5. Now use the browse button on the top right of the form to browse to your grbl hex file.
 
 6. Once your grbl hex file is selected, click "_Upload_"
 
-After clicking upload, you'll see the RX/TX lights going wild on your Arduino. The upload process generally takes about 10 seconds to finish. Once completed, a message will appear in the bottom left corner of **xloader** telling you how many bytes were uploaded. If there was an error, it would show instead of the total bytes uploaded.
+After clicking upload, you'll see the RX/TX lights going wild on your Arduino. The upload process generally takes about 10 seconds to finish. Once completed, a message will appear in the bottom left corner of **XLoader** telling you how many bytes were uploaded. If there was an error, it would show instead of the total bytes uploaded.
 Steps should be similar and may be done through the command prompt.
 
 ### Additional Windows Resources:

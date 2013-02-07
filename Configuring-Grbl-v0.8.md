@@ -168,7 +168,7 @@ In a more professional CNC environment, pros start a job by loading up their pro
 Another way of saying that might be:
 
 If $14=0 then some gcode commands like Xn, Yn etc. won't happen when you enter them at a serial terminal.
-If $14=0 then the gcode motion commands will happen. 
+If $14=1 then the gcode motion commands will happen. 
 
 Apparently big cnc's won't execute gcode until the operator presses a 'cycle start' button. The gcode commands were received but queued and awaiting the 'cycle start' button. Makes sense yes? When $14=0 then that's how grbl acts too. You need the button! (in which case attach the feed-hold button too!).
 

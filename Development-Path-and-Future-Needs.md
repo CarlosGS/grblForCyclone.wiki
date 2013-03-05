@@ -1,8 +1,8 @@
 _This page is intended to be a central place where grbl future development path of features are listed. Feel free to discuss and place any insightful comments into the 'Issues' messaging board._
-# v0.7 - Branch: grbl/master
+# v0.7
 Development finished. Only bug fixes will be applied to this branch.
 
-# v0.8 - Branch: grbl/edge
+# v0.8 - Branch: grbl/master
 
 * **Run-time execution:** Done.
 * **Feed hold and resume:** Done.
@@ -15,7 +15,7 @@ Development finished. Only bug fixes will be applied to this branch.
 * **Runtime Command Pins**: Done.
 * **XON/XOFF software flow control**: Done. But only possible on Arduinos with FTDI USB chips.
 
-# v0.9 - _(TBD: Future feature list...)_
+# v0.9- Branch: grbl/edge (TBD: Future feature list...)_
 * **Axis acceleration independence**: Currently, grbl has one acceleration limit parameter, but in most machines the acceleration limits are not equal for all three axes. More often than not, they are much different, i.e. CNC router table movements or mill Z-axis spindle vertical movement. The planner will need to be re-written to account for these, but it's difficult to say how much of a cycle budget there will be when v0.8 is finished. So for now it's placed into v0.9 as a future development.
 
 * **Real-time adjustable feedrates**: On Haas CNCs, there is a feature with 5%, 25%, 50%, and 100% real-time feedrate adjustments. This is primarily for testing and proofing g-code programs and to adjust feedrates live, if a cutting tool is chattering and needs to be slightly sped up or down. The main issue is how to react to these de/ac-celeration changes real-time without skipping steps under an uncontrolled change. This may be difficult to do with the current code structure, but as Jens Geisler suggests, "An external interface could break every move into small segments and feed them just ahead of time into grbl's move buffer, so when the user requests to change the feedrate, it take a maximum of one full buffer worth of short moves before the new speed can take effect. To keep the free spirit of grbl, the feeder should be implemented maybe in java using rxtx for serial communication." There's much to be debated on this one.

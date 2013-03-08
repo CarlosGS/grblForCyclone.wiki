@@ -90,11 +90,11 @@ IMPORTANT: Be very careful when storing any motion (G0/1,G2/3,G28/30) commands i
 
 Grbl needs to know how far each step will take the tool in reality. To calculate steps/mm for an axis of your machine you need to know:
 
-* The turns per mm of the lead screw
+* The mm per revolution of the lead screw
 * The full steps per revolution of your steppers (typically 200)
 * The microsteps per step of your controller (typically 1, 2, 4, 8, or 16). _Tip: Using high microstep values (e.g 16) can reduce your stepper motor torque, so use the lowest that gives you the desired axes resolution and comfortable running properties._
 
-The steps/mm can then be calculated like this: ```steps_per_mm = (steps_per_revolution*microsteps)/turns_per_mm```
+The steps/mm can then be calculated like this: ```steps_per_mm = (steps_per_revolution*microsteps)/mm_per_rev```
 
 Compute this value for every axis and write these settings to Grbl.
 

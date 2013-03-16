@@ -31,6 +31,9 @@ When the Arduino board is USB powered and the stepper drivers have their own log
 #### Writing individual settings is tedious. Is there a way to speed this up?
 Yes, there is a very simple way to write all of your settings at once. Just copy and paste the current settings to a text file, meaning the whole print-out of the '$$' command with labels and all. Grbl will ignore those labels because they are inside '()' comments. Change the values after the '=' characters to whatever you need. Save the file and stream it to grbl using the 'simple_stream.py' streaming script in the '/script' folder of our repo. (You must use the simple_stream.py, not stream.py. There is an issue with the EEPROM writing interfering with how stream.py manipulates the read buffer.) Once it's streamed, all your settings are updated!
 
+#### Homing cycle isn't working right! The movements are all going in wrong directions!
+Grbl's homing cycle assumes you have set up axes directions correctly. So on a standard mill, this means the positive directions for each axis is: z-axis spindle moves up, y-axis table moves toward you, and x-axis table moves to the left. Once you have this setup, the homing cycle defaults to searching for the limit switch all in the positive direction, starting with the z-axis and followed by the x-axis and y-axis together. If you happen to place one of your limit switches on the other end of travel on one of your axes, then you can use the homing direction mask to have it search in the negative direction. LinuxCNC.org has a great diagram on their website describing the proper coordinate system setup.
+
 ## Using Grbl
 
 #### How do I connect and start using Grbl?
@@ -65,6 +68,9 @@ Grbl follows the NIST NGC/RS274 v3 standard for numerical control, aka g-code. E
 
 #### Why are some of Grbl's g-codes a little different as on some other CNC machines?
 While we follow the NIST NGC/RS274 v3 standard, this is actually not completely standardized between all existing CNC machines and manufacturers. Numerical control is pretty old, arcane, and predates MS-DOS. In other words, it's a mess. There have been pushes to standardized it, like by NIST, and it has been successful for the most of common g-code commands. Yet, there are a few g-codes that are not standardized, like the g-codes G28/G30, G92.X, etc. It's a goal of Grbl to strictly follow one published standard so that people may build off of it, so that not to muddy the g-code waters even more.
+
+#### Then why do you use some of LinuxCNC's g-codes rather than only the NIST standard? Are you muddying the g-code waters? 
+Yes, in a way. The NIST standard only cover the basic functions. There are some really useful g-code functions that other CNC machines and manufacturers use that aren't covered by NIST. We picked one, LinuxCNC, which is user supported, open-source and familiar to hobbyists already. So we think that just as long as we stick to one, everyone's happy.
 
 #### Why would you separate a circle into multiple arcs? Not just draw a full circle?
 This comes from a problem of how the arc are defined in g-codes. In radius mode **R**, solving the path for a complete circle or semi-circle will cause severe numerical round-off problems that are unavoidable. This can lead to an error in the tool path. In fact, NIST guidelines state only use **R** mode for arc angles from 0- 165 and 195-345 degrees. Some CNC manufacturers actually don't allow users to draw a complete circle to avoid this problem altogether, limiting users to either a maximum 90 or 180 degree arc motions only. It is good practice to seperate all of your arc motions into 90 or 180 degree motions. However, incremental arc mode **I,J** does not have this problem, but it's still good practice to separate your arcs.

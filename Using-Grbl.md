@@ -1,6 +1,6 @@
-_This wiki is intended to provide various instructions on how to use Grbl. Please feel free to contribute more up-to-date._
+_This wiki is intended to provide various instructions on how to use Grbl. Please feel free to contribute and help keep this page up-to-date!_
 
-## How to Connect to Grbl. (The easy way!)
+## How to Use Grbl. (The easy way!)
 After flashing Grbl to your Arduino, connecting to Grbl is pretty simple. You can use the Arduino IDE itself to connect to Grbl. Experiment or play with it, just to see if you like it. Other serial port programs, like CoolTerm or PuTTY, work great too. The instructions are pretty much the same. 
 
 * Open up the Arduino IDE and make sure your Arduino with Grbl is connected to your USB port.
@@ -10,9 +10,9 @@ After flashing Grbl to your Arduino, connecting to Grbl is pretty simple. You ca
  * Make sure you change the "No line ending" drop-down menu to "Carriage return". If you are using any other serial port program, you must do the same.
  * If you haven't received the welcome message or some garbled characters, make sure that the baud rate is set at 9600 (our standard build baud rate).
 
-From here, you can simply start sending Grbl some g-code commands, and it'll perform them for you. Or, you can type ```$``` to get some help on what some of Grbl's special commands are and write some of your machine settings into Grbl's EEPROM memory.
+From here, you can simply start sending Grbl some g-code commands, and it'll perform them for you. Or, you can type ```$``` to get some help on what some of Grbl's special commands are or how to write some of your machine settings into Grbl's EEPROM memory.
 
-When have started to feel comfortable with g-code/CNC and you want to run a whole program, we recommend that you use one of the many great GUIs that users have written to stream your complete g-code programs to Grbl and fully harness its capabilities.
+When have started to feel comfortable with g-code/CNC and you're ready to run a whole g-code program, we recommend that you use one of the many great GUIs that users have written to stream your g-code programs to Grbl and to fully harness all of Grbl's capabilities.
 
 ## How to Stream G-Code Programs to Grbl
  
@@ -20,6 +20,8 @@ When have started to feel comfortable with g-code/CNC and you want to run a whol
 
 #### [Universal G-code Sender (UGS)](https://github.com/winder/Universal-G-Code-Sender)
 ![UGS main window](https://raw.github.com/winder/Universal-G-Code-Sender/master/pictures/1.0.6_command_table.png)
+![UGS visualizer](https://github.com/winder/Universal-G-Code-Sender/raw/master/pictures/1.0.6_visualizer.png)
+
 A full-featured GUI, developed by @wwinder, that streams, g-code visualizer, and has complete control and feedback functionality for Grbl's higher level features. It's written in Java, which means it can be run on any Java-capable machine including the RaspberryPi! The Grbl group works closely with this project and highly recommend using this GUI. If you find any issues or would like to request more GUI features, @wwinder has done a wonderful job in completing many of the requests.
 
 #### Python Streaming Scripts:  

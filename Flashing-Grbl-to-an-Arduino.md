@@ -24,10 +24,10 @@ Note the only change between the two versions is the _-c_ flag from the _stk500v
 ### Additional Mac Resources:
 * **[DANK](http://dank.bengler.no/-/page/show/5471_gettinggrbl)** _(Last updated 2/2011)_
 
-* ** OSX 10.8.4  flashing script by [Typpa] ** update 24/08/013
+*  OSX 10.8.4  flashing script by [Typpa] ** update 24/08/013
 https://www.dropbox.com/sh/14var2n2kn29s21/OZz0fLeVJq
 download and change on .txt the name of your mac "Typpa" add execute from Terminal
- type: bash grblflash
+ type: bash grblflash.txt
  
  ready 
 

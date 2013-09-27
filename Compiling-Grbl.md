@@ -9,11 +9,13 @@ The trickiest part is setting up the environment path for the compilers included
 
 **To add the compiler path:** Open the Terminal.app in /Applications/Utilities. 
 
-Then type: `nano ~/.bashrc` to edit your shell config file.  
+Then type: `nano ~/.bashrc` to edit your shell config file. 
 
 Now add this line at the end of the file: `export PATH=$PATH:/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/avr/bin` or whatever your path happens to be.
 
 Press _Crtl-X_ to exit and select _Yes_ to save the file. Now you have added the compiler path. You will need to close the current working window and re-open a new one for the path to be loaded correctly.
+
+NOTE: If you are having problems, you may need to add this same PATH to your .bash_profile file. The process is the exact same, just switch out the names.
 
 **To compile:** Once your paths are setup, all you will need to do is go to your grbl directory and type `make`. (To clear all of the old compilation files from a previous build, type `make clean` first.) This should call _avr-gcc_, begin compiling grbl, and create a brand new firmware file called _grbl.hex_ that may then be flashed to your Arduino.
 

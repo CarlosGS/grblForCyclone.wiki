@@ -88,7 +88,7 @@ Next we need to find the device path for your Arduino. Connect your Arduino to a
     [ 3058.673379] usb 7-1: configuration #1 chosen from 1 choice
     [ 3058.675293] cdc_acm 7-1:1.0: ttyACM0: USB ACM device
 
-The part that says ttyACM0 is _my_ Arduino, you're Arduino should be similarly named but may be ttyACM1 or ttyACM2, etc. depending on how many USB modem devices you have installed. When you've determined the name, your Arduino device path should like something like this: _/dev/ttyACM0_. from here on we'll call this path _**$DEVPATH**_.  Depending on your version of linux, it may also be something like \dev\ttyUSB0, this was the case for me running Ubuntu.
+The part that says ttyACM0 is _my_ Arduino, your Arduino should be similarly named but may be ttyACM1 or ttyACM2, etc. depending on how many USB modem devices you have installed. When you've determined the name, your Arduino device path should like something like this: _/dev/ttyACM0_. from here on we'll call this path _**$DEVPATH**_.  Depending on your version of linux, it may also be something like \dev\ttyUSB0, this was the case for me running Ubuntu.
 
 **To Flash Grbl:** Using the Terminal, first make sure you're in the same directory as the _grbl.hex_ file you want to flash to the Arduino, which we'll call _**$GRBLHEX**_. Then, type **one** of the following command lines in to flash:
 

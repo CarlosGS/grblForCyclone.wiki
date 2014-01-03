@@ -18,7 +18,7 @@ $H (run homing cycle)
 ? (current status)
 ctrl-x (reset Grbl)
 ```
-Of these commands, ony four of them are used to configure Grbl `[$$, $x=value, $N, $Nx=line]`, while the rest are runtime commands that either report the current state in Grbl or tweak the behavior.
+Of these commands, only four of them are used to configure Grbl `[$$, $x=value, $N, $Nx=line]`, while the rest are runtime commands that either report the current state in Grbl or tweak the behavior.
 
 #The four configuration commands: `$$, $x=val, $N, $Nx=line`
 

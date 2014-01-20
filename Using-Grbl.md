@@ -62,7 +62,24 @@ In development:
 * Simulate the milling process and display the resulting model.
 
 ### For Linux:  
-_Last updated: 2012-01-31 by Atrixium. (Tested on Linux Mint 9 (Ubuntu 10.04))_  
+_Last updated: 2014-01-20 by EliteEng (Tested on Ubuntu 13.04)_  
+
+The Best way I have found is to use "screen" 
+```
+apt-get install screen
+```
+
+If your device is connected on /dev/ttyACM0
+```
+screen /dev/ttyACM0 9600
+```
+
+To get out of the screen interface
+```
+crtl-a 
+k 
+y
+```
 
 ### For Mac:  
 _Last updated: To be done._  

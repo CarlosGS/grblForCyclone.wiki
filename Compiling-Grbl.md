@@ -45,7 +45,7 @@ If all goes well grbl.hex should be created and you can upload to your atmega328
 **Ruby is optional**, __but if you don't edit the Makefile you will need to download ruby__ and in the installation settings add the path to environment variables again. Then you can compile the full source with flash calculation. If you don't want to install ruby, edit the Makefile  everything after ruby (on line 84 only).
 
 # For Linux:
-_Last updated: 2012-03-02 by speters. (Tested on ???)_
+_Last updated: 2012-03-02 by speters. (Tested on ???)
 
 Make sure you have the prerequisite libraries installed: _avr-gcc_ and _arduino_ (_sudo aptitude install arduino_)
 
@@ -56,27 +56,29 @@ make grbl.hex
 ```
 
 # For Ubuntu:
+_Last updated: 2014-01-20 by EliteEng.
+
 The following has been tested on Ubuntu 11.10 and an Arduino Uno.  It will compile grbl from source code and flash it to your Arduino.  It should in theory work with other flavours of debian too.
 
 On a brand new ubuntu box, the install process goes like this:
 
 1) install the avr build tools by running:
 ```
-sudo apt-get install gcc-avr avrdude avr-libc
+sudo apt-get install arduino-core make unzip
 ```
 
 2) Compile the GRBL source code and create the firmware file:
 ```
-wget https://github.com/downloads/bubbapizza/grbl/grbl-0.7.tar.gz
-tar zxvf grbl-0.7.tar.gz
-cd grbl-0.7
-./configure
-make
+cd /home ## or a location you want to download the source code to.
+wget https://github.com/grbl/grbl/archive/master.zip
+unzip master.zip
+cd grbl-master
+sudo make grbl.hex
 ```
 
-3) To flash the firmware to your Arduino Uno, plug the arduino in using the USB cable and run the following command:
+3) To flash the firmware to your Arduino Uno, plug the arduino in using the USB cable (Confirm that the device is located at /dev/ttyACM0 and run the following command:
 ```
-make install
+sudo PROGRAMMER="-c arduino -P /dev/ttyACM0" make flash
 ```
 Thats it, the firmware should now be installed on your arduino.
 

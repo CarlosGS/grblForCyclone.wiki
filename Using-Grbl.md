@@ -64,7 +64,7 @@ In development:
 ### For Linux:  
 _Last updated: 2014-01-20 by EliteEng (Tested on Ubuntu 13.04)_  
 
-The Best way I have found is to use "screen" 
+The best way I have found is to use "screen" 
 ```
 apt-get install screen
 ```
@@ -76,13 +76,27 @@ screen /dev/ttyACM0 9600
 
 To get out of the screen interface
 ```
-crtl-a 
+ctrl-a 
 k 
 y
 ```
 
 ### For Mac:  
-_Last updated: To be done._  
+_Last updated: 2014-01-21 thoralt_
+
+Although using the Universal G-code Sender is running well on Mac, you might want to have raw access to _grbl_. Like on Linux, _screen_ is an appropriate choice. To install, open a terminal and type
+```
+sudo port install screen
+```
+You need to have [Macports](http://www.macports.org/) installed for this to work. To actually use _screen_, type
+```
+screen /dev/[your terminal device here] 9600
+```
+Remember to use the correct baud rate, some versions of _grbl_ are compiled with support for 115200 baud. To exit _screen_, first press "Ctrl+a", then "k" and "y". If you do not know the name of you terminal device, use the following command to list all available ttys:
+```
+ls /dev/tty*
+```
+
 
 ### For Windows:  
 

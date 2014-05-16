@@ -24,6 +24,14 @@ When have started to feel comfortable with g-code/CNC and you're ready to run a 
 
 A full-featured GUI, developed by @wwinder, that streams, g-code visualizer, and has complete control and feedback functionality for Grbl's higher level features. It's written in Java, which means it can be run on any Java-capable machine including the RaspberryPi! The Grbl group works closely with this project and highly recommend using this GUI. If you find any issues or would like to request more GUI features, @wwinder has done a wonderful job in completing many of the requests.
 
+#### [GRBLweb](http://andrewhodel.github.io/grblweb/)
+
+![GRBLweb ui](http://andrewhodel.github.io/grblweb/grblweb_screenshot_small.png)
+
+GRBLweb is a web based GCODE sender and controller for GRBL. Multiple serial devices can be connected to control multiple machines.
+
+There is also a pre-built Raspberry Pi image based on Raspbian running GRBLweb available [here](http://andrewhodel.github.io/grblweb/).
+
 #### Python Streaming Scripts:  
 Included with the source code and officially supported by Grbl, two Python streaming scripts are supplied to illustrate simple and more complex streaming methods that work well cross-platform. These scripts don't fully support all of the Grbl's features, but are intended more as a way to compare or troubleshoot other garden variety or newly-written GUIs out there. These are located in the 'script' folder on the main repo. **Note:** The streaming scripts require the [pySerial](http://pyserial.sourceforge.net) module installed.
 

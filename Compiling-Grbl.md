@@ -44,6 +44,19 @@ If all goes well grbl.hex should be created and you can upload to your atmega328
 
 **Ruby is optional**, __but if you don't edit the Makefile you will need to download ruby__ and in the installation settings add the path to environment variables again. Then you can compile the full source with flash calculation. If you don't want to install ruby, edit the Makefile  everything after ruby (on line 84 only).
 
+**An alternative is to use Atmel Studio**, a customized version of Visual Studio.
+_Last update: 2014-07-18 by gerritv (tested on Windows 8.1, 64bit)_
+
+* Install Atmel Studio
+* Install the Create From Makefile Extension (Tools/Extension Manager)
+* run Tools/Create Project From Makefile
+* Select Device, use ATmega328p for the Arduino Uno
+* In Projects/Properties, uncheck Use External Makefile
+* Add -DF_CPU=16000000 -mmcu=atmega328p to Project/Properties/Toolchain/AVR Gnu Compiler/Miscellaneous Other Flags
+The above 2 steps need to be done for both Debug and Release configurations
+
+Enjoy the benefits of Visual Studio for Atmel/AVR
+
 # For Linux:
 _Last updated: 2012-03-02 by speters. (Tested on ???)
 

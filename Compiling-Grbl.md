@@ -55,7 +55,7 @@ _Last update: 2014-07-18 by gerritv (tested on Windows 8.1, 64bit)_
 * In Projects/Properties, uncheck Use External Makefile
 * Add -DF_CPU=16000000 -mmcu=atmega328p to Project/Properties/Toolchain/AVR Gnu Compiler/Miscellaneous Other Flags
 
-The above 2 steps need to be done for both Debug and Release configurations
+The last 2 steps need to be done for both Debug and Release configurations
 
 Enjoy the benefits of Visual Studio for Atmel/AVR
 

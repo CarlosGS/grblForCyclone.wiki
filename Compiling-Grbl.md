@@ -29,7 +29,7 @@ You can use the Arduino platform as well since it comes with "win-avr" avrgcc.
 
 **You must add the paths the the executable's** like make.exe and avrdude.exe to windows environment variables.  Right click my computer on the start menu and click Properties. Go to the Advanced tab and on the bottom there will be a button that says environment variables. Under system variables there will be a Variable with the name "Path". Click edit and add the paths to the executable's eg, _C:\arduino-00xx\hardware\tools\avr\bin;C:\arduino-00xx\hardware\tools\avr\avr\bin;C:\arduino-00xx\hardware\tools\avr\utils\bin_ Do not erase your previous paths just add the new ones. Once this is done you can compile the source.  
 
-### For windows 7 and arduino 1.0.5+
+### For windows 7 and arduino 1.5.7
 *Add the following paths to your PATH variable* - be sure to include ; after each one, except the last in your PATH variable entry.
 
 `C:\Program Files (x86)\Arduino\hardware\tools\avr\avr\bin\`

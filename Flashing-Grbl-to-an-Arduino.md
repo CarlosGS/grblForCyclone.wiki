@@ -70,6 +70,9 @@ Steps should be similar and may be done through the command prompt.
 
 ### Additional Windows Resources:
 
+For those drawn to a CLI: Browse to the directory where you new hex files resides and enter the following command (replace COM3 with your actual COM number):
+
+`avrdude -p m328p -D -PCOM3 -c arduino -b 115200 -U flash:w:grbl.hex`
 
 # For Linux: 
 _Last updated: 2012-01-30 by Atrixium. (Tested on Linux Mint 9 (Ubuntu 10.04) and the Arduino Uno and IDE V1.0)_

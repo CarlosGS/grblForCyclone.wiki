@@ -1,30 +1,38 @@
 _This wiki is intended to provide various instructions on how to compile grbl. Once compiled, you should have a brand new .hex file to flash to your Arduino. Please feel free to contribute more up-to-date or alternative methods._
 
-#Via the Arduino IDE, All Platforms:
+#Via the Arduino IDE (All Platforms):
 _Last updated: 2014-07-26 by chamnit. (Tested on OS X 10.9 and Windows 7 with Arduino IDE v1.05)_
 
 Thanks to the great people working on the Arduino IDE, it has everything you need to compile grbl included in their [software](http://arduino.cc/en/Main/Software) package. Before starting, make sure you have the most recent version of the Arduino IDE installed on your computer.
 
-NOTE: With this method, you can't directly flash a pre-comiled .hex file through the IDE interface (see the other methods below for this), but you can download the source code, have the IDE compile it, and then flash it. This means that you can also alter the source code to meet your needs, compile it, and use it. 
+NOTE: This method only compiles the source code to uploads it to an Arduino. You can't directly flash a pre-compiled .hex file through the IDE interface. See our [Flashing Grbl to an Arduino](https://github.com/grbl/grbl/wiki/Flashing-Grbl-to-an-Arduino) wiki page how to do this if you only have a .hex file.
 
-* First, download the Grbl source code. You can do this through the ```Download ZIP``` button on the lower right side of the home page. 
-* Once downloaded, unzip it and you'll have a folder called ```grbl-master```. Re-name the folder to ```grbl```. You have to do this, because the Arduino IDE does not like the ```-``` hyphen as you'll see later.
-* Start up the Arduino IDE.
-* Click the ```Sketch``` menu, navigate to ```Import Library...```, and click ```Add Library...```.
-* You'll be asked to select a zip or folder for the library you'd like to add. Select the ```grbl``` folder, or whatever you renamed it to.
-* It will take a few seconds for the Arduino IDE to import it.
-* Create a new Arduino sketch, if one isn't already up on the screen.
-* Click the ```Sketch``` menu, navigate to ```Import Library...```, and click the new menu option ```grbl``` at the bottom of the list.
-* In the sketch, you'll then see a whole list of ```#include<>```s. At this point, don't add anything else to the sketch. No void, no loop, nothing. 
-* Connect your Arduino Uno to your computer. Make sure your board is set to the Arduino Uno in the ```Tool->Board``` menu and the serial port is selected correctly in ```Tool->Serial Port```. 
-* Hit the ```Upload``` button on the sketch, and Grbl should compile and flash to your Arduino! (Upload Using Programmer works too!)
+* Download the Grbl source code.
+ * Click the ```Download ZIP``` button on the lower right side of the home page. 
+ * Once downloaded, unzip it and you'll have a folder called ```grbl-master``` or something similar. 
+ * Re-name the folder to ```Grbl```. You have to do this, because the Arduino IDE does not like the ```-``` hyphen when loading libraries.
+* Load Grbl into the Arduino IDE as a Library.
+ * Launch the Arduino IDE.
+ * Click the ```Sketch``` drop-down menu, navigate to ```Import Library...```, and click ```Add Library...```.
+ * Select the ```Grbl``` folder when asked to select a zip or folder for the library you'd like to add.
+ * It may take a few seconds for the Arduino IDE to import it.
+* Create a Grbl sketch in the Arduino IDE.
+ * Start a new sketch, if one isn't already up on the screen.
+ * Click the ```Sketch``` drop-down menu, navigate to ```Import Library...```, and click the new menu option ```Grbl``` at the bottom of the list.
+ * A long list of ```#include<>```'s used by Grbl will be added to the sketch. At this point, don't add anything else! No void, no loop, nothing!
+* Compile and upload Grbl to your Arduino.
+ * Connect your Arduino Uno to your computer.
+ * Make sure your board is set to the Arduino Uno in the ```Tool->Board``` menu and the serial port is selected correctly in ```Tool->Serial Port```. 
+ * Click the ```Upload```, and Grbl should compile and flash to your Arduino! (Flashing with a programmer also works by using the ```Upload Using Programmer``` menu command.)
 
-Once you have your ```grbl``` library set up in the Arduino IDE, you can update or change the Grbl source code in the library folder. On Mac, it's located in ```~/Documents/Arduino/libraries/```. On Windows, it's in ```My Documents\Arduino\libraries```. You may need to restart the Arduino IDE for changes to take affect.
+Once you have your ```Grbl``` library set up in the Arduino IDE, you can update, replace, or modify the Grbl source code in the library folder. On Mac, it's located in ```~/Documents/Arduino/libraries/```. On Windows, it's in ```My Documents\Arduino\libraries```. You may need to restart the Arduino IDE for changes to take effect.
 
 No fuss! No muss!
 
 # For Mac OS X: 
 _Last updated: 2012-01-29 by chamnit. (Tested on OS X 10.7, 10.6, 10.4 and the Arduino IDE r22,v1.0)_
+
+This method of compiling Grbl uses the Mac OSX terminal and command line to access the Arduino IDE's compilers  without having to use the Arduino IDE. This produces the same firmware as the Arduino IDE method above.
 
 First, you'll need to make sure you have the most up-to-date Arduino IDE version installed on your Mac. The trickiest part is setting up the environment path for the compilers included in the Arduino software. To do this, you'll need to first locate where they are. Depending on where you place your Arduino.app software, this will usually be located in _/Applications/Arduino.app_ for most people. The complete path is then: `/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/avr/bin`
 

@@ -11,6 +11,7 @@ NOTE: This method only compiles the source code to uploads it to an Arduino. You
  * Click the ```Download ZIP``` button on the lower right side of the home page. 
  * Once downloaded, unzip it and you'll have a folder called ```grbl-master``` or something similar. 
  * Re-name the folder to ```Grbl```. You have to do this, because the Arduino IDE does not like the ```-``` hyphen when loading libraries.
+ * Put the grbl folder into your arduino libraries folder.  If you already have the IDE open, you will have to close and reopen it for the IDE to see the new library.
 * Load Grbl into the Arduino IDE as a Library.
  * Launch the Arduino IDE.
  * Click the ```Sketch``` drop-down menu, navigate to ```Import Library...```, and click ```Add Library...```.

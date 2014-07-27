@@ -3,6 +3,9 @@ _Please feel free to contribute more up-to-date answers or questions!_
 
 ## Compiling Grbl
 
+#### How do I compile Grbl and upload it?
+See our [Compiling Grbl](https://github.com/grbl/grbl/wiki/Compiling-Grbl) for a list of recommended ways to do this!
+
 #### Where can I download a pre-compiled Grbl HEX file to flash onto my Arduino?
 Links to pre-compiled Grbl HEX files are located down near the bottom of the main front page in the README area.
 
@@ -39,9 +42,6 @@ Grbl's homing cycle assumes you have set up axes directions correctly. So on a s
 #### How do I connect and start using Grbl?
 Grbl communicates through the serial port, just as in the Arduino IDE. You may connect to it via any standard serial terminal program (Coolterm) at 9600 baud. Once you are connected, you should be presented with a short message indicating the Grbl version and settings how-to. Just type valid g-code commands followed by an enter and Grbl should respond with an **ok** or an **error:** message. Note: You won't see any character echos as you type commands to Grbl.
 
-#### Why 9600 baud rate, rather than something faster?
-No reason other than to minimize connection problems for the newbie. Most serial program default to 9600 baud rate, so we do too. For the most part, we haven't had too many issues with running this at 9600. If you'd like to increase it or need to increase it, we support up to 115200 baud, which can be set in config.h and then compiled and flashed. We may at a later date start to supply pre-compiled versions with high baud rates.
-
 #### How do I stream a complete g-code program to Grbl?
 Streaming g-code programs to Grbl may be done by a simple call-and-response method through the serial port. Every command followed by a return is responded to when Grbl is ready to receive another command. See the **Using Grbl** wiki page for more details, as there are multiple streaming scripts and GUI's available to do this for you.
 
@@ -77,8 +77,3 @@ This comes from a problem of how the arc are defined in g-codes. In radius mode 
 
 #### Grbl seems to be acting weird when streaming when there are G10, G28.1, or G30.1 commands in the program. What's going on?
 This has to do with EEPROM writing and how it automatically shuts down all interrupt processes while it's writing, including the serial interrupts. These pauses can happen up to 20 milliseconds, which means that a serial character can be lost within that time period. The G10, G28.1, and G30.1 commands all write to the EEPROM the coordinate offset parameters so that they are persistent between sessions. In practice, you almost never need to update these **in** a g-code program, since they are performed during machine setup and typically hand-coded. If you do need to stream these commands in a program for some reason, there unfortunately isn't really a way to get around this problem. If you come upon a good solution, please let us know.
-
-####  What g-codes does Grbl support?
-**On v0.7 Master**: Linear Motions (G0,G1), Arc Motions (G2,G3), Dwell (G4), Plane Selection (G17,G18,G19), Units (G20,G21), Homing* (G28,G30), Distance Modes (G90,G91), Feedrate Modes (G93,G94), Coordinate Offset (G92), Spindle Control (M3,M4,M5), and Others (G53,G80).
-
-**On v0.8 Edge**: Work Coordinate Systems (G54,G55,G56,G57,G58,G59), Set Coordinate System Offsets (G10 L2,G10 L20), Go to Pre-Defined Position (G28,G30), Set Pre-Defined (aka Home) Position (G28.1,G30.1), Coordinate Offset Disable (G92.1), Coolant Control (M8,M9), and Program Stop (M0,M2,M30).

@@ -4,12 +4,11 @@ _Welcome to the grbl wiki! Please feel free to modify these pages to help keep g
 
 ### Who should use Grbl
 
-Makers who do milling and need a nice, simple controller for their system (and who can handle the lack of a user friendly, graphical client). People who loathe to clutter their space with legacy PC-towers just for the parallel-port.
-Tinkerers who need a controller written in tidy, modular C as a basis for their project.
+Makers who do milling and need a nice, simple controller for their system (and who can handle the lack of a user friendly, graphical client). People who loathe to clutter their space with legacy PC-towers just for the parallel-port. Tinkerers who need a controller written in tidy, modular C as a basis for their project.
 
 ###Nice features
 
-Grbl is ready for light duty production. We use it for all our milling, running it from our laptops using a simple console script (included) to stream the G-code. It is written in optimized C utilizing all the clever features of the Arduino's Atmega328p chips to achieve precise timing and asynchronous operation. It is able to maintain more than 30kHz step rate and delivers a clean, jitter free stream of control pulses.
+Grbl is ready for light duty production. We use it for all our milling, running it from our laptops using great user-written GUIs or with a simple console script (included) to stream the G-code. It is written in optimized C utilizing all the clever features of the Arduino's Atmega328p chips to achieve precise timing and asynchronous operation. It is able to maintain more than 30kHz step rate and delivers a clean, jitter free stream of control pulses.
 
 Grbl is for three axis machines. No rotation axes – just X, Y, and Z.
 
@@ -35,16 +34,19 @@ The G-code interpreter implements a subset of the NIST rs274/ngc standard and is
  * Clear Coordinate System Offsets (G92.1)
  * Program Pause and End (M0,M2,M30)
  * Coolant Control (M8,M9)
+* Supported G-Codes on **v0.9**
+ * Probing (G38.2)
+ * Dynamic Tool Length Offsets (G43.1, G49)
 
 Most configuration options can be set at runtime and is saved in eeprom between sessions and even retained between different versions of Grbl as you upgrade the firmware. For descriptions of these g-codes, we follow the [NIST g-code guidelines](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.15.7813) and LinuxCNC.org also provides great documentation for these as well. [(G-codes)](http://www.linuxcnc.org/docs/2.5/html/gcode/gcode.html) [(M-codes)](http://www.linuxcnc.org/docs/2.5/html/gcode/m-code.html) [(Other codes)] (http://www.linuxcnc.org/docs/2.5/html/gcode/other-code.html)
 
 ###Acceleration management
 
-The most requested feature that we really wanted to have was a nice and advanced look-ahead acceleration manager. In early versions, some users were not able to run their CNCs at full speed without some kind of easing. Grbl’s full acceleration-management with look ahead planner will ease into the fastest feed rates and brake before sharp corners for fast yet jerk free operation. A lot of work went into this to make sure motions are solid. Here's a [link](http://onehossshay.wordpress.com/2011/09/24/improving_grbl_cornering_algorithm/) describing our high speed cornering algorithm.
+In the early days, Arduino-based CNC controllers did not have acceleration planning and couldn't run at full speed without some kind of easing. Grbl’s full acceleration-management with look ahead planner solved this issue and has been replicated everywhere in the micro controller CNC world, from Marlin to TinyG. We've spent a ton of time since optimizing the algorithm and making sure motions are solid and reliable. Here's a [link](http://onehossshay.wordpress.com/2011/09/24/improving_grbl_cornering_algorithm/) describing the basis of our high speed cornering algorithm so motions ease into the fastest feed rates and brake before sharp corners for fast yet jerk free operation. 
 
 ###Limitations by design
 
-We have limited g-code-support by design. Grbl supports all the common operations encountered in output from CAM-tools, but leave some human g-coders frustrated. No variables, no tool offsets, no functions, no canned cycles, no arithmetic and no control structures. Just the basic machine operations and capabilities. Anything more complex, we think interfaces can handle those quite easily and translate them for Grbl.
+We have limited g-code-support by design. Grbl supports all the common operations encountered in output from CAM-tools, but leave some human g-coders frustrated. No variables, no tool databases, no functions, no canned cycles, no arithmetic and no control structures. Just the basic machine operations and capabilities. Anything more complex, we think interfaces can handle those quite easily and translate them for Grbl.
 
 ### New features in v0.8!
 A lot has happened since the v0.7. We're pushing real hard to create a simple, yet powerful CNC controller for the venerable Arduino. Here's a list of the new things that have come to v0.8.
@@ -59,7 +61,7 @@ A lot has happened since the v0.7. We're pushing real hard to create a simple, y
 * More Robust G-Code Parser with Error Checking Feedback.
 * And much more!
 
-_Grbl is licenced under the GNU General Public License and developed by Simen Svale Skogsrud and Sungeun K. Jeon._
+_Grbl is licenced under the MIT-License and developed by Simen Svale Skogsrud and Sungeun K. Jeon._
 
 ## Development
 

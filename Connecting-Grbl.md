@@ -47,6 +47,12 @@ _Last Updated: 2012-02-03 by edwardrford._
 
 ***
 
+# NOT SUPPORTED: H-bridge drivers.
+
+_Some early work on supporting this can be found [here](http://ssecganesh.blogspot.de/2008/05/driving-stepper-motor-using-uln2003.html). It is out-dated and uses Grbl v0.7._
+
+***
+
 ## Other Resources:
 * **[DANK](http://dank.bengler.no/-/page/show/5473_connectinggrbl)** Last updated 2/2011.
 * **[Connecting Grbl to an H-bridge Driver](https://github.com/grbl/grbl/wiki/H-Bridge-as-stepper-driver)**

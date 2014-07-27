@@ -10,7 +10,7 @@ Makers who do milling and need a nice, simple controller for their system (and w
 
 Grbl is ready for light duty production. We use it for all our milling, running it from our laptops using great user-written GUIs or with a simple console script (included) to stream the G-code. It is written in optimized C utilizing all the clever features of the Arduino's Atmega328p chips to achieve precise timing and asynchronous operation. It is able to maintain more than 30kHz step rate and delivers a clean, jitter free stream of control pulses.
 
-Grbl is for three axis machines. No rotation axes – just X, Y, and Z.
+Grbl is for three axis machines. No rotation axes (yet) – just X, Y, and Z.
 
 The G-code interpreter implements a subset of the NIST rs274/ngc standard and is tested with the output of a number of CAM-tools with no issues. Linear, circular and helical motion are all fully supported.
 
@@ -46,7 +46,7 @@ In the early days, Arduino-based CNC controllers did not have acceleration plann
 
 ###Limitations by design
 
-We have limited g-code-support by design. Grbl supports all the common operations encountered in output from CAM-tools, but leave some human g-coders frustrated. No variables, no tool databases, no functions, no canned cycles, no arithmetic and no control structures. Just the basic machine operations and capabilities. Anything more complex, we think interfaces can handle those quite easily and translate them for Grbl.
+We have limited g-code-support by design. This keeps the Grbl source code simple, lightweight, and flexible, as we continue to develop, improve, and maintain stability with each new feature. Grbl supports all the common operations encountered in output from CAM-tools, but leave some human g-coders frustrated. No variables, no tool databases, no functions, no canned cycles, no arithmetic and no control structures. Just the basic machine operations and capabilities. Anything more complex, we think interfaces can handle those quite easily and translate them for Grbl.
 
 ### New features in v0.8!
 A lot has happened since the v0.7. We're pushing real hard to create a simple, yet powerful CNC controller for the venerable Arduino. Here's a list of the new things that have come to v0.8.
@@ -61,18 +61,30 @@ A lot has happened since the v0.7. We're pushing real hard to create a simple, y
 * More Robust G-Code Parser with Error Checking Feedback.
 * And much more!
 
+### New features in v0.9 (Development branch)!
+
+Grbl is constantly under development with new features being added all the time. The current development branch is called [**v0.9 edge**](https://github.com/grbl/grbl/tree/edge), and these firmware builds are available for testing on the Downloads page. Please report any bugs to administrators to help make Grbl rock-solid!
+
+* **IMPORTANT: Default serial baudrate is now 115200! (Up from 9600)**
+* **_NEW_ Super Smooth Stepper Algorithm:**  Complete overhaul of the handling of the stepper driver to simplify and reduce task time per ISR tick. Much smoother operation with the new Adaptive Multi-Axis Step Smoothing (AMASS) algorithm which does what its name implies (see stepper.c source for details). Users should immediately see significant improvements in how their machines move and overall performance!
+* **Stability and Robustness Updates:** Grbl's overall stability has been focused on for this version. The planner and step-execution interface has been completely re-written for robustness and incorruptibility by the introduction of an intermediate step segment buffer that "checks-out" steps from the planner buffer in real-time. This means we can now fearlessly drive Grbl to it's highest limits. Combined with the new stepper algorithm and planner optimizations, this translated to **5x to 10x** overall performance increases in our testing! Also, stability and robustness tests have been reported to easily take 1.4 million (yes, **million**) line g-code programs like a champ!
+* **(x4)+ Faster Planner:** Planning computations improved four-fold or more by optimizing end-to-end operations, which included streamlining the computations and introducing a planner pointer to locate un-improvable portions of the buffer and not waste cycles recomputing them.
+* **G-Code Parser Overhaul:** Completely re-written from the ground-up for 100%-compliance* to the g-code standard and is complete with full-error checking.
+* **Independent Acceleration and Velocity Settings:** Each axes may be defined with unique acceleration and velocity parameters and Grbl will automagically calculate the maximum acceleration and velocity through a path depending on the direction traveled.
+* **Soft Limits:** Checks if any motion command exceeds workspace limits before executing it, and alarms out, if detected. 
+* **Probing:** The G38.2 straight probe g-code command is now supported and connected through the A5 pin.
+* **Tool Length Offsets:** Probing doesn't make sense without tool length offsets(TLO), so we added G43.1/49 too!
+* **New Grbl SIMULATOR! (by @jgeisler and @ashelly):** A completely independent wrapper of the Grbl main source code that may be compiled as an executable on a computer. No Arduino required. Simply simulates the responses of Grbl as if it was on an Arduino.
+* **Configurable Real-time Status Reporting:** Users can now customize the type of real-time data Grbl reports back when they issue a '?' status report. This includes data such as: machine position, work position, planner buffer usage, serial RX buffer usage.
+* **And Much More!**
+
+### Slated for v1.0 Future Development
+* Overrides: Real-time adjustment of the feedrates, spindle speed, and coolant during a cycle. We've solved it and just need to figure out some small detail before installing it.
+* Jogging: Set up an easy interface for users to proper jogging. 
+* Canned Cycles: Add some commonly requested g-code canned cycles since we now have a solidified and proper g-code parser. 
+* Other Advanced Controller Features: Program resume (restart a job midway), block deletes, single block mode, and '%' program mode.
+
 _Grbl is licenced under the MIT-License and developed by Simen Svale Skogsrud and Sungeun K. Jeon._
-
-## Development
-
-Grbl is under-going heavy development and new features are being added all the time. The current development branch is called [**v0.9 edge**](https://github.com/grbl/grbl/tree/edge), and these firmware builds are available for testing on the Downloads page. Please report any bugs to administrators to help make Grbl rock-solid!
-
-Here's a short list of new features that are available or will soon be available on the new version:
-* Feedrate Overrides: Real-time adjustment of the axes speed during a cycle. Tricky, but doable.
-* Acceleration Independence: Each axis may be configured to have different acceleration values. This helps users with hugely different acceleration parameters for their axes. Will allow them to run their machines much faster without having to worry about losing steps.
-* Maximum Axis Velocity: Similar to acceleration independence. Some axes simply cannot go as fast as others. Grbl will adjust speeds internally to always keep velocity below these limits.
-* Soft-Limits: If homing is enabled, now users can tell Grbl where not to go. Grbl will monitor all movement internally and stop the machine for you if you tell it to go farther than you wanted.
-* Jogging: Set up an easy interface for users to jog, but seems like people have already figured out how to do this easily. Not a high priority.
 
 
 **[Development Path and Future Needs](https://github.com/grbl/grbl/wiki/Development-Path-and-Future-Needs)**

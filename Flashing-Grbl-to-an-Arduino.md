@@ -1,5 +1,12 @@
 _This wiki is intended to provide various instructions on how to flash grbl to an Arduino. Please feel free to contribute more up-to-date or alternative methods._  
 
+# Via the Arduino IDE (All Platforms):
+_Last updated: 2014-07-26 by chamnit. (Tested on OS X 10.9 and Windows 7 with Arduino IDE v1.05)_
+
+Go to the [Compiling Grbl](https://github.com/grbl/grbl/wiki/Compiling-Grbl) wiki page for instructions on how compile and upload Grbl onto your Arduino simply through the Arduino IDE interface. No fuss! It just requires users to download the source code and add Grbl as a library to the IDE. 
+
+But, if all you have is a pre-compiled .hex file, you still need to use one of the methods below to flash it, as the Arduino IDE can't  flash a .hex file through the IDE interface.
+
 # For Mac OS X: 
 _Last updated: 2012-02-12 by gregrebholz. (Tested on OS X 10.7, 10.6, and 10.4 and the Arduino Uno and IDE v1.0/r22; and OS X 10.6 and the Arduino Duemilanove and IDE v1.0)_
 
@@ -23,15 +30,6 @@ Note the only change between the two versions is the _-c_ flag from the _stk500v
 
 ### Additional Mac Resources:
 * **[DANK](http://dank.bengler.no/-/page/show/5471_gettinggrbl)** _(Last updated 2/2011)_
-
-*  OSX 10.8.4  flashing script by [Typpa] ** update 24/08/013
-https://www.dropbox.com/sh/14var2n2kn29s21/OZz0fLeVJq
-download and change on .txt the name of your mac "Typpa" add execute from Terminal
- type: bash grblflash.txt
- 
- ready 
-
-
 
 
 # For Windows: 

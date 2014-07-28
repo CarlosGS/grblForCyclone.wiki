@@ -24,7 +24,7 @@ Of these commands, only four of them are used to configure Grbl `[$$, $x=value, 
 ##The four configuration commands: `$$, $x=val, $N, $Nx=line`
 
 #### $$ - View Grbl settings, $x=val - Save Grbl setting
-When connected to Grbl, type `$$` and press enter. Grbl should respond with a list of the current system settings, similar to as shown in the following. All of these settings are persistent and kept in EEPROM, so if you power down, these will be loaded back up the next time your power up your Arduino.
+When connected to Grbl, type `$$` and press enter. Grbl should respond with a list of the current system settings, as shown in the following. All of these settings are persistent and kept in EEPROM, so if you power down, these will be loaded back up the next time you power up your Arduino.
 
 ```
 $0=10 (step pulse, usec)
@@ -69,7 +69,7 @@ If everything went well, Grbl will respond with an 'ok' and this setting is stor
 
 #### $N - View startup blocks, $Nx=line - Save startup block
 
-`$Nx` are the startup blocks that Grbl runs everytime you power on Grbl or reset Grbl. In other words, a startup block is a line of g-code that you can have Grbl auto-magically run to set your g-code defaults, or anything else you need Grbl to do everytime you start up your machine. At the moment, Grbl will store two blocks of g-code as a system default, but it can store anywhere from 1 to 3, as a compile-time option (changing config.h and re-compiling). 
+`$Nx` are the startup blocks that Grbl runs every time you power on Grbl or reset Grbl. In other words, a startup block is a line of g-code that you can have Grbl auto-magically run to set your g-code defaults, or anything else you need Grbl to do everytime you start up your machine. At the moment, Grbl will store two blocks of g-code as a system default, but it can store anywhere from 1 to 3, as a compile-time option (changing config.h and re-compiling). 
 
 So, when connected to Grbl, type `$N` and then enter. Grbl should respond with something short like:
 ```

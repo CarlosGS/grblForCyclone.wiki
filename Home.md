@@ -79,12 +79,12 @@ Grbl is constantly under development with new features being added all the time.
 * **And Much More!**
 
 ### Slated for v1.0 Future Development
-* Overrides: Real-time adjustment of the feedrates, spindle speed, and coolant during a cycle. We've solved it and just need to figure out some small detail before installing it.
+* Overrides: Real-time adjustment of the feedrates, spindle speed, and coolant during a cycle. We've solved it and just need to figure out some small details before installing it.
 * Jogging: Set up an easy interface for users to proper jogging. 
 * Canned Cycles: Add some commonly requested g-code canned cycles since we now have a solidified and proper g-code parser. 
 * Other Advanced Controller Features: Program resume (restart a job midway), block deletes, single block mode, and '%' program mode.
 
-_Grbl is licenced under the MIT-License and developed by Simen Svale Skogsrud and Sungeun K. Jeon._
+_Grbl is licenced under the MIT-License and developed by Simen Svale Skogsrud and Sungeun K. Jeon Ph.D.._
 
 
 **[Development Path and Future Needs](https://github.com/grbl/grbl/wiki/Development-Path-and-Future-Needs)**

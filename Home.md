@@ -100,8 +100,9 @@ _Grbl is licenced under the MIT-License and developed by Simen Svale Skogsrud an
 
 * **[Connecting Grbl](https://github.com/grbl/grbl/wiki/Connecting-Grbl)**
 
-* **[Configuring Grbl v0.7](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.7)**
+* **[Configuring Grbl v0.9](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9)**
 * **[Configuring Grbl v0.8](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.8)**
+* **[Configuring Grbl v0.7](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.7)**
 
 * **[Using Grbl](https://github.com/grbl/grbl/wiki/Using-Grbl)**
 

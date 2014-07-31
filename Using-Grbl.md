@@ -1,14 +1,15 @@
 _This wiki is intended to provide various instructions on how to use Grbl. Please feel free to contribute and help keep this page up-to-date!_
 
-## How to Use Grbl. (The easy way!)
+## Getting Started (For New Users.)
 After flashing Grbl to your Arduino, connecting to Grbl is pretty simple. You can use the Arduino IDE itself to connect to Grbl. Experiment or play with it, just to see if you like it. Other serial port programs, like CoolTerm or PuTTY, work great too. The instructions are pretty much the same. 
 
 * Open up the Arduino IDE and make sure your Arduino with Grbl is connected to your USB port.
 * Select the Arduino's Serial Port in the Tools menu, as you would normally with an Arduino.
 * Open up the 'Serial Window' in the Tools menu.
-* Once open, you should see a Grbl welcome message like ```Grbl v0.8c ['$' for help]```. This means all is good! You're connected!
+ * If you are using Grbl v0.9, make sure to change the baud rate from 9600 to 115200.
+* Once open, you should see a Grbl welcome message like ```Grbl v0.Xx ['$' for help]```. This means all is good! You're connected!
  * Make sure you change the "No line ending" drop-down menu to "Carriage return". If you are using any other serial port program, you must do the same.
- * If you haven't received the welcome message or some garbled characters, make sure that the baud rate is set at 9600 (our standard build baud rate).
+ * If you haven't received the welcome message or some garbled characters, make sure that the baud rate is set at 9600 (or 115200 for v0.9+).
 
 From here, you can simply start sending Grbl some g-code commands, and it'll perform them for you. Or, you can type ```$``` to get some help on what some of Grbl's special commands are or how to write some of your machine settings into Grbl's EEPROM memory.
 

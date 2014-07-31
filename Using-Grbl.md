@@ -15,8 +15,10 @@ From here, you can simply start sending Grbl some g-code commands, and it'll per
 
 When have started to feel comfortable with g-code/CNC and you're ready to run a whole g-code program, we recommend that you use one of the many great GUIs that users have written to stream your g-code programs to Grbl and to fully harness all of Grbl's capabilities.
 
+**NOTE:** Check out ShapeOko's [Wiki](http://www.shapeoko.com/wiki/index.php/Communication_/_Control). It has the most up-to-date and comprehensive list of Grbl GUIs.
+
 ## How to Stream G-Code Programs to Grbl
- 
+
 ### Cross Platform:
 
 #### [Universal G-code Sender (UGS)](https://github.com/winder/Universal-G-Code-Sender)

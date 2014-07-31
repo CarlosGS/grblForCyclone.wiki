@@ -1,4 +1,4 @@
-Grbl has a system ‘$’-command to tweak the settings and trigger runtime commands. Connect to Grbl using the serial terminal of your choice (baud rate 115200 unless you changed that in config.h) as 8-N-1 (8-bits, no parity, and 1-stop bit.) Once connected you should get the Grbl-prompt, which looks like this:
+Grbl has a system ‘$’-command to tweak the settings and trigger runtime commands. Connect to Grbl using the serial terminal of your choice (baud rate **115200** unless you changed that in config.h) as 8-N-1 (8-bits, no parity, and 1-stop bit.) Once connected you should get the Grbl-prompt, which looks like this:
 ```
 Grbl 0.9g ['$' for help]
 ```
@@ -100,19 +100,19 @@ IMPORTANT: Be very careful when storing any motion (G0/1,G2/3,G28/30) commands i
 
 #### $0 – Step pulse, microseconds
 
-Stepper drivers are rated for a certain minimum step pulse length. Check the data sheet or just try some numbers. You want as short pulses as the stepper drivers can reliably recognize. If the pulses are too long you might run into trouble running the system at high feed rates. Generally something between 5 and 25 microseconds works fine.
+Stepper drivers are rated for a certain minimum step pulse length. Check the data sheet or just try some numbers. You want the shortest pulses the stepper drivers can reliably recognize. If the pulses are too long, you might run into trouble when running the system at very high feed and pulse rates, because the step pulses can begin to overlap each other. We recommend something around 10 microseconds, which is the default value.
 
 #### $1 - Step idle delay, msec
 
-Every time your steppers complete a motion and come to a stop, Grbl will delay disabling the steppers by this value. OR, you can always keep your axes enabled by setting this value to the maximum 255 milliseconds. Again, just to repeat, you can keep all axes always enabled by setting `$1=255`.
+Every time your steppers complete a motion and come to a stop, Grbl will delay disabling the steppers by this value. **OR**, you can always keep your axes enabled by setting this value to the maximum 255 milliseconds. Again, just to repeat, you can keep all axes always enabled by setting `$1=255`.
 
 The stepper idle lock time is the time length Grbl will keep the steppers locked before disabling. Depending on the system, you can set this to zero and disable it. On others, you may need 25-50 milliseconds to make sure your axes come to complete stop before disabling. This is to help account for machines motors that do not like to be left on for long periods of time without doing something. Also, keep in mind that some stepper drivers don't remember which micro step they stopped on, so when you re-enable, you may witness some 'lost' steps due to this. In this case, just keep your steppers enabled via `$1=255`.
 
 #### $2 – Step port invert mask:binary
 
-This setting inverts the step pulse signal. By default, a step signal starts at normal-low and goes high upon a step pulse event. After a step pulse time set by `$0`, the pin resets to low, until the next step pulse event. When inverted, the step pulse behavior switches from normal-high, to low, and back to high. Most users may not need to use this setting, but this can be useful for certain cnc-stepper drivers have particular requirements. For example, an artificial delay between the direction pin and step pulse can be created by inverting the step pin.
+This setting inverts the step pulse signal. By default, a step signal starts at normal-low and goes high upon a step pulse event. After a step pulse time set by `$0`, the pin resets to low, until the next step pulse event. When inverted, the step pulse behavior switches from normal-high, to low during the pulse, and back to high. Most users will not need to use this setting, but this can be useful for certain cnc-stepper drivers that have peculiar requirements. For example, an artificial delay between the direction pin and step pulse can be created by inverting the step pin.
 
-This invert mask setting is a value that stores which axes to invert with bit flags. You really don't need to completely understand how it works. You simply need to enter the settings value for the axes you want to invert. For example, if you want to invert the X and Z axes, you'd send `$2=5` to Grbl and the setting should now read `$2=5 (step port invert mask:00000101)`.
+This invert mask setting is a value which stores the axes to invert as bit flags. You really don't need to completely understand how it works. You simply need to enter the settings value for the axes you want to invert. For example, if you want to invert the X and Z axes, you'd send `$2=5` to Grbl and the setting should now read `$2=5 (step port invert mask:00000101)`.
 
 | Setting Value | Mask |Invert X | Invert Y | Invert Z |
 |:-------------:|:----:|:-------:|:--------:|:--------:|
@@ -127,9 +127,9 @@ This invert mask setting is a value that stores which axes to invert with bit fl
 
 #### $3 – Direction port invert mask:binary
 
-This setting inverts the direction signal for each axis. By default, all of the direction pins assume a positive axis motion when the signal is low, and a negative axis motion when the direction pin is high. Often, some axes don't move this way with machines. This setting will invert the direction pin signal for those axes that work the other way.
+This setting inverts the direction signal for each axis. By default, Grbl assumes that the axes move in a positive direction when the direction pin signal is low, and a negative direction when the pin is high. Often, axes don't move this way with some machines. This setting will invert the direction pin signal for those axes that move the opposite way.
 
-This invert mask setting works exactly like the step port invert mask and stores which axes to invert with bit flags. To configure this setting, you simply need to send the value for the axes you want to invert. See the table above. For example, if want to invert the Y axis direction only, you'd send `$3=2` to Grbl and the setting should now read `$3=2 (dir port invert mask:00000010)`
+This invert mask setting works exactly like the step port invert mask and stores which axes to invert as bit flags. To configure this setting, you simply need to send the value for the axes you want to invert. Use the table above. For example, if want to invert the Y axis direction only, you'd send `$3=2` to Grbl and the setting should now read `$3=2 (dir port invert mask:00000010)`
 
 #### $4 - Step enable invert, bool
 
@@ -174,17 +174,19 @@ This setting determines what Grbl real-time data it reports back to the user whe
 
 #### $11 - Junction deviation, mm
 
-Cornering junction deviation is used by the acceleration manager to determine how fast it can move through a path. The math is a bit complicated but in general, higher values gives generally faster, possibly jerkier motion. Lower values makes the acceleration manager more careful and will lead to careful and slower cornering. So if you run into problems where your machine tries to take a corner too fast, *decrease* this value to make it slow down. If you want your machine to move faster through junctions, *increase* this value to speed it up. For technical people, hit this [link](http://t.co/KQ5BvueY) to read about Grbl's cornering algorithm, which accounts for both velocity and junction angle with a very simple, efficient, and robust method.
+Junction deviation is used by the acceleration manager to determine how fast it can move through line segment junctions of a g-code program path. For example, if the g-code path has a sharp 10 degree turn coming up and the machine is moving at full speed, this setting helps determine how much the machine needs to slow down to safely go through the corner without losing steps.
+
+How we calculate it is a bit complicated, but, in general, higher values gives faster motion through corners, while increasing the risk of losing steps and positioning. Lower values makes the acceleration manager more careful and will lead to careful and slower cornering. So if you run into problems where your machine tries to take a corner too fast, *decrease* this value to make it slow down when entering corners. If you want your machine to move faster through junctions, *increase* this value to speed it up. For curious people, hit this [link](http://t.co/KQ5BvueY) to read about Grbl's cornering algorithm, which accounts for both velocity and junction angle with a very simple, efficient, and robust method.
 
 #### $12 – Arc tolerance, mm
 
-Grbl renders G2/G3 circles, arcs, and helices by subdividing them into teeny tiny lines. You will probably never need to adjust this value, since `0.002mm` is well below the accuracy of CNC machines. But if you find that your circles are too crude or arc tracing is performing slowly, you may adjust this. Lower values gives higher precision but may lead to performance issues. And vice versa.
+Grbl renders G2/G3 circles, arcs, and helices by subdividing them into teeny tiny lines, such that the arc tracing accuracy is never below this value. You will probably never need to adjust this setting, since `0.002mm` is well below the accuracy of most all CNC machines. But if you find that your circles are too crude or arc tracing is performing slowly, adjust this setting. Lower values gives higher precision but may lead to performance issues by overloading Grbl with too many tiny lines. Alternately, higher values traces to a lower precision, but can speed up arc performance since Grbl has less lines to deal with.
 
-Technically, arc tolerance is defined within Grbl as the maximum allowable chordal distance from the arc, or as the accuracy of the arc tracing. This parameter determines the length of the line segments to trace the arc by calculating it to satisfy this setting. In other words, the arc line segments automatically adjust in length to optimize arc tracing performance, but never lose accuracy.
+For the curious, arc tolerance is defined as the maximum perpendicular distance from a line segment with its end points lying on the arc, aka a chord. With some basic geometry, we solve for the length of the line segments to trace the arc that satisfies this setting. Modeling arcs in this way is great, because the arc line segments automatically adjust and scale with length to ensure optimum arc tracing performance, while never losing accuracy.
 
 #### $13 - Report inches, bool
 
-Grbl has a real-time positioning reporting feature to provide a user feedback on where the machine is exactly at that time, as well as, parameters for coordinate offsets and probing. By default it is set to report in mm, but by sending a `$13=1` command, you send this boolean flag to true and these reporting features will now report in inches. `$13=0` to set back to mm.
+Grbl has a real-time positioning reporting feature to provide a user feedback on where the machine is exactly at that time, as well as, parameters for coordinate offsets and probing. By default, it is set to report in mm, but by sending a `$13=1` command, you send this boolean flag to true and these reporting features will now report in inches. `$13=0` to set back to mm.
 
 #### $14 - Auto start, bool
 
@@ -201,13 +203,13 @@ When $14=1 then the grbl software automatically presses a software version of th
 
 #### $20 - Soft limits, bool
 
-Soft limits is a safety feature to help prevent your machine from traveling too far and beyond the limits of travel, crashing or breaking something expensive. It works by knowing the maximum travel limits for each axis and where Grbl is in machine coordinates. Whenever a new g-code motion is sent to Grbl, it checks whether or not you accidentally have exceeded your machine space. If you do, Grbl will issue an immediately feed hold wherever it is, shutdown the spindle and coolant, and then set the system alarm indicating the problem. Machine position will be retained afterwards, since it's not do a forced stop like hard limits.
+Soft limits is a safety feature to help prevent your machine from traveling too far and beyond the limits of travel, crashing or breaking something expensive. It works by knowing the maximum travel limits for each axis and where Grbl is in machine coordinates. Whenever a new g-code motion is sent to Grbl, it checks whether or not you accidentally have exceeded your machine space. If you do, Grbl will issue an immediately feed hold wherever it is, shutdown the spindle and coolant, and then set the system alarm indicating the problem. Machine position will be retained afterwards, since it's not do an immediate forced stop like hard limits.
 
-NOTE: Soft limits requires homing to be enabled, so Grbl knows where it is, with accurate axis maximum travel settings to work. `$20=1` to enable, and `$20=0` to disable.
+NOTE: Soft limits requires homing to be enabled and accurate axis maximum travel settings, because Grbl needs to know where it is. `$20=1` to enable, and `$20=0` to disable.
 
 #### $21 - Hard limits, bool
 
-Hard limit work basically the same as soft limits, but use physical switches instead. Basically you wire up some switches (mechanical or optical) near the end of travel of each axes, or where ever you feel like there might be trouble if your program moves too far to where it shouldn't. When the switch triggers, it will immediately stop all motion, shutdown the coolant and spindle (if connected), and go into alarm mode, which forces you to check your machine and reset everything.
+Hard limit work basically the same as soft limits, but use physical switches instead. Basically you wire up some switches (mechanical or optical) near the end of travel of each axes, or where ever you feel like there might be trouble if your program moves too far to where it shouldn't. When the switch triggers, it will immediately halt all motion, shutdown the coolant and spindle (if connected), and go into alarm mode, which forces you to check your machine and reset everything.
 
 To use hard limits with Grbl, the limit pins are held high with an internal pull-up resistor, so all you have to do is wire in a normally-open switch with the pin and ground and enable hard limits with `$21=1`. (Disable with `$21=0`.) We strongly advise taking electric interference prevention measures. If you want a limit for both ends of travel of one axes, just wire in two switches in parallel with the pin and ground, so if either one of them trips, it triggers the hard limit.
 
@@ -250,7 +252,7 @@ To play nice with the hard limits feature, where homing can share the same limit
 
 Grbl needs to know how far each step will take the tool in reality. To calculate steps/mm for an axis of your machine you need to know:
 
-* The mm per revolution of the lead screw or belt-drive.
+* The mm traveled per revolution of your stepper motor. This is dependent on your belt drive gears or lead screw pitch.
 * The full steps per revolution of your steppers (typically 200)
 * The microsteps per step of your controller (typically 1, 2, 4, 8, or 16). _Tip: Using high microstep values (e.g 16) can reduce your stepper motor torque, so use the lowest that gives you the desired axes resolution and comfortable running properties._
 
@@ -260,11 +262,17 @@ Compute this value for every axis and write these settings to Grbl.
 
 #### $110, $111 and $112 – [X,Y,Z] Max rate, mm/min
 
-This sets the maximum rate each axes can move. Whenever Grbl moves, it always checks whether or not any one of these individual axes rates are exceeded. If so, it'll scale down the motion until all axes are below their limits. This means that each axis has it's own independent speed, which is extremely useful for limiting the typically slower Z-axis. NOTE: This max rate also sets the G0 seek rates.
+This sets the maximum rate each axes can move. Whenever Grbl plans a move, it checks whether or not the move causes any one of these individual axes to exceed their max rate. If so, it'll slow down the motion to ensure none of the axes exceed their max rate limits. This means that each axis has it's own independent speed, which is extremely useful for limiting the typically slower Z-axis. 
+
+The simplest way to determine these values is to test each axis one at a time by slowly increasing max rate settings and moving it. For example, to test the X-axis, send Grbl something like `G0 X50` with enough travel distance so that the axis accelerates to its max speed. You'll know you've hit the max rate threshold when your steppers stall. It'll make a bit of noise, but shouldn't hurt your motors. Enter a setting a 10-20% below this value, so you can account for wear, friction, and the mass of your workpiece/tool. Then, repeat for your other axes.
+
+NOTE: This max rate setting also sets the G0 seek rates.
 
 #### $120, $121, $122 – [X,Y,Z] Acceleration, mm/sec^2
 
-This sets the axes acceleration parameters in mm/second/second. Simplistically, a lower value makes Grbl ease into motion, while a higher value yields tighter moves and reaches the desired feedrates much quicker. In technical terms, this is the point to point acceleration of your machine, independent of axes. Set this acceleration value as high as your most limiting axes can let you without losing *ANY* steps. Usually you'd like to give yourself a little buffer to account for workpiece and fixture mass, because if you lose steps, Grbl has no idea this has happened (steppers are open-loop control) and will keep going.
+This sets the axes acceleration parameters in mm/second/second. Simplistically, a lower value makes Grbl ease slower into motion, while a higher value yields tighter moves and reaches the desired feedrates much quicker. Much like the max rate setting, each axis has its own acceleration value and are independent of each other. This means that a multi-axis motion will only accelerate as quickly as the lowest contributing axis can. 
+
+Again, like the max rate setting, the simplest way to determine the values for this setting is to individually test each axis with slowly increasing values until the motor stalls. Then finalize your acceleration setting with a value 10-20% below this absolute max value. This should account for wear, friction, and mass inertia. We highly recommend that you dry test some g-code programs with your new settings before committing to them. Sometimes the loading on your machine is different when moving in all together.
 
 
 #### $130, $131, $132 – [X,Y,Z] Max travel, mm

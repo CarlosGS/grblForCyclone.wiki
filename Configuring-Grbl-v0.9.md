@@ -1,8 +1,12 @@
-Grbl has a system ‘$’-command to tweak the settings and trigger runtime commands. Connect to Grbl using the serial terminal of your choice (baud rate **115200** unless you changed that in config.h) as 8-N-1 (8-bits, no parity, and 1-stop bit.) Once connected you should get the Grbl-prompt, which looks like this:
+First, connect to Grbl using the serial terminal of your choice. 
+
+Set the baud rate  to **115200** as 8-N-1 (8-bits, no parity, and 1-stop bit.) 
+
+Once connected you should get the Grbl-prompt, which looks like this:
 ```
 Grbl 0.9g ['$' for help]
 ```
-Type $ and press enter. You should not see any local echo of the $ and enter, but Grbl should respond with a help message:
+Type $ and press enter to have Grbl print a help message. You should not see any local echo of the $ and enter. Grbl should respond with:
 ```
 $$ (view Grbl settings)
 $# (view # parameters)
@@ -19,7 +23,7 @@ $H (run homing cycle)
 ? (current status)
 ctrl-x (reset Grbl)
 ```
-Of these commands, only four of them are used to configure Grbl `[$$, $x=value, $N, $Nx=line]`, while the rest are runtime commands that either report the current state in Grbl or tweak the behavior.
+The ‘$’-commands are Grbl system commands used to tweak the settings and trigger runtime commands. Of these commands, only four of them are used to configure Grbl `[$$, $x=value, $N, $Nx=line]`, while the last four non-'$' commands are realtime control commands that either report the current state in Grbl or tweak its behavior.
 
 ##The four configuration commands: `$$, $x=val, $N, $Nx=line`
 
@@ -69,7 +73,7 @@ If everything went well, Grbl will respond with an 'ok' and this setting is stor
 
 #### $N - View startup blocks, $Nx=line - Save startup block
 
-`$Nx` are the startup blocks that Grbl runs every time you power on Grbl or reset Grbl. In other words, a startup block is a line of g-code that you can have Grbl auto-magically run to set your g-code defaults, or anything else you need Grbl to do everytime you start up your machine. At the moment, Grbl will store two blocks of g-code as a system default, but it can store anywhere from 1 to 3, as a compile-time option (changing config.h and re-compiling). 
+`$Nx` are the startup blocks that Grbl runs every time you power on Grbl or reset Grbl. In other words, a startup block is a line of g-code that you can have Grbl auto-magically run to set your g-code defaults, or anything else you need Grbl to do everytime you start up your machine. Grbl can store two blocks of g-code as a system default.
 
 So, when connected to Grbl, type `$N` and then enter. Grbl should respond with something short like:
 ```
@@ -339,7 +343,7 @@ The active states Grbl can be in are: **Idle, Queue, Run, Hold, Home, Alarm, Che
 ###  Other Commands `$I $C $X $H` `~ ! Ctrl-X`
 
 #### `$I` - View build info
-This prints feedback to the user the Grbl version and source code build date. Optionally, `$I` can also store a short string to help identify which CNC machine you are communicating with, if you have more than machine using Grbl. To set this string, send Grbl `$I=xxx`, where `xxx` is your customization string that is no longer than 30 characters. The next time you query Grbl with a `$I` view build info, Grbl will print this string after the version and build date. 
+This prints feedback to the user the Grbl version and source code build date. Optionally, `$I` can also store a short string to help identify which CNC machine you are communicating with, if you have more than machine using Grbl. To set this string, send Grbl `$I=xxx`, where `xxx` is your customization string that is less than 80 characters. The next time you query Grbl with a `$I` view build info, Grbl will print this string after the version and build date. 
 
 #### `$C` - Check gcode mode
 This toggles the Grbl's gcode parser to take all incoming blocks process them completely, as it would in normal operation, but it does not move any of the axes, ignores dwells, and powers off the spindle and coolant. This is intended as a way to provide the user a way to check how their new g-code program fares with Grbl's parser and monitor for any errors. (And eventually this will also check for soft limit violations.)

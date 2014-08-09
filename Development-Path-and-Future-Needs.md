@@ -10,6 +10,7 @@ _This page is intended to be a central place where grbl future development path 
 
 * **Jogging**: This is planned as a separate Grbl run-time mode to be run independent of grbl's g-code parser. In production CNC machines, this is the same behavior, where a jogging is a special control mode.
 
+* **Other Advanced Controller Features:** Program resume (restart a job midway), block deletes, single block mode, and '%' program mode.
 
 ## Other Possibilities
 * **More hardware support**: At v1.0, the code should be stabilized enough to begin officially inserting more hardware support into the grbl codebase. A lot of this work is already going on by some great people, but from a development standpoint, it's difficult to write new code when multiple hardware systems need to be supported for each minute iteration. As this moves forward, the hard work people have already put in will be directly integrated when the time comes.

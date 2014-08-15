@@ -37,6 +37,8 @@ ctrl-x (reset Grbl)
 ```
 The ‘$’-commands are Grbl system commands used to tweak the settings and trigger runtime commands. Of these commands, only four of them are used to configure Grbl `[$$, $x=value, $N, $Nx=line]`, while the last four non-'$' commands are realtime control commands that either report the current state in Grbl or tweak its behavior.
 
+***
+
 ##The four configuration commands: `$$, $x=val, $N, $Nx=line`
 
 #### $$ - View Grbl settings, $x=val - Save Grbl setting
@@ -109,6 +111,8 @@ If you have multiple g-code startup blocks, they will print back to you in order
 Also, if you have homing enabled, the startup blocks will execute immediately after the homing cycle, not at startup. 
 
 IMPORTANT: Be very careful when storing any motion (G0/1,G2/3,G28/30) commands in the startup blocks. These motion commands will run everytime you reset or power up Grbl, so if you have an emergency situation and have to e-stop and reset, a startup block move can and will likely make things worse quickly.
+
+***
 
 ## Grbl's `$x=val` settings and what they mean
 
@@ -295,7 +299,8 @@ Again, like the max rate setting, the simplest way to determine the values for t
 
 This sets the maximum travel from end to end for each axis in mm. This is only useful if you have soft limits (and homing) enabled, as this is only used by Grbl's soft limit feature to check if you have exceeded your machine limits with a motion command.
 
--------------------------------------
+***
+
 ## Grbl Internal Commands:
 
 Technically, the remaining Grbl commands are not configuration commands, but we're going to explain them here for no good reason, other than for completeness.
@@ -351,6 +356,7 @@ The active states Grbl can be in are: **Idle, Queue, Run, Hold, Home, Alarm, Che
 - **Alarm**: This indicates something has gone wrong or Grbl doesn't know its position. This state locks out all g-code commands, but allows you to interact with Grbl's settings if you need to. '$X' kill alarm lock releases this state and puts Grbl in the Idle state, which will let you move things again. As said before, be cautious of what you are doing after an alarm.
 - **Check**: Grbl is in check g-code mode. It will process and respond to all g-code commands, but not motion or turn on anything. Once toggled off with another '$C' command, Grbl will reset itself.
 
+***
 
 ###  Other Commands `$I $C $X $H` `~ ! Ctrl-X`
 

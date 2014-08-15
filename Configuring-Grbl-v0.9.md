@@ -1,8 +1,20 @@
+#### _Quick-Links:_
+* [Getting Started](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#getting-started)
+* [The Four Configuration Commands: `$$, $x=val, $N, $Nx=line`](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#the-four-configuration-commands--xval-n-nxline)
+* [Grbl's `$=val` Settings and What They Mean](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#grbls-xval-settings-and-what-they-mean)
+* [Grbl Internal Commands](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#grbl-internal-commands)
+* [Other Commands: `$I $C $X $H` `~ ! Ctrl-X`](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#other-commands-i-c-x-h---ctrl-x)
+
+***
+
+## Getting Started
+
 First, connect to Grbl using the serial terminal of your choice. 
 
 Set the baud rate  to **115200** as 8-N-1 (8-bits, no parity, and 1-stop bit.) 
 
-Once connected you should get the Grbl-prompt, which looks like this:
+Once connected
+ you should get the Grbl-prompt, which looks like this:
 ```
 Grbl 0.9g ['$' for help]
 ```

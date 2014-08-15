@@ -85,7 +85,11 @@ Grbl is constantly under development with new features being added all the time.
 * **Jogging:** Set up an easy interface for users to proper jogging. 
 * **Backlash Compensation:** Not sure it'll make it into the Uno version, but definitely when we support a bigger controller.
 
-_Grbl is licenced under the MIT-License and developed by Simen Svale Skogsrud and Sungeun K. Jeon Ph.D.._
+***
+_Grbl v0.8 (and prior) is distributed under the MIT-License and was developed by Simen Svale Skogsrud, Sungeun K. Jeon Ph.D., and Jens Geisler._
+
+_Grbl v0.9 is distributed under the GPLv3 license and is developed by Sungeun K. Jeon Ph.D.. See [Licensing](https://github.com/grbl/grbl/wiki/Licensing) for more details._
+***
 
 ## Help
 * **[F.A.Q.](https://github.com/grbl/grbl/wiki/Frequently-Asked-Questions)**

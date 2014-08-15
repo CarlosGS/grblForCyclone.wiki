@@ -7,7 +7,9 @@ _After releasing Grbl v0.8 (and prior) under the permissive MIT-license, several
 
 ***
 
-Grbl(tm) v0.9 is free software distributed under the terms of the GPLv3 license reproduced below (_See COPYING for more details._) Grbl v0.9 is certified open-source software, is not in the public domain, and its authors retain its copyright. Grbl v0.9 is built upon the previous work in Grbl v0.8, which was released under the MIT-license.
+Grbl(tm) v0.9 is free software distributed under the terms of the GPLv3 license reproduced below (_See COPYING for more details._) Grbl v0.9 is certified open-source software, is not in the public domain, and its authors retain its copyright. 
+
+Grbl v0.9 is built upon the previous work in Grbl v0.8, which was released under the [MIT-license](https://github.com/grbl/grbl/wiki/Licensing#licensing-for-grbl-v08-and-prior).
 
 ```
   Grbl(tm) v0.9

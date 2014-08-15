@@ -90,7 +90,7 @@ _Grbl is licenced under the MIT-License and developed by Simen Svale Skogsrud an
 ## Help
 * **[F.A.Q.](https://github.com/grbl/grbl/wiki/Frequently-Asked-Questions)**
 
-* **[Known Bugs](https://github.com/grbl/grbl/wiki/Known-Bugs)**
+* **[Licensing](https://github.com/grbl/grbl/wiki/Licensing)**
 
 * **[Compiling Grbl](https://github.com/grbl/grbl/wiki/Compiling-Grbl)**
 
@@ -107,3 +107,5 @@ _Grbl is licenced under the MIT-License and developed by Simen Svale Skogsrud an
 * **[Using Grbl](https://github.com/grbl/grbl/wiki/Using-Grbl)**
 
 * **[G-Code Examples](https://github.com/grbl/grbl/wiki/G-Code-Examples)**
+
+* **[Known Bugs](https://github.com/grbl/grbl/wiki/Known-Bugs)**

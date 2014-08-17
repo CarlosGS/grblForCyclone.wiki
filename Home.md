@@ -1,6 +1,11 @@
 _Welcome to the grbl wiki! Please feel free to modify these pages to help keep grbl up-to-date!_
 
-**Grbl is a free, open source, high performance CNC milling controller written in optimized C that will run on a straight Arduino.**
+### About Grbl
+Grbl is a free, open source, high performance software for controlling the motion of machines that make things and will run on a straight Arduino. If the maker movement was an industry, Grbl would be the industry standard.
+
+Most MakerBots and open source 3D printers have Grbl in their hearts. It has been adapted for use in hundreds of projects including laser cutters, automatic hand writers, hole drillers, graffiti painters and oddball drawing machines. Due to its performance, simplicity and frugal hardware requirements Grbl has grown into a little open source phenomenon.
+
+In 2009, **Simen Svale Skogsrud** (**http://bengler.no/grbl**) graced the open-source community by writing and releasing the early versions of Grbl to everyone. Since 2011, Grbl is pushing ahead as a community-driven open-source project under the pragmatic leadership of **Sungeun K. Jeon Ph.D.** (**@chamnit**).
 
 ### Who should use Grbl
 

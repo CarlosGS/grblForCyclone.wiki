@@ -1,9 +1,9 @@
 #### _Quick-Links:_
 * [Getting Started](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#getting-started)
-* [The Four Configuration Commands: `$$, $x=val, $N, $Nx=line`](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#the-four-configuration-commands--xval-n-nxline)
+* [Grbl Settings](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#grbl-settings)
 * [Grbl's `$=val` Settings and What They Mean](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#grbls-xval-settings-and-what-they-mean)
-* [Grbl Internal Commands](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#grbl-internal-commands)
-* [Other Commands: `$I $C $X $H` `~ ! Ctrl-X`](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#other-commands-i-c-x-h---ctrl-x)
+* [Grbl's Other `$` Commands](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#grbls-other--commands)
+* [Real-Time Commands](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#real-time-commands----and-ctrl-x)
 
 ***
 

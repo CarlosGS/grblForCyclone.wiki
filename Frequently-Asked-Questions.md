@@ -1,5 +1,8 @@
 _Please feel free to contribute more up-to-date answers or questions!_
 
+#### How do you pronounce Grbl!?
+
+This is probably the number one question, and the answer is: "It depends on who you ask." When Simen Svale Skogsrud first sat down and wrote Grbl in 2009, he named it after a bigger version of a computer mouse. It's small, useful, and doesn't do much other than what its designed to do. So, if you ask him, it's pronounced like "gerbil". If you ask Sonny Jeon, the developer since 2011, he'd say it's pronounced 'grr-ble', because he was teased too many times by his wife when working on the project. If you ask Edward Ford of ShapeOko, he'd probably say 'gar-ble', even though he knows better. In any case, pronounce it however you'd like. We love hearing the various interpretations of our name!
 
 ## Compiling Grbl
 

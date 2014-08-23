@@ -1,0 +1,154 @@
+#### Quick-Links
+
+
+
+
+***
+
+#Grbl Interface
+
+The interface for Grbl is fairly simple and straightforward. We taken steps to try to make it as easy as can for new users to get started and for GUI developers to write their own custom interfaces to Grbl.  
+
+Everything communicates through the serial interface on the Arduino USB port. You just need to connect your Arduino to your computer with a USB cable. Use any standard serial terminal program to connect to Grbl, such as: the Arduino IDE serial monitor, Coolterm, puTTY, etc. Or use one of the many great Grbl GUIs out there in the Internet wild. 
+
+Just about every user interaction with Grbl is performed by sending it a string of characters followed by an enter. Grbl will then process the string, execute it accordingly, and then reply back with a response to tell you how it went. These strings include sending Grbl a g-code block to execute, to configure Grbl's settings, view how Grbl is doing, etc. At times, Grbl may not respond immediately. This happens only when Grbl is busy doing something else, or waiting for some room to clear in its look-ahead planner buffer so it can finish processing the previous line sent. 
+
+However, one exception to this are Grbl's real-time commands. These are picked directly from the incoming serial stream to execute immediately and asynchronously. See our [Configuring Grbl](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#real-time-commands----and-ctrl-x) wiki to see what they are and how they work.
+
+
+## Start Up Message
+
+**`Grbl vX.Xx ['$' for help]`**
+
+The start up message always prints upon startup, after a reset, or program end. Whenever you see this message, this also means that Grbl has completed re-initializing all systems, so everything starts out the same everytime you use Grbl.
+
+* `vX.Xx` indicates the major version number, followed by a minor version letter. The major version number indicates the general release, while the letter simply indicates a feature update or addition from the preceding minor version letter.    
+* Bug fix revisions are tracked by the build info number, printed when an `$I` command is sent. These revisions don't update the version number and are given by date revised in year, month, and day, like so `20140820`.
+
+## Grbl `$` Help Message
+
+Every string Grbl receives is assumed to be a g-code block/line for it to execute, except for some special system commands Grbl uses for configuration, provide feedback to the user on what and how its doing, or perform some task like a homing cycle. To see a list of these system commands, type `$` followed by an enter, and Grbl will respond with:
+
+```
+$$ (view Grbl settings)
+$# (view # parameters)
+$G (view parser state)
+$I (view build info)
+$N (view startup blocks)
+$x=value (save Grbl setting)
+$Nx=line (save startup block)
+$C (check gcode mode)
+$X (kill alarm lock)
+$H (run homing cycle)
+~ (cycle start)
+! (feed hold)
+? (current status)
+ctrl-x (reset Grbl)
+```
+
+These system commands are interpreted by Grbl to 
+
+* Check out our [Configuring Grbl](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9) wiki page to find out what all of these commands mean and how to use them.
+
+##Grbl Response Meanings
+
+Every g-code block sent to Grbl and Grbl system commands (excluding the real-time commands) will respond with how it went. This section will describe Grbl's responses and their meanings.
+
+* **`ok`**: All is good! Everything in the last line was understood by Grbl and was successfully processed and executed. 
+
+* **`error:Expected command letter`**: G-code is composed of g-code "words", which consists of a letter followed by a number value. This error occurs when the letter prefix of a g-code word is missing in the g-code block (aka line).
+
+* **`error:Bad number format`**: The number value suffix of a g-code word is missing in the g-code block, or when configuring a `$Nx=line` or `$x=val` Grbl setting and the `x` is not a number value.
+
+* **`error:Invalid statement`**: The issued Grbl `$` system command is not recognized or is invalid.
+
+* **`error:Value < 0`**: The value of a `$x=val` Grbl setting, `F` feed rate, `N` line number, `P` word, `T` tool number, or `S` spindle speed is negative.
+
+* **`error:Setting disabled`**: Homing is disabled when issuing a `$H` command.
+
+* **`error:Value < 3 usec`**: Step pulse time length cannot be less than 3 microseconds (for technical reasons).
+
+* **`error:EEPROM read fail. Using defaults`**: If Grbl can't read data contained in the EEPROM, this error is returned. Grbl will also clear and restore the effected data back to defaults. 
+
+* **`error:Not idle`**: Certain Grbl `$` commands are blocked depending Grbl's current state, or what its doing. In general, Grbl blocks any command that fetches from or writes to the EEPROM since the AVR microcontroller will shutdown all of the interrupts for a few clock cycles when this happens. There is no work around, other than blocking it. This ensures both the serial and step generator interrupts are working smoothly throughout operation.
+
+* **`error:Alarm lock`**: Grbl enters an `ALARM` state when Grbl doesn't know where it is and will then block all g-code commands from being executed. This error occurs if g-code commands are sent while in the alarm state. Grbl has two alarm scenarios: When homing is enabled, Grbl automatically goes into an alarm state to remind the user to home before doing anything; When something has went critically wrong, usually when Grbl can't guarantee positioning. This typically happens when something causes Grbl to force an immediate stop while its moving from a hard limit being triggered or a user commands an ill-timed reset.
+
+* **`error:Homing not enabled`**: Soft limits cannot be enabled if homing is not enabled, because Grbl has no idea where it is when you startup your machine unless you perform a homing cycle. 
+
+* **`error:Line overflow`**: Grbl has to do everything it does within 2KB of RAM. Not much at all. So, we had to make some decisions on what's important. Grbl limits the number of characters in each line to less than 80 characters (70 in v0.8), excluding spaces or comments. The g-code standard mandates 256 characters, but Grbl simply doesn't have the RAM to spare. However, we don't think there will be any problems with this with all of the expected g-code commands sent to Grbl. This error almost always occurs when a user or CAM-generated g-code program sends position values that are in double precision (i.e. -2.003928578394852), which is not realistic or physically possible. Users and GUIs need to send Grbl floating point values in single precision (i.e. -2.003929) to avoid this error.
+
+* **`error:Modal group violation`**: The g-code parser has detected two g-code commands that belong to the same modal group in the block/line. Modal groups are sets of g-code commands that mutually exclusive. For example, you can't issue both a `G0` rapids and `G2` arc in the same line, since they both need to use the XYZ target position values in the line. LinuxCNC.org has some great documentation on modal groups.
+
+* **`error:Unsupported command`**: The g-code parser doesn't recognize or support one of the g-code commands in the line. Check your g-code program for any unsupported commands and either remove them or update them to be compatible with Grbl.
+
+* **`error:Undefined feed rate`**: There is no feed rate programmed, and a g-code command that requires one is in the block/line. The g-code standard mandates `F` feed rates to be undefined upon a reset or when switching from inverse time mode to units mode. Older Grbl versions had a default feed rate setting, which was illegal and was removed in Grbl v0.9.
+
+* **`error:Invalid gcode ID:XX`**: To save some flash space, Grbl v0.9 installed some cryptic invalid g-code numbers to indicate uncommon g-code programming errors. Storing full strings to describe all of the errors would use up the rest of the precious flash space we have to work with. The most common g-code erros, listed above, are still printed in human-readable strings though.
+
+| ID | Description |
+|:-------------:|----|
+| **`23`** | A `G` or `M` command value in the block is not an integer. For example, `G4` can't be `G4.13`. Some g-code commands are floating point (`G92.1`), but these are ignored.|
+| **`24`** | Two g-code commands that both require the use of the `XYZ` axis words were detected in the block.| 
+| **`25`** | A g-code word was repeated in the block.|
+| **`26`** | A g-code command implicitly or explicitly requires `XYZ` axis words in the block, but none were detected.|
+| **`27`**| The g-code protocol mandates `N` line numbers to be within the range of 1-99,999. We think that's a bit silly and arbitrary. So, we increased the max number to 9,999,999. This error occurs when you send a number more than this.|
+| **`28`** | A g-code command was sent, but is missing some important `P` or `L` value words in the line. Without them, the command can't be executed. Check your g-code.|
+| **`29`** | Grbl supports six work coordinate systems `G54-G59`. This error happens when trying to use or configure an unsupported work coordinate system, such as `G58.1`, `G58.2`, and `G58.3`.|
+| **`30`**| The `G53` g-code command requires either a `G0` seek or `G1` feed motion mode to be active. A different motion was active.|
+| **`31`** | There are unused axis words in the block and `G80` motion mode cancel is active.|
+| **`32`** | A `G2` or `G3` arc was commanded but there are no `XYZ` axis words in the selected plane to trace the arc.|
+| **`33`** | The motion command has an invalid target. `G2`, `G3`, and `G38.2` generates this error. For both probing and arcs traced with the radius definition, the current position cannot be the same as the target. This also errors when the arc is mathematically impossible to trace, where the current position, the target position, and the radius of the arc doesn't define a valid arc.|
+| **`34`** | A `G2` or `G3` arc, traced with the radius definition, had a mathematical error when computing the arc geometry. Try either breaking up the arc into semi-circles or quadrants, or redefine them with the arc offset definition.|
+| **`35`** | A `G2` or `G3` arc, traced with the offset definition, is missing the `IJK` offset word in the selected plane to trace the arc.|
+| **`36`** | There are unused, leftover g-code words that aren't used by any command in the block.|
+| **`37`** | The `G43.1` dynamic tool length offset command cannot apply an offset to an axis other than its configured axis. The Grbl default axis is the Z-axis.|
+  
+## Other Grbl Messages
+
+Along with the normal responses from user input, Grbl provides additional messages for important feedback of its current state. These messages are organized into three general classes: ALARM messages, feedback messages, and real-time status messages.
+
+#### Alarms
+
+Alarm is an emergency state. Something has gone terribly wrong when these occur. Typically, they are caused by limit and the machine has moved outside the machine space. They also report problems if Grbl has lost and can't guarantee positioning or a command failed. Once in alarm-mode, Grbl will lock out and shut down everything until the user issues a reset. Even after a reset, Grbl will remain in alarm-mode, preventing g-code from being executed, but allows the user to override the alarm manually. This is to ensure the user knows and acknowledges the problem and has taken steps to fix or account for it.
+
+All alarm messages start with **`ALARM:``**, followed by a brief description of the alarm cause. 
+  
+* **`ALARM:Hard/soft limit`**: Hard and/or soft limits must be enabled for this error to occur. With hard limits, Grbl will enter alarm mode when a hard limit switch has been triggered and force kills all motion. Machine position will be lost and require re-homing. With soft limits, the alarm occurs when Grbl detects a programmed motion trying to move outside of the machine space, set by homing and the max travel settings. However, upon the alarm, a soft limit violation will instruct a feed hold and wait until the machine has stopped before issuing the alarm. Soft limits do not lose machine position because of this.
+
+* **`ALARM:Abort during cycle`**: This alarm occurs when a user issues a soft-reset while the machine is in a cycle and moving. The soft-reset will kill all current motion, and, much like the hard limit alarm, the uncontrolled stop causes Grbl to lose position.
+
+* **`ALARM:Probe fail`**: The `G38.2` straight probe command requires an alarm or error when the probe fails to trigger within the programmed probe distance. Grbl enters the alarm state to indicate to the user the probe has failed, but will not lose machine position, since the probe motion comes to a controlled stop before the error.
+
+  
+#### Feedback Messages
+
+Feedback messages provide non-critical information on what Grbl is doing and/or what it needs. Not too complicated. Feedback message are always enclosed in `[]` brackets.
+
+* **`[Reset to continue]`**: Sent after an alarm message to tell the user to reset Grbl as an acknowledgement that an alarm has happened.
+
+* **`['$H'|'$X' to unlock]`**: After an alarm and the user has sent a reset, this feedback message is sent after the startup message to tell the user that all g-code commands are locked out, until the user unlocks it manually with the `$X` command or performs a homing cycle. Also, if a user has homing enabled, this message also is sent upon a fresh power-up to indicate the user needs to home the machine before doing anything else.
+
+* **`[Caution: Unlocked]`**: The alarm mode can be manually over-ridden by the user issuing a `$X` command. This feedback message is sent when the user overrides the alarm.
+
+* **`[Enabled]`**: A simple feedback message to indicate to the user that a Grbl state or mode has been enabled.
+
+* **`[Disabled]`**: Same as above, but notifies state or mode has been disabled.
+
+_**Other Messages:**_
+
+* **`[PRB:0.000,0.000,1.492]`**: This is a little out of place, but as a service to GUIs, Grbl will immediately send a feedback message containing the triggered probe position upon a successful `G38.2` straight probe command. This data can also be viewed in the parameters print out called by `$#`.
+
+* **`[G0 G54 G17 G21 G90 G94 M0 M5 M9 T0 F0.]`**: When a `$G` system command is sent, Grbl replies with a message containing the current g-code parser modal state.
+
+* **`$# View Parameters`**: When a `$#` system command is sent, Grbl replies with several messages containing the current g-code parameter, which includes the work coordinate offsets, pre-defined positions, G92 coordinate offset, tool length offset, and last probe position. All of this data is printed with the feedback message `[]` brackets.
+
+
+
+## Writing an interface for Grbl
+
+**TODO**
+
+Streaming settings to Grbl. Needs simple streaming only due to EEPROM issues.
+Things that don't quite fit into the scheme. Yet. Welcome string, help, and settings print.
+  

@@ -115,6 +115,8 @@ _Grbl v0.9 is distributed under the GPLv3 license and is developed by Sungeun K.
 
 * **[Using Grbl](https://github.com/grbl/grbl/wiki/Using-Grbl)**
 
+* **[Interfacing with Grbl](https://github.com/grbl/grbl/wiki/Interfacing-with-Grbl)**
+
 * **[G-Code Examples](https://github.com/grbl/grbl/wiki/G-Code-Examples)**
 
 * **[Known Bugs](https://github.com/grbl/grbl/wiki/Known-Bugs)**

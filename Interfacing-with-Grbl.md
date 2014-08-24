@@ -165,10 +165,17 @@ However, it's also the slowest of three outlined streaming protocols. Grbl essen
 
 Although this communication lag may take only a fraction of a second, a g-code program containing lots of sequential, very short, line segments with high feed rates can quickly empty and starve the look-ahead planner buffer within this time. This could lead to start-stop motion when the streaming can't keep up with g-code program execution. Also, since Grbl can only plan and optimize what's in the look-ahead planner buffer, the performance through these types of motions will never be full-speed, regardless if the planner buffer does not starve completely. If your expected application doesn't contain a lot of these short line segments with high feed rates, this streaming protocol should be fine.
 
-#### Streaming Protocol: Via XON/XOFF Software Flow Control
+#### Streaming Protocol: Via Flow Control (XON/XOFF)
 
+To avoid the risk of starving the look-ahead planner buffer, a flow control streaming protocol can be used to try to keep Grbl's serial receive buffer full, so that Grbl has immediate access to the next g-code line to parse and plan without having to wait for the host PC to send it. Flow control, also known as XON/XOFF software flow control, simply uses two special characters to tell the host PC when it has or doesn't have room in the serial receive buffer to receive more data. When there is room, usually at 20% full, the special character indicating ready-to-receive, the host PC will begin to send data until it receives the other stop-receive special character, usually at 80% full.
 
-#### Streaming Protocol: Advanced Character-Counting [_Recommended!_]
+While sound in logic, software flow control has a number of problems. The timing between Grbl and the host PC is almost never perfectly in sync, in large part to the USB protocol and the USB-serial converter chips on every Arduino. This poses a big problem when sending and receiving these special flow-control characters. When Grbl's serial receive buffer is low, the time between when it sends the ready-to-receive character and when the host PC sends it all depends everything in between. If the host PC is busy or the Arduino USB-serial converter is not sending the character on time, this lag can cause Grbl to wait for more serial data to come in before parsing and executing the next line of g-code. Even worse though, if the serial receive buffer is nearing full and the stop-receive character is sent, the host PC may not receive the signal in time to stop the data transfer and over-flow Grbl's serial buffer. This is bad and will corrupt the data stream.
+
+Because the software flow-control method is dependent on what kind of USB-serial converter is on the Arduino and the host PC, the low and high watermarks for the ready-to-receive and stop-receive must be tuned for each case. Thus, it's not really a robust solution. In our experience with XON/XOFF software flow control, it absolutely DOES NOT work with Arduinos with the atmega8U/16U USB-serial converter chips. For some reason, there are USB packet delays that are out of Grbl's control and almost always led to data corruption. However, XON/XON worked only on Arduinos or micro controller that featured an FTDI RS232 USB-serial converter chip. It's firmware reliably sent the XON/XOFF special characters in time and on time.
+
+If you decide to use XON/XOFF software flow control for your GUI, keep in mind that, at the moment, it'll only really work with FTDI USB-serial converter chips. But, the nice thing about this method is that you can connect with Grbl over a serial emulator program like Coolterm, enable XON/XOFF flow control, cut-and-paste an entire g-code program into it, and Grbl will execute it completely.
+
+#### Streaming Protocol: Advanced Character-Counting [_**Recommended!**_]
 
 
 

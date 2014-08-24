@@ -98,7 +98,7 @@ Every g-code block sent to Grbl and Grbl system commands (excluding the real-tim
 | **`26`** | A g-code command implicitly or explicitly requires `XYZ` axis words in the block, but none were detected.|
 | **`27`**| The g-code protocol mandates `N` line numbers to be within the range of 1-99,999. We think that's a bit silly and arbitrary. So, we increased the max number to 9,999,999. This error occurs when you send a number more than this.|
 | **`28`** | A g-code command was sent, but is missing some important `P` or `L` value words in the line. Without them, the command can't be executed. Check your g-code.|
-| **`29`** | Grbl supports six work coordinate systems `G54-G59`. This error happens when trying to use or configure an unsupported work coordinate system, such as `G58.1`, `G58.2`, and `G58.3`.|
+| **`29`** | Grbl supports six work coordinate systems `G54-G59`. This error happens when trying to use or configure an unsupported work coordinate system, such as `G59.1`, `G59.2`, and `G59.3`.|
 | **`30`**| The `G53` g-code command requires either a `G0` seek or `G1` feed motion mode to be active. A different motion was active.|
 | **`31`** | There are unused axis words in the block and `G80` motion mode cancel is active.|
 | **`32`** | A `G2` or `G3` arc was commanded but there are no `XYZ` axis words in the selected plane to trace the arc.|
@@ -148,11 +148,37 @@ _**Other Messages:**_
 * **`$# View Parameters`**: When a `$#` system command is sent, Grbl replies with several messages containing the current g-code parameter, which includes the work coordinate offsets, pre-defined positions, G92 coordinate offset, tool length offset, and last probe position. All of this data is printed with the feedback message `[]` brackets.
 
 
+***
 
 ## Writing an Interface for Grbl
 
-**TODO**
+__**For Developers: This section outlines the recommended ways to setup a communications and streaming protocol with Grbl for a GUI.**__
 
-Streaming settings to Grbl. Needs simple streaming only due to EEPROM issues.
+The general interface for Grbl has been described above, but what's missing is how to run an entire g-code program on Grbl, when it doesn't seem to have an upload feature. This is where this section fits in. Early on, users fiercely requested for flash drive, external RAM, or network support so they can upload a g-code program and run it directly on Grbl. The general answer to that is, good ideas, but Grbl doesn't need them. Grbl already has nearly all of the tools and features to reliably communicate with a simple graphical user interface(GUI). Plus, we want to minimize as much as we can on what Grbl should be doing, because, in the end, Grbl needs to be concentrating on producing clean, reliable motion. That's it.
+
+Here we will describe three different streaming methods that we recommend for GUIs, but really there's only one that we truly recommend. One of the main problems with streaming to Grbl is the USB port itself. Arduinos and most all micro controllers use a USB-to-serial converter chip that, at times, behaves strangely and not typically how you'd expect, like USB packet buffering and delays that can wreak havoc to a streaming protocol. Another problem is how to deal with some of the latency and oddities of the PCs themselves, because none of them are truly real-time and always create micro-delays when executing other tasks. Regardless, we've come up with ways to ensure the g-code stream is reliable and simple.
+
+#### Streaming Protocol: Simple Call-Response
+The call-response streaming protocol is the most fool-proof and simplest method to stream a g-code program to Grbl. The host PC interface simply sends a line of g-code to Grbl and waits for an `ok` or `error:` response before sending the next line of g-code. So, no matter if Grbl needs to wait for room in the look-ahead planner buffer to finish parsing and executing the last line of g-code or if the the host computer is busy doing something, this guarantees both to the host PC and Grbl, the programmed g-code has been sent and received properly. An example of this protocol is published in our `simple_stream.py` script in our repo.
+
+However, it's also the slowest of three outlined streaming protocols. Grbl essentially has two buffers between the execution of steps and the host PC interface. One of them is the serial receive buffer. This briefly stores up to 127 characters of data received from the host PC until Grbl has time to fetch and parse the line of g-code. The other buffer is the look-ahead planner buffer. This buffer stores up to 17 line motions that are acceleration-planned and optimized for step execution. Since the call-response protocol simply receives a line of g-code while the host PC waits for a response, Grbl's serial receive buffer is usually empty and under-utilized. If Grbl is actively running and executing steps, Grbl will immediately begin to execute and empty the look-ahead planner buffer, while it sends the response to the host PC, waits for the next line from the host PC, upon receiving it, parse and plan it, and add it to the end of the look-ahead buffer. 
+
+Although this communication lag may take only a fraction of a second, a g-code program containing lots of sequential, very short, line segments with high feed rates can quickly empty and starve the look-ahead planner buffer within this time. This could lead to start-stop motion when the streaming can't keep up with g-code program execution. Also, since Grbl can only plan and optimize what's in the look-ahead planner buffer, the performance through these types of motions will never be full-speed, regardless if the planner buffer does not starve completely. If your expected application doesn't contain a lot of these short line segments with high feed rates, this streaming protocol should be fine.
+
+#### Streaming Protocol: Via XON/XOFF Software Flow Control
+
+
+#### Streaming Protocol: Advanced Character-Counting [_Recommended!_]
+
+
+
+
+#### Status Reporting
+
+#### EEPROM Issues
+
+#### Settings
+
+#### Message Handling
 Things that don't quite fit into the scheme. Yet. Welcome string, help, and settings print.
   

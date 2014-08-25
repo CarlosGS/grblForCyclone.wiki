@@ -20,7 +20,7 @@ Just about every user interaction with Grbl is performed by sending it a string 
 However, one exception to this are Grbl's real-time commands. These are picked directly from the incoming serial stream to execute immediately and asynchronously. See our [Configuring Grbl](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9#real-time-commands----and-ctrl-x) wiki to see what they are and how they work.
 
 
-## Start Up Message
+# Start Up Message
 
 **`Grbl vX.Xx ['$' for help]`**
 
@@ -29,7 +29,7 @@ The start up message always prints upon startup, after a reset, or program end. 
 * `vX.Xx` indicates the major version number, followed by a minor version letter. The major version number indicates the general release, while the letter simply indicates a feature update or addition from the preceding minor version letter.    
 * Bug fix revisions are tracked by the build info number, printed when an `$I` command is sent. These revisions don't update the version number and are given by date revised in year, month, and day, like so `20140820`.
 
-## Grbl `$` Help Message
+# Grbl `$` Help Message
 
 Every string Grbl receives is assumed to be a g-code block/line for it to execute, except for some special system commands Grbl uses for configuration, provide feedback to the user on what and how its doing, or perform some task like a homing cycle. To see a list of these system commands, type `$` followed by an enter, and Grbl will respond with:
 
@@ -52,7 +52,7 @@ ctrl-x (reset Grbl)
 
 * Check out our [Configuring Grbl](https://github.com/grbl/grbl/wiki/Configuring-Grbl-v0.9) wiki page to find out what all of these commands mean and how to use them.
 
-##Grbl Response Meanings
+#Grbl Response Meanings
 
 Every g-code block sent to Grbl and Grbl system commands (excluding the real-time commands) will respond with how it went. This section will describe Grbl's responses and their meanings.
 
@@ -106,7 +106,7 @@ Every g-code block sent to Grbl and Grbl system commands (excluding the real-tim
 | **`36`** | There are unused, leftover g-code words that aren't used by any command in the block.|
 | **`37`** | The `G43.1` dynamic tool length offset command cannot apply an offset to an axis other than its configured axis. The Grbl default axis is the Z-axis.|
   
-## Other Grbl Messages
+# Other Grbl Messages
 
 Along with the normal responses from user input, Grbl provides additional messages for important feedback of its current state. These messages are organized into three general classes: ALARM messages, feedback messages, and real-time status messages.
 
@@ -148,11 +148,14 @@ _**Other Messages:**_
 
 ***
 
-## Writing an Interface for Grbl
+# Writing an Interface for Grbl
 
-__**For Developers: This section outlines the recommended ways to setup a communications and streaming protocol with Grbl for a GUI.**__
+_**For Developers: This section outlines the recommended ways to setup a communications and streaming protocol with Grbl for a GUI.**_
 
-The general interface for Grbl has been described above, but what's missing is how to run an entire g-code program on Grbl, when it doesn't seem to have an upload feature. This is where this section fits in. Early on, users fiercely requested for flash drive, external RAM, or network support so they can upload a g-code program and run it directly on Grbl. The general answer to that is, good ideas, but Grbl doesn't need them. Grbl already has nearly all of the tools and features to reliably communicate with a simple graphical user interface(GUI). Plus, we want to minimize as much as we can on what Grbl should be doing, because, in the end, Grbl needs to be concentrating on producing clean, reliable motion. That's it.
+The general interface for Grbl has been described above, but what's missing is how to run an entire g-code program on Grbl, when it doesn't seem to have an upload feature. Or, how to build a decent GUI with real-time feedback. This is where this section fits in. Early on, users fiercely requested for flash drive, external RAM, or network support so they can upload a g-code program and run it directly on Grbl. The general answer to that is, good ideas, but Grbl doesn't need them. Grbl already has nearly all of the tools and features to reliably communicate with a simple graphical user interface(GUI). Plus, we want to minimize as much as we can on what Grbl should be doing, because, in the end, Grbl needs to be concentrating on producing clean, reliable motion. That's it.
+
+
+## Streaming a G-Code Program to Grbl
 
 Here we will describe three different streaming methods that we recommend for GUIs, but really there's only one that we truly recommend. One of the main problems with streaming to Grbl is the USB port itself. Arduinos and most all micro controllers use a USB-to-serial converter chip that, at times, behaves strangely and not typically how you'd expect, like USB packet buffering and delays that can wreak havoc to a streaming protocol. Another problem is how to deal with some of the latency and oddities of the PCs themselves, because none of them are truly real-time and always create micro-delays when executing other tasks. Regardless, we've come up with ways to ensure the g-code stream is reliable and simple.
 
@@ -173,7 +176,7 @@ Because the software flow-control method is dependent on what kind of USB-serial
 
 If you decide to use XON/XOFF software flow control for your GUI, keep in mind that, at the moment, it'll only really work with FTDI USB-serial converters. But, the great thing about this method is that you can connect with Grbl over a serial emulator program like Coolterm, enable XON/XOFF flow control, cut-and-paste an entire g-code program into it, and Grbl will execute it completely. (Nice but not really necessary.)
 
-#### Streaming Protocol: Advanced Character-Counting [_**Recommended!**_]
+#### Streaming Protocol: Advanced Character-Counting _[**Recommended!**]_
 
 To get the best of both worlds, the simplicity and reliability of the call-response method and assurance of maximum performance with software flow control, we came up with a simple character-counting protocol for streaming a g-code program to Grbl. It works like the call-response method, where the host PC sends a line of g-code for Grbl to execute and waits for a response, but, rather needing special XON/XOFF characters for flow control, this protocol simply uses Grbl's responses as a way to reliably track how much room there is in Grbl's serial receive buffer. An example of this protocol is outlined in the `stream.py` streaming script in our repo.
 
@@ -181,13 +184,37 @@ The main difference between this protocol and the others is the host PC needs to
 
 While seemingly complicated, this character-counting streaming protocol is extremely effective in practice. It always ensures Grbl's serial read buffer is filled, while never overflowing it. It maximizes Grbl's performance by keeping the look-ahead planner buffer full, and it's fairly simple to implement as our `stream.py` script illustrates. We have stress-tested this character-counting protocol to extremes and it has not yet failed. Seemingly, only the speed of the serial connection is the limit. We recommend that all GUIs used this character-counting streaming protocol.
 
+## Interacting with Grbl's Systems 
+
+Along with streaming a g-code program, there a few more things to consider when writing a GUI for Grbl, such as how to use status reporting, real-time control commands, dealing with EEPROM, and general message handling.
 
 #### Status Reporting
+When a `?` character is sent to Grbl, it will immediately respond with something like `<Idle,MPos:0.000,0.000,0.000,WPos:0.000,0.000,0.000>` to report its state and current position. The `?` is always picked-off and removed from the serial receive buffer whenever Grbl detects one. So, these can be sent at any time. Also, to make it a little easier for GUIs to pick up on status reports, they are always encased by `<>` chevrons. 
+
+Developers can use this data to provide an on-screen position digital-read-out (DRO) for the user and/or to show the user a 3D position in a virtual workspace. We recommend querying Grbl for a `?` real-time status report at no more than 5Hz. 10Hz may be possible, but at some point, there are diminishing returns and you are taxing Grbl's CPU more by asking it to generate and send a lot of position data.
+
+#### Real-Time Control Commands
+The real-time control commands, `~` cycle start/resume, `!` feed hold, and `^X` soft-reset, all immediately signal Grbl to change its running state. Just like `?` status reports, these control characters are picked-off and removed from the serial buffer when they are detected. 
 
 #### EEPROM Issues
+EEPROM access on the Arduino AVR CPUs turns off all of the interrupts while the CPU reads and writes to EEPROM. This poses a problem for certain features in Grbl, particularly if a user is streaming and running a g-code program, since it can pause the main step generator interrupt from executing on time. Most of the EEPROM access is restricted by Grbl when it's in certain states, but there are some things that developers need to know.
 
-#### Settings
+* Settings can't be streamed to Grbl with either the XON/XOFF software flow control or advanced character-counting streaming protocols. Only the simple call-response protocol works. This is because during the EEPROM write, the AVR CPU also shuts-down the serial RX interrupt, which means data can get corrupted. The call-response protocol doesn't send any data until a response comes back.
+
+* When changing work coordinates or accessing the `G28`/`G30` predefined positions, Grbl has to fetch them from EEPROM. There is a small chance this access can pause the stepper or serial receive interrupt long enough to cause motion issues, but since it only fetches 12 bytes at a time at 2 cycles per fetch, the chances are very small that this will do anything to how Grbl runs. We just suggest keeping an eye on this and report to us any issues you might think are related to this.
 
 #### Message Handling
-Things that don't quite fit into the scheme. Yet. Welcome string, help, and settings print.
+Most of the feedback from Grbl fits into nice categories and GUIs can generally tell what is what. For example, all of the real-time status reports are uniquely encased in `<>` chevrons. Here's how they are organized:
+
+* `ok`: Standard all-is-good response to a single line sent to Grbl.
+* `error:`: Standard error response to a single line sent to Grbl.
+* `ALARM:`: A critical error message that occurred. All processes stopped until user acknowledgment.
+* `[]`: All feedback messages are sent in brackets. These include parameter and g-code parser state print-outs.
+* `<>`: Status reports are sent in chevrons.
+
+There are few thing that don't fit neatly into this setup at the moment. In the next version, we'll try to make this more universal, but for now, your GUIs will need to account for these:
+* The startup message
+* `$` Help print-out
+* `$N` Start-up blocks execution
+* `$$` view Grbl settings
   

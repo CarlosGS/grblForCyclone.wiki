@@ -218,4 +218,7 @@ There are few things that don't fit neatly into this setup at the moment. In the
 * `$` Help print-out.
 * `$N` Start-up blocks execution after the startup message.
 * The `$$` view Grbl settings print-out.
-  
+
+#### G-code Error Handling
+
+As of Grbl v0.9, the g-code parser is fully standards-compilant with complete error-checking. When a g-code parser detects an error in a g-code block/line, the parser will dump all of the commands in the block from memory and report an `error:` back to the user or GUI. This dump can pose problematic, because bad g-code block may have contained some valuable positioning commands or feed rate settings. It's highly recommended to do what all professional CNC controllers do when they detect an error in the g-code program, halt. Don't do anything further until the user has modified the g-code and fixed the error in their program. Otherwise, bad things could happen.

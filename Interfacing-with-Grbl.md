@@ -221,4 +221,8 @@ There are few things that don't fit neatly into this setup at the moment. In the
 
 #### G-code Error Handling
 
-As of Grbl v0.9, the g-code parser is fully standards-compilant with complete error-checking. When a g-code parser detects an error in a g-code block/line, the parser will dump all of the commands in the block from memory and report an `error:` back to the user or GUI. This dump can pose problematic, because bad g-code block may have contained some valuable positioning commands or feed rate settings. It's highly recommended to do what all professional CNC controllers do when they detect an error in the g-code program, halt. Don't do anything further until the user has modified the g-code and fixed the error in their program. Otherwise, bad things could happen.
+As of Grbl v0.9, the g-code parser is fully standards-compilant with complete error-checking. When a g-code parser detects an error in a g-code block/line, the parser will dump everything in the block from memory and report an `error:` back to the user or GUI. This dump can pose problematic, because the bad g-code block may have contained some valuable positioning commands or feed rate settings. 
+
+It's highly recommended to do what all professional CNC controllers do when they detect an error in the g-code program, _**halt**_. Don't do anything further until the user has modified the g-code and fixed the error in their program. Otherwise, bad things could happen.
+
+As a service to GUIs, Grbl has a "check g-code" mode, enabled by the `$C` system command. GUIs can stream a g-code program to Grbl, where it will parser and report `ok`s and `errors:`s without powering on anything or moving. So GUIs can pre-check the programs before streaming them for real. To disable the "check g-code" mode, send another `$C` system command and Grbl will automatically soft-reset to flush and re-initialize the g-code parser and the rest of the system.

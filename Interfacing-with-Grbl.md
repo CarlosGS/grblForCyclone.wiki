@@ -5,7 +5,8 @@
 * [Grbl Response Meanings](https://github.com/grbl/grbl/wiki/Grbl-Interface#grbl-response-meanings)
 * [Other Grbl Messages](https://github.com/grbl/grbl/wiki/Grbl-Interface#other-grbl-messages)
 * [Writing an Interface for Grbl](https://github.com/grbl/grbl/wiki/Grbl-Interface#writing-an-interface-for-grbl)
-
+ * [Streaming a G-Code Program to Grbl](https://github.com/grbl/grbl/wiki/Interfacing-with-Grbl#streaming-a-g-code-program-to-grbl)
+ * [Interacting with Grbl's Systems](https://github.com/grbl/grbl/wiki/Interfacing-with-Grbl#interacting-with-grbls-systems)
 
 ***
 
@@ -204,7 +205,7 @@ EEPROM access on the Arduino AVR CPUs turns off all of the interrupts while the 
 * When changing work coordinates or accessing the `G28`/`G30` predefined positions, Grbl has to fetch them from EEPROM. There is a small chance this access can pause the stepper or serial receive interrupt long enough to cause motion issues, but since it only fetches 12 bytes at a time at 2 cycles per fetch, the chances are very small that this will do anything to how Grbl runs. We just suggest keeping an eye on this and report to us any issues you might think are related to this.
 
 #### Message Handling
-Most of the feedback from Grbl fits into nice categories and GUIs can generally tell what is what. For example, all of the real-time status reports are uniquely encased in `<>` chevrons. Here's how they are organized:
+Most of the feedback from Grbl fits into nice categories so GUIs can easily tell what is what. Here's how they are organized:
 
 * `ok`: Standard all-is-good response to a single line sent to Grbl.
 * `error:`: Standard error response to a single line sent to Grbl.
@@ -212,7 +213,7 @@ Most of the feedback from Grbl fits into nice categories and GUIs can generally 
 * `[]`: All feedback messages are sent in brackets. These include parameter and g-code parser state print-outs.
 * `<>`: Status reports are sent in chevrons.
 
-There are few thing that don't fit neatly into this setup at the moment. In the next version, we'll try to make this more universal, but for now, your GUIs will need to account for these:
+There are few things that don't fit neatly into this setup at the moment. In the next version, we'll try to make this more universal, but for now, your GUIs will need to manually account for these:
 * The startup message
 * `$` Help print-out
 * `$N` Start-up blocks execution

@@ -6,6 +6,8 @@ _Last updated: 2014-07-26 by chamnit. (Tested on OS X 10.9 and Windows 7 with Ar
 Thanks to the great people working on the Arduino IDE, it has everything you need to compile grbl included in their [software](http://arduino.cc/en/Main/Software) package. 
 NOTE: This method compiles the source code into a new hex and automatically uploads it to an Arduino. You can't directly flash a pre-compiled .hex file through the IDE interface. See our [Flashing Grbl to an Arduino](https://github.com/grbl/grbl/wiki/Flashing-Grbl-to-an-Arduino) wiki page how to do this if you only have a .hex file.
 
+_NOTE: Before starting, make sure that any older installation of Grbl has been completely removed from the Arduino IDE. There have been reports of unsupported installation methods causing weird problems, such as the homing cycle moving in the wrong direction._
+
 1. Download the Grbl source code.
  * Click the ```Download ZIP``` button on the lower right side of the home page. 
  * Once downloaded, unzip it and you'll have a folder called ```grbl-master``` or something similar. 

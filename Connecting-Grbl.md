@@ -6,7 +6,7 @@ _This wiki is intended to provide various instructions on how to connect to grbl
 
 ![Grbl Pin Diagram](https://dl.dropbox.com/u/2221997/Grbl_Pin_Diagram.png)
 
-**For Grbl v0.9 with variable spindle PWM:** (NOTE: The Z-limit and the spindle enable pin swapped, because we had to access the hardware PWM on D11 for variable spindle PWM output to work.) This will be the pin configuration going forward, but we will supply firmware builds for both.
+**For Grbl v0.9 with variable spindle PWM ENABLED:** (NOTE: The Z-limit and the spindle enable pin swapped, because we had to access the hardware PWM on D11 for variable spindle PWM output to work.) We are still updating this pin configuration at the moment by weighing future options. We'd like to change the only pins once. Stay tuned!
 
 ![Grbl Pin Diagram with Variable Spindle PWM](https://dl.dropboxusercontent.com/u/2221997/Grbl_Pin_Diagram_v0.9.png)
 

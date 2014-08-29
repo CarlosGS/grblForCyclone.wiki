@@ -22,7 +22,7 @@ _NOTE: Before starting, make sure that any older installation of Grbl has been c
 4. Create a Grbl sketch in the Arduino IDE.
  * Start a new sketch, if one isn't already up on the screen.
  * Click the ```Sketch``` drop-down menu, navigate to ```Import Library...```, and click the new menu option ```Grbl``` at the bottom of the list.
- * A long list of ```#include<>```'s used by Grbl will be added to the sketch. At this point, _**don't add anything else! No void, no loop, nothing!**_
+ * A long list of ```#include<>```'s used by Grbl will be added to the sketch. Ensure (edit if necessary) that ```"system.h"``` is at or near the top of the list of includes. At this point, _**don't add anything else! No void, no loop, nothing!**_
 5. Compile and upload Grbl to your Arduino.
  * Connect your Arduino Uno to your computer.
  * Make sure your board is set to the Arduino Uno in the ```Tool->Board``` menu and the serial port is selected correctly in ```Tool->Serial Port```. 

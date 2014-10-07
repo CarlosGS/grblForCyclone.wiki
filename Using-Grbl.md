@@ -30,7 +30,7 @@ A full-featured GUI, developed by @wwinder, that streams, g-code visualizer, and
 
 ![Easel Screenshot](http://cl.ly/image/0m3Q0w0u0c1F/Screen%20Shot%202014-10-07%20at%205.22.00%20PM.png)
 
-Easel is a web based project developed by Inventables specifically for us with the Shapeoko + Grbl. It is an all-in-one package for design (including SVG imports), toolpath generation and machine control. Easel is in constant development by the Inventables team. You can request features or report issues through the feedback button in the app. 
+Easel is a web based project developed by Inventables specifically for us with the Shapeoko + Grbl. It is an all-in-one package for design (including SVG imports), toolpath generation and machine control. In addition to 2D design tools, Easel lets you preview your toolpaths in 3D before sending them to your machine. Easel is in constant development by the Inventables team. You can request features or report issues through the feedback button in the app. 
 
 ----------
 

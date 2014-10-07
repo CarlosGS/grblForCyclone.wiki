@@ -19,23 +19,36 @@ When have started to feel comfortable with g-code/CNC and you're ready to run a 
 
 ## How to Stream G-Code Programs to Grbl
 
-### Cross Platform:
-
-#### [Universal G-code Sender (UGS)](https://github.com/winder/Universal-G-Code-Sender)
+### [Universal G-code Sender (UGS)](https://github.com/winder/Universal-G-Code-Sender) [Java Cross-Platform]
 ![UGS main window](https://raw.github.com/winder/Universal-G-Code-Sender/master/pictures/1.0.6_command_table.png)
 ![UGS visualizer](https://github.com/winder/Universal-G-Code-Sender/raw/master/pictures/1.0.6_visualizer.png)
 
 A full-featured GUI, developed by @wwinder, that streams, g-code visualizer, and has complete control and feedback functionality for Grbl's higher level features. It's written in Java, which means it can be run on any Java-capable machine including the RaspberryPi! The Grbl group works closely with this project and highly recommend using this GUI. If you find any issues or would like to request more GUI features, @wwinder has done a wonderful job in completing many of the requests.
 
-#### [GRBLweb](http://andrewhodel.github.io/grblweb/)
+--------
 
-![GRBLweb ui](http://andrewhodel.github.io/grblweb/grblweb_screenshot_small.png)
+### [GRBLweb](http://andrewhodel.github.io/grblweb/) [Web Browser]
+
+![GRBLweb ui](http://andrewhodel.github.io/grblweb/grblweb_ui_small.png)
 
 GRBLweb is a web based GCODE sender and controller for GRBL. Multiple serial devices can be connected to control multiple machines.
 
 There is also a pre-built Raspberry Pi image based on Raspbian running GRBLweb available [here](http://andrewhodel.github.io/grblweb/).
 
-#### Python Streaming Scripts:  
+----------
+
+### GrblPanel [Windows]
+![GrblPanel](https://cloud.githubusercontent.com/assets/8202594/4531716/a1f748c2-4d8c-11e4-8cde-bf5f4d1d06a3.JPG)
+
+Maintained by retired computer professional @gerritv, **GrblPanel** is a GUI that implements more advanced features and functionality commonly found in production machines like Haas, Fanuc, etc. All of the required tools for setting up and running a milling job are neatly arranged and designed to be easily accessible based on decades-old accepted workflows in machine shops. **GrblPanel** currently only works in Windows via .Net v4.5, but will eventually be updated for cross-platform use through [Mono](http://www.mono-project.com].
+
+
+-----------
+
+### Python Streaming Scripts _(Officially Supported by Grbl)_ [Cross-Platform]
+
+__NOTE: If you are having difficulties with streaming to Grbl, we will ask you to use this Python streaming script to eliminate the GUI you are using as the source of the issue. Before posting to the issues thread, please use this script to run your g-code program.__
+
 Included with the source code and officially supported by Grbl, two Python streaming scripts are supplied to illustrate simple and more complex streaming methods that work well cross-platform. These scripts don't fully support all of the Grbl's features, but are intended more as a way to compare or troubleshoot other garden variety or newly-written GUIs out there. These are located in the 'script' folder on the main repo. **Note:** The streaming scripts require the [pySerial](http://pyserial.sourceforge.net) module installed.
 
 * Install the [pySerial](http://pyserial.sourceforge.net) module.
@@ -55,7 +68,9 @@ Included with the source code and officially supported by Grbl, two Python strea
 
 The other, more advanced streaming script **stream.py** has command line arguments and does not require modifying the script itself, unlike **simple_stream.py**. The main difference is that **stream.py** uses a character counting scheme to ensure the Grbl's serial read buffer is full, which effectively creates another buffer layer on top of Grbl's internal motion queue. This allows for Grbl to access and parse the next g-code block immediately from the serial read buffer, rather than wait for the 'ok' send and response in the **simple_stream.py** script. This is very useful for motions, like curves, that have very rapid, short line segments in succession that may cause buffer starvation, which can lead to strange motion hiccups. In other words, it ensures a smoother motion. Use this script, if you are not afraid of command line or are experiencing weird motions.
 
+-------
 
+### Other GUIs
 
 #### grblUI
 A simple graphical user interface: https://github.com/jgeisler0303/grblUI. Programmed in Java, using rxtx for serial communication. Should theoretically run on Linux, Mac and Windows alike. Apparently some problems on Mac. Any feedback, tips and tricks appreciated (Issues or Wiki in grblUI). Check out the ready to use jar in the Downloads.
@@ -72,50 +87,20 @@ Notable features:
 In development:
 * Simulate the milling process and display the resulting model.
 
-### For Linux:  
-_Last updated: 2014-01-20 by EliteEng (Tested on Ubuntu 13.04)_  
 
-The best way I have found is to use "screen" 
-```
-apt-get install screen
-```
+#### CNCinfusion [Windows]
+Currently under development in C#   https://github.com/nm156/CNCInfusion
 
-If your device is connected on /dev/ttyACM0
-```
-screen /dev/ttyACM0 9600
-```
-
-To get out of the screen interface
-```
-ctrl-a 
-k 
-y
-```
-
-### For Mac:  
-_Last updated: 2014-01-21 thoralt_
-
-Although using the Universal G-code Sender is running well on Mac, you might want to have raw access to _grbl_. Like on Linux, _screen_ is an appropriate choice. To install, open a terminal and type
-```
-sudo port install screen
-```
-You need to have [Macports](http://www.macports.org/) installed for this to work. To actually use _screen_, type
-```
-screen /dev/[your terminal device here] 9600
-```
-Remember to use the correct baud rate, some versions of _grbl_ are compiled with support for 115200 baud. To exit _screen_, first press "Ctrl+a", then "k" and "y". If you do not know the name of you terminal device, use the following command to list all available ttys:
-```
-ls /dev/tty*
-```
-
-
-### For Windows:  
-
-CNCinfusion - currently under development in C#   https://github.com/nm156/CNCInfusion
-
-Gcode Sender https://github.com/downloads/OttoHermansson/GcodeSender/gcodesender.exe
-
+#### Gcode Sender [Windows] 
+https://github.com/downloads/OttoHermansson/GcodeSender/gcodesender.exe
 http://www.contraptor.org/forum/t-287260/gcode-sender-program
 
+-------
 
-_Last updated: Mar 4 2012 by patgadget_  
+## Serial Emulators:
+
+Other than CoolTerm or PuTTY, Linux and Mac systems have a great lightweight serial emulator called `screen` that's either built in or easily installable (apt-get install screen) through the terminal interface.
+
+If your device is connected on /dev/ttyACM0 (for Mac, /dev/tty.usbxxxx), type `screen /dev/ttyACM0 115200` to connect to the device at 115200 baud. There you'll be connected to Grbl. To exit
+
+To get out of the screen interface, simply press `Ctrl-a` followed by a `k`. 

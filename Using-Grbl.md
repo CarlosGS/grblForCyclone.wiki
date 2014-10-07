@@ -26,6 +26,13 @@ When have started to feel comfortable with g-code/CNC and you're ready to run a 
 A full-featured GUI, developed by @wwinder, that streams, g-code visualizer, and has complete control and feedback functionality for Grbl's higher level features. It's written in Java, which means it can be run on any Java-capable machine including the RaspberryPi! The Grbl group works closely with this project and highly recommend using this GUI. If you find any issues or would like to request more GUI features, @wwinder has done a wonderful job in completing many of the requests.
 
 --------
+### [Easel](http://app.easel.com) [Browser-based CAD + CAM + Grbl controller]
+
+![Easel Screenshot](http://cl.ly/image/0m3Q0w0u0c1F/Screen%20Shot%202014-10-07%20at%205.22.00%20PM.png)
+
+Easel is a web based project developed by Inventables specifically for us with the Shapeoko + Grbl. It is an all-in-one package for design (including SVG imports), toolpath generation and machine control. Easel is in constant development by the Inventables team. You can request features or report issues through the feedback button in the app. 
+
+----------
 
 ### [GRBLweb](http://andrewhodel.github.io/grblweb/) [Web Browser]
 

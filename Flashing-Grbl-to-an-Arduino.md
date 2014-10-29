@@ -8,6 +8,9 @@ Go to the [Compiling Grbl](https://github.com/grbl/grbl/wiki/Compiling-Grbl) wik
 But, if all you have is a pre-compiled .hex file, you still need to use one of the methods below to flash it, as the Arduino IDE can't  flash a .hex file through the IDE interface.
 
 # For Mac OS X: 
+
+**Try this first! The folks at Inventables made this process much easier than before with a simple GUI app called [HexUploader](http://paulkaplan.me/HexUploader/). Let us know how it works!**
+
 _Last updated: 2012-02-12 by gregrebholz. (Tested on OS X 10.7, 10.6, and 10.4 and the Arduino Uno and IDE v1.0/r22; and OS X 10.6 and the Arduino Duemilanove and IDE v1.0)_
 
 As with compiling grbl, the tools for flashing grbl to an Arduino are included in the Arduino IDE [software](http://arduino.cc/en/Main/Software). All you need to do is directly access them through the Terminal.app. The following instructions has been tested and works for the Arduino Uno. For others, your mileage may vary.

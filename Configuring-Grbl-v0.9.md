@@ -44,6 +44,8 @@ The ‘$’-commands are Grbl system commands used to tweak the settings, view o
 #### $$ - View Grbl settings
 To view the settings, type `$$` and press enter after connecting to Grbl. Grbl should respond with a list of the current system settings, as shown in the example below. All of these settings are persistent and kept in EEPROM, so if you power down, these will be loaded back up the next time you power up your Arduino.
 
+**NOTE: If your EEPROM has weird issues or you want to start from a clean slate, the easiest way to clear your EEPROM is to open the Arduino example, `File->Examples->EEPROM->eeprom_clear`, change the 512 bytes to 1024 bytes, and click Upload.**
+
 ```
 $0=10 (step pulse, usec)
 $1=25 (step idle delay, msec)

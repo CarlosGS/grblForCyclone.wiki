@@ -11,7 +11,7 @@ _NOTE: Before starting, make sure that any older installation of Grbl has been c
 1. Download the Grbl source code.
  * Click the ```Download ZIP``` button on the lower right side of the home page. 
  * Once downloaded, unzip it and you'll have a folder called ```grbl-master``` or something similar. 
- * Re-name the folder to ```Grbl```. You have to do this, because the Arduino IDE does not like the ```-``` hyphen in their library names.
+ * (On Arduino IDE < 1.0.6 or < 1.5.6) Re-name the folder to ```Grbl```. You have to do this, because the Arduino IDE does not like the ```-``` hyphen in their library names.
 2. Make sure are using the most recent version of the Arduino IDE (last tested on v1.05).
  * NOTE: For pre-v1.05 Arduino IDE users, you may need to manually add Grbl's source code into your Arduino libraries, so that it will appear in the `Import Library...` menu. Google the internet for how to do this, and once installed, skip to step 4.
 3. Load Grbl into the Arduino IDE as a Library.

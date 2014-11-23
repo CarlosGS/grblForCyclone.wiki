@@ -9,7 +9,7 @@ But, if all you have is a pre-compiled .hex file, you still need to use one of t
 
 # For Mac OS X: 
 
-**Try this first! The folks at Inventables made this process much easier than before with a simple GUI app called [HexUploader](http://paulkaplan.me/HexUploader/). Let us know how it works!**
+**Try this first! Paul Kaplan from Inventables made this process much easier than before with a simple GUI app called [HexUploader](https://github.com/paulkaplan/HexUploader/wiki/Using-HexUploader). Let us know how it works!**
 
 _Last updated: 2012-02-12 by gregrebholz. (Tested on OS X 10.7, 10.6, and 10.4 and the Arduino Uno and IDE v1.0/r22; and OS X 10.6 and the Arduino Duemilanove and IDE v1.0)_
 

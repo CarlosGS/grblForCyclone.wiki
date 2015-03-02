@@ -23,6 +23,7 @@ _NOTE: Before starting, make sure that any older installation of Grbl has been c
  * Start a new sketch, if one isn't already up on the screen.
  * Click the ```Sketch``` drop-down menu, navigate to ```Import Library...```, and click the new menu option ```Grbl``` at the bottom of the list.
  * A long list of ```#include<>```'s used by Grbl will be added to the sketch. Ensure (edit if necessary) that ```"system.h"``` is at or near the top of the list of includes. At this point, _**don't add anything else! No void, no loop, nothing!**_
+ * _NOTE: If you are trying compile the edge branch v0.9i (not the master), there is an Arduino example in the File drop-down menu called `GrblUpload`. Use that instead of following step 4._
 5. Compile and upload Grbl to your Arduino.
  * Connect your Arduino Uno to your computer.
  * Make sure your board is set to the Arduino Uno in the ```Tool->Board``` menu and the serial port is selected correctly in ```Tool->Serial Port```. 

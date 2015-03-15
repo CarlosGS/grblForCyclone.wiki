@@ -1,4 +1,4 @@
-_This wiki is intended to provide example g-code programs to test and proof Grbl. Please feel free to contribute short programs with detailed descriptions of their movements and purpose. As a rule of thumb, keep these example programs short, easy to edit, and generic for testing on a variety of machines with travel and feedrate limits in mind._
+_This wiki page is intended to provide example G-code programs to test and proof Grbl. Please feel free to contribute short programs with detailed descriptions of their movements and purpose. As a rule of thumb, keep these example programs short, easy to edit, and generic for testing on a variety of machines with travel and feedrate limits in mind._
 
 ## Tips
 - It's always good practice to insert a comment header at the beginning of your program to remind you of what your program does, if it's been proven to work, when you wrote it, what tool it's been written for, what size stock you'll need, and where the part origin (beginning point) is located. Most of the time, good CAM programs will automatically do this for you, but if yours doesn't, here's an example.
@@ -17,7 +17,7 @@ _This wiki is intended to provide example g-code programs to test and proof Grbl
 (TOOL= 1/4 2-FLUTE HSS END MILL)
 ```
 
-- Place an initialization block at the beginning of your program to set all of the g-code modes explicitly for your program. These are things like mm/inch modes, incremental/absolute modes, feedrate modes, plane selection, or work coordinate system.  Even though the defaults of your machine may work with your g-code program now, this doesn't mean that it will later or if you forget it was set differently by a previous program. This can result in a crash. An initialization block typically looks something like this.
+- Place an initialization block at the beginning of your program to set all of the G-code modes explicitly for your program. These are things such as mm/inch modes, incremental/absolute modes, feedrate modes, plane selection, or work coordinate system.  Even though the defaults of your machine may work with your G-code program now, this doesn't mean that it will later or if you forget it was set differently by a previous program. This can result in a crash. An initialization block typically looks something like this.
 ```
 G17 G20 G90 G94 G54
 ```

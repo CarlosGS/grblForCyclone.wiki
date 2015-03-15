@@ -47,7 +47,7 @@ There is also a pre-built Raspberry Pi image based on Raspbian running GRBLweb a
 ### GrblPanel [Windows]
 ![GrblPanel](https://cloud.githubusercontent.com/assets/8202594/4531716/a1f748c2-4d8c-11e4-8cde-bf5f4d1d06a3.JPG)
 
-Maintained by retired computer professional @gerritv, **GrblPanel** is a GUI that implements more advanced features and functionality commonly found in production machines like Haas, Fanuc, etc. All of the required tools for setting up and running a milling job are neatly arranged and designed to be easily accessible based on decades-old accepted workflows in machine shops. **GrblPanel** currently only works in Windows via .Net v4.5, but will eventually be updated for cross-platform use through [Mono](http://www.mono-project.com].
+Maintained by retired computer professional @gerritv, **GrblPanel** is a GUI that implements more advanced features and functionality commonly found in production machines like Haas, Fanuc, etc. All of the required tools for setting up and running a milling job are neatly arranged and designed to be easily accessible based on decades-old accepted workflows in machine shops. **GrblPanel** currently only works in Windows via .Net v4.5, but will eventually be updated for cross-platform use through [Mono](http://www.mono-project.com).
 
 
 -----------

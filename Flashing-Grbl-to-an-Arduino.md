@@ -5,7 +5,7 @@ _Last updated: 2014-07-26 by chamnit. (Tested on OS X 10.9 and Windows 7 with Ar
 
 Go to the [Compiling Grbl](https://github.com/grbl/grbl/wiki/Compiling-Grbl) wiki page for instructions on how compile and upload Grbl onto your Arduino simply through the Arduino IDE interface. No fuss! It just requires users to download the source code and add Grbl as a library to the IDE. 
 
-But, if all you have is a pre-compiled .hex file, you still need to use one of the methods below to flash it, as the Arduino IDE can't  flash a .hex file through the IDE interface.
+But, if all you have is a pre-compiled .hex file, you will need to use one of the methods below to flash it, as the Arduino IDE can't  flash a .hex file through the IDE interface.
 
 # For Mac OS X: 
 
@@ -13,11 +13,11 @@ But, if all you have is a pre-compiled .hex file, you still need to use one of t
 
 _Last updated: 2012-02-12 by gregrebholz. (Tested on OS X 10.7, 10.6, and 10.4 and the Arduino Uno and IDE v1.0/r22; and OS X 10.6 and the Arduino Duemilanove and IDE v1.0)_
 
-As with compiling grbl, the tools for flashing grbl to an Arduino are included in the Arduino IDE [software](http://arduino.cc/en/Main/Software). All you need to do is directly access them through the Terminal.app. The following instructions has been tested and works for the Arduino Uno. For others, your mileage may vary.
+As with compiling grbl, the tools for flashing grbl to an Arduino are included in the Arduino IDE [software](http://arduino.cc/en/Main/Software). All you need to do is directly access them through the Terminal.app. The following instructions have been tested and work for the Arduino Uno. For others, your mileage may vary.
 
 For most people, the path to the Arduino compiler tools will be: _/Applications/Arduino.app/Contents/Resources/Java/hardware/tools/avr_ (Note the absence of _/bin_ from the compiling grbl page.) Depending on where you place the Arduino IDE, the _/Applications/Arduino.app_ path may be different. So, lets call your compiler tools path _**$AVRPATH**_ to help shorten the following commands.
 
-Next you will need to find the device path to your Arduino. First, connect your Arduino to a Mac USB port. To find the device path, from a Terminal.app window, type: _/dev/tty.usb_ and hit Tab once or twice. This will either give you one device path, which is your Arduino, or multiple paths, if you have more than one usbmodem type device connected to your computer. If you have multiple, simply unplug your Arduino, repeat the process, and eliminate the remaining devices that are still listed. Your Arduino device path should like something like this: _/dev/tty.usbmodem1811_ and lets call this _**$DEVPATH**_.
+Next you will need to find the device path to your Arduino. First, connect your Arduino to a Mac USB port. To find the device path, from a Terminal.app window, type: _/dev/tty.usb_ and hit Tab once or twice. This will either give you one device path, which is your Arduino, or multiple paths, if you have more than one usbmodem type device connected to your computer. If you have multiple, simply unplug your Arduino, repeat the process, and eliminate the remaining devices that are still listed. Your Arduino device path should be something like this: _/dev/tty.usbmodem1811_ and lets call this _**$DEVPATH**_.
 
 **To Flash Grbl:** Using the Terminal.app, first make sure you're in the same directory as the _grbl.hex_ file you want to flash to the Arduino, which we'll call _**$GRBLHEX**_. Then, type the following commands to flash.
 
@@ -50,7 +50,7 @@ To Determine your Arduino's COM port:
 
 * Your Arduino will be the USB Serial Port (COMX), where the “X” represents the COM number, for example COM6.
 
-* If there are multiple USB serial ports, right click each one and check the manufacturer, the arduino will be "_FTDI_". 
+* If there are multiple USB serial ports, right click each one and check the manufacturer, the Arduino will be "_FTDI_". 
 
 To flash a grbl hex to an Arduino:
 
@@ -102,7 +102,7 @@ The part that says ttyACM0 is _my_ Arduino, your Arduino should be similarly nam
 **For v1.0:** `$AVRPATH -C$CONFPATH -pm328p -carduino -P$DEVPATH -D -Uflash:w:$GRBLHEX`  
 **Example:** `\home\rob\arduino-1.0\hardware\tools\avrdude -C\home\rob\arduino-1.0\hardware\tools\avrdude.conf -pm328p -carduino -P\dev\ttyACM0 -D -Uflash:w:grbl_0_7d_atmega328p_16mhz_9600.hex`
 
-Note that the only change between the two versions is the change from `-cstk500v1` and `-carduino`; the _stk500v1_ programmer to the _arduino_ programmer. This programmer flag was updated in the v1.0 IDE. Also, note if you are using a Duemilanove it may require you add the flag `-b 57600` to manually set the baud rate.  This is similar to the instructions above in the Mac OS X section.  If all goes according to plan, you should see three sequential progress bars of reading, writing, and verifying and you're good to go! 
+Note that the only change between the two versions is the change from `-cstk500v1` and `-carduino`; the _stk500v1_ programmer to the _Arduino_ programmer. This programmer flag was updated in the v1.0 IDE. Also, note if you are using a Duemilanove it may require you add the flag `-b 57600` to manually set the baud rate.  This is similar to the instructions above in the Mac OS X section.  If all goes according to plan, you should see three sequential progress bars of reading, writing, and verifying and you're good to go! 
 
 ### Additional Linux Resources:
 * **[An easy linux flashing script by Atrixium](http://dl.dropbox.com/u/54312401/grbl/grblflash)**

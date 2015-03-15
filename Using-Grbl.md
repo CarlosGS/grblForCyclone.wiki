@@ -1,7 +1,7 @@
-_This wiki is intended to provide various instructions on how to use Grbl. Please feel free to contribute and help keep this page up-to-date!_
+_This wiki page is intended to provide various instructions on how to use Grbl. Please feel free to contribute and help keep this page up-to-date!_
 
 ## Getting Started (For New Users.)
-After flashing Grbl to your Arduino, connecting to Grbl is pretty simple. You can use the Arduino IDE itself to connect to Grbl. Experiment or play with it, just to see if you like it. Other serial port programs, like CoolTerm or PuTTY, work great too. The instructions are pretty much the same. 
+After flashing Grbl to your Arduino, connecting to Grbl is pretty simple. You can use the Arduino IDE itself to connect to Grbl. Experiment or play with it, just to see if you like it. Other serial port programs, such as CoolTerm or PuTTY, work great too. The instructions are pretty much the same. 
 
 * Open up the Arduino IDE and make sure your Arduino with Grbl is connected to your USB port.
 * Select the Arduino's Serial Port in the Tools menu, as you would normally with an Arduino.
@@ -11,9 +11,9 @@ After flashing Grbl to your Arduino, connecting to Grbl is pretty simple. You ca
  * Make sure you change the "No line ending" drop-down menu to "Carriage return". If you are using any other serial port program, you must do the same.
  * If you haven't received the welcome message or some garbled characters, make sure that the baud rate is set at 9600 (or 115200 for v0.9+).
 
-From here, you can simply start sending Grbl some g-code commands, and it'll perform them for you. Or, you can type ```$``` to get some help on what some of Grbl's special commands are or how to write some of your machine settings into Grbl's EEPROM memory.
+From here, you can simply start sending Grbl some G-code commands, and it'll perform them for you. Or, you can type ```$``` to get some help on what some of Grbl's special commands are or how to write some of your machine settings into Grbl's EEPROM memory.
 
-When have started to feel comfortable with g-code/CNC and you're ready to run a whole g-code program, we recommend that you use one of the many great GUIs that users have written to stream your g-code programs to Grbl and to fully harness all of Grbl's capabilities.
+When have started to feel comfortable with G-code/CNC and you're ready to run a whole G-code program, we recommend that you use one of the many great GUIs that users have written to stream your G-code programs to Grbl and to fully harness all of Grbl's capabilities.
 
 **NOTE:** Check out ShapeOko's [Wiki](http://www.shapeoko.com/wiki/index.php/Communication_/_Control). It has the most up-to-date and comprehensive list of Grbl GUIs.
 
@@ -23,14 +23,14 @@ When have started to feel comfortable with g-code/CNC and you're ready to run a 
 ![UGS main window](https://raw.github.com/winder/Universal-G-Code-Sender/master/pictures/1.0.6_command_table.png)
 ![UGS visualizer](https://github.com/winder/Universal-G-Code-Sender/raw/master/pictures/1.0.6_visualizer.png)
 
-A full-featured GUI, developed by @wwinder, that streams, g-code visualizer, and has complete control and feedback functionality for Grbl's higher level features. It's written in Java, which means it can be run on any Java-capable machine including the RaspberryPi! The Grbl group works closely with this project and highly recommend using this GUI. If you find any issues or would like to request more GUI features, @wwinder has done a wonderful job in completing many of the requests.
+A full-featured GUI, developed by @wwinder, that streams, visualizes G-code, and has complete control and feedback functionality for Grbl's higher level features. It's written in Java, which means it can be run on any Java-capable machine including the RaspberryPi! The Grbl group works closely with this project and highly recommend using this GUI. If you find any issues or would like to request more GUI features, @wwinder has done a wonderful job in completing many of the requests.
 
 --------
 ### [Easel](http://app.easel.com) [Browser-based CAD + CAM + Grbl controller]
 
 ![Easel Screenshot](http://cl.ly/image/0m3Q0w0u0c1F/Screen%20Shot%202014-10-07%20at%205.22.00%20PM.png)
 
-Easel is a web based project developed by Inventables specifically for us with the Shapeoko + Grbl. It is an all-in-one package for design (including SVG imports), toolpath generation and machine control. In addition to 2D design tools, Easel lets you preview your toolpaths in 3D before sending them to your machine. Easel is in constant development by the Inventables team. You can request features or report issues through the feedback button in the app. 
+Easel is a web based project developed by Inventables specifically for us with the Shapeoko + Grbl. It is an all-in-one package for design (including SVG imports), toolpath generation, and machine control. In addition to 2D design tools, Easel lets you preview your toolpaths in 3D before sending them to your machine. Easel is in constant development by the Inventables team. You can request features or report issues through the feedback button in the app. 
 
 ----------
 
@@ -54,9 +54,9 @@ Maintained by retired computer professional @gerritv, **GrblPanel** is a GUI tha
 
 ### Python Streaming Scripts _(Officially Supported by Grbl)_ [Cross-Platform]
 
-__NOTE: If you are having difficulties with streaming to Grbl, we will ask you to use this Python streaming script to eliminate the GUI you are using as the source of the issue. Before posting to the issues thread, please use this script to run your g-code program.__
+__NOTE: If you are having difficulties with streaming to Grbl, we will ask you to use this Python streaming script to eliminate the GUI you are using as the source of the issue. Before posting to the issues thread, please use this script to run your G-code program.__
 
-Included with the source code and officially supported by Grbl, two Python streaming scripts are supplied to illustrate simple and more complex streaming methods that work well cross-platform. These scripts don't fully support all of the Grbl's features, but are intended more as a way to compare or troubleshoot other garden variety or newly-written GUIs out there. These are located in the 'script' folder on the main repo. **Note:** The streaming scripts require the [pySerial](http://pyserial.sourceforge.net) module installed.
+Included with the source code and officially supported by Grbl, two Python streaming scripts are supplied to illustrate simple and more complex streaming methods that work well cross-platform. These scripts don't fully support all of the Grbl's features, but are intended more as a way to compare or troubleshoot other garden variety or newly-written GUIs out there. These are located in the 'script' folder on the main repository. **Note:** The streaming scripts require the [pySerial](http://pyserial.sourceforge.net) module installed.
 
 * Install the [pySerial](http://pyserial.sourceforge.net) module.
 * Download [simple_stream.py](https://github.com/grbl/grbl/blob/master/script/simple_stream.py) Python script.
@@ -73,7 +73,7 @@ Included with the source code and officially supported by Grbl, two Python strea
 
 * You should now see the gcode being streamed to grbl along with 'ok' messages and your machine should begin moving.
 
-The other, more advanced streaming script **stream.py** has command line arguments and does not require modifying the script itself, unlike **simple_stream.py**. The main difference is that **stream.py** uses a character counting scheme to ensure the Grbl's serial read buffer is full, which effectively creates another buffer layer on top of Grbl's internal motion queue. This allows for Grbl to access and parse the next g-code block immediately from the serial read buffer, rather than wait for the 'ok' send and response in the **simple_stream.py** script. This is very useful for motions, like curves, that have very rapid, short line segments in succession that may cause buffer starvation, which can lead to strange motion hiccups. In other words, it ensures a smoother motion. Use this script, if you are not afraid of command line or are experiencing weird motions.
+The other, more advanced streaming script **stream.py** has command line arguments and does not require modifying the script itself, unlike **simple_stream.py**. The main difference is that **stream.py** uses a character counting scheme to ensure that Grbl's serial read buffer is full, which effectively creates another buffer layer on top of Grbl's internal motion queue. This allows for Grbl to access and parse the next G-code block immediately from the serial read buffer, rather than wait for the 'ok' send and response in the **simple_stream.py** script. This is very useful for motions, like curves, that have very rapid, short line segments in succession that may cause buffer starvation, which can lead to strange motion hiccups. In other words, it ensures a smoother motion. Use this script, if you are not afraid of command line or are experiencing weird motions.
 
 -------
 

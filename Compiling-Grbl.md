@@ -8,7 +8,7 @@ NOTE: This method compiles the source code into a new hex and automatically uplo
 
 _NOTE: Before starting, make sure that any older installation of Grbl has been completely removed from the Arduino IDE._
 
-1. Download the Grbl source code.
+1. Download the Grbl source code (v0.9i).
  * Click the ```Download ZIP``` button on the lower right side of the home page. 
  * Once downloaded, unzip it and you'll have a folder called ```grbl-master``` or something similar. 
 2. Make sure are using the most recent version of the Arduino IDE (last tested on v1.61).

@@ -16,7 +16,7 @@ Set the baud rate  to **115200** as 8-N-1 (8-bits, no parity, and 1-stop bit.)
 Once connected
  you should get the Grbl-prompt, which looks like this:
 ```
-Grbl 0.9g ['$' for help]
+Grbl 0.9i ['$' for help]
 ```
 Type $ and press enter to have Grbl print a help message. You should not see any local echo of the $ and enter. Grbl should respond with:
 ```
@@ -56,7 +56,6 @@ $10=3 (status report mask:00000011)
 $11=0.020 (junction deviation, mm)
 $12=0.002 (arc tolerance, mm)
 $13=0 (report inches, bool)
-$14=1 (auto start, bool)
 $20=0 (soft limits, bool)
 $21=0 (hard limits, bool)
 $22=0 (homing cycle, bool)
@@ -186,19 +185,6 @@ For the curious, arc tolerance is defined as the maximum perpendicular distance 
 
 Grbl has a real-time positioning reporting feature to provide a user feedback on where the machine is exactly at that time, as well as, parameters for coordinate offsets and probing. By default, it is set to report in mm, but by sending a `$13=1` command, you send this boolean flag to true and these reporting features will now report in inches. `$13=0` to set back to mm.
 
-#### $14 - Auto start, bool
-
-In a more professional CNC environment, pros start a job by loading up their program and then pressing the 'cycle start' button on their machine. It begins the job. Grbl does the same thing, but not by default. As a learning tool, we 'auto-cycle start' any G-code command that the user sends to Grbl, for just jogging the machine to see if it moves in the direction they think it should go, or just seeing what their machine can do. This makes it easier to load up your machine with Grbl and pick up on how it works, rather than having to diligently hit 'cycle start' anytime you want to move any of your axes. Once you learn your machine and get a good handle on G-code, you can disable the 'auto cycle-start' feature by sending Grbl `$14=0` command. (May need a soft-reset or power cycle to load the change.)
-
-Another way of saying that might be:
-
-If $14=0 then some gcode commands like Xn, Yn etc. won't happen when you enter them at a serial terminal.
-If $14=1 then the gcode motion commands will happen. 
-
-Apparently big CNCs won't execute gcode until the operator presses a 'cycle start' button. The gcode commands were received but are queued and await the 'cycle start' button. Makes sense yes? When $14=0 then that's how grbl acts too. You need the button! (in which case attach the feed-hold button too!).
-
-When $14=1 then the grbl software automatically presses a software version of the 'cycle start' for you each time you 'enter' a gcode command line via a serial terminal. This is done to make it more convenient for you to enter commands and see something happen without having to push the button. 
-
 #### $20 - Soft limits, bool
 
 Soft limits is a safety feature to help prevent your machine from traveling too far and beyond the limits of travel, crashing or breaking something expensive. It works by knowing the maximum travel limits for each axis and where Grbl is in machine coordinates. Whenever a new G-code motion is sent to Grbl, it checks whether or not you accidentally have exceeded your machine space. If you do, Grbl will issue an immediate feed hold wherever it is, shutdown the spindle and coolant, and then set the system alarm indicating the problem. Machine position will be retained afterwards, since it's not due to an immediate forced stop like hard limits.
@@ -319,12 +305,14 @@ A short list of the modal groups, supported by Grbl, is shown below, but more co
 
 | Modal Group Meaning	|  Member Words |
 |:----:|:----:|
-| Motion Mode | **G0**, G1, G2, G3, G38.2, G80 |
+| Motion Mode | **G0**, G1, G2, G3, G38.2, G38.3, G38.4, G38.5, G80 |
 |Coordinate System Select	| **G54**, G55, G56, G57, G58, G59|
 |Plane Select	| **G17**, G18, G19|
 |Distance Mode	| **G90**, G91|
+|Arc IJK Distance Mode | **G91.1** |
 |Feed Rate Mode	| G93, **G94**|
 |Units Mode	| G20, **G21**|
+|Cutter Radius Compensation | **G40** | 
 |Tool Length Offset |G43.1, **G49**|
 |Program Mode | **M0**, M1, M2, M30|
 |Spindle State |M3, M4, **M5**|
@@ -359,7 +347,7 @@ For example, say that you want to use your first startup block `$N0` to set your
 
 Once you have a startup block stored in Grbl's EEPROM, everytime you startup or reset you will see your startup block printed back to you and a response from Grbl to indicate if it ran okay. So for the previous example, you'll see:
 ```
-Grbl 0.9g ['$' for help]
+Grbl 0.9i ['$' for help]
 G20G54G17ok
 ```
 If you have multiple G-code startup blocks, they will print back to you in order upon every startup. And if you'd like to clear one of the startup blocks, (e.g., block 0) type `$N0=` without anything following the equal sign.
@@ -404,10 +392,10 @@ The `?` command immediately returns Grbl's active state and the real-time curren
 ```
 
 The active states Grbl can be in are: **Idle, Queue, Run, Hold, Home, Alarm, Check** 
-- **Idle**:  All systems are go and it's ready for anything.
-- **Queue**:  Motion(s) are queued in the planner buffer waiting for a cycle start command to be issued. Certain processes such as check G-code mode can't run while something is queued. Reset to clear the queue. 
+- **Idle**:  All systems are go, no motions queued, and it's ready for anything.
 - **Run**: Indicates a cycle is running.
-- **Hold**: A feed hold is in process of executing, or slowing down to a stop. After the hold is complete, Grbl will enter a Queue state, waiting for a cycle start to resume the program.
+- **Hold**: A feed hold is in process of executing, or slowing down to a stop. After the hold is complete, Grbl will remain in Hold and wait for a cycle start to resume the program.
+- **Door**: (New in v0.9i) This compile-option causes Grbl to feed hold, shut-down the spindle and coolant, and wait until the door switch has been closed and the user has issued a cycle start. Useful for OEM that need safety doors.
 - **Home**: In the middle of a homing cycle. NOTE: Positions are not updated live during the homing cycle, but they'll be set to the home position once done.
 - **Alarm**: This indicates something has gone wrong or Grbl doesn't know its position. This state locks out all G-code commands, but allows you to interact with Grbl's settings if you need to. '$X' kill alarm lock releases this state and puts Grbl in the Idle state, which will let you move things again. As said before, be cautious of what you are doing after an alarm.
 - **Check**: Grbl is in check G-code mode. It will process and respond to all G-code commands, but not motion or turn on anything. Once toggled off with another '$C' command, Grbl will reset itself.

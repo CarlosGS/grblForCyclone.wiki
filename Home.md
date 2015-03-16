@@ -89,7 +89,7 @@ Has it really be a year and a half since the last version? Oh my how time flies.
 * **CoreXY Support:** Grbl now supports CoreXY kinematics on an introductory-level. Most functions have been verified to work, but there may be bugs here or there. Please report any problems you find!
 * **Full Limit and Control Pin Configurability:** Limits and control pins operation can now be interpreted by Grbl however you'd like, with the internal pull-up resistors enabled or disabled, or reading a high or low as a trigger. This should cover all wiring and NO or NC switch scenarios.
 * **Optional Limit Pin Sharing:** Limit switches can be combined to share the same pins to free up precious I/O pins for other purposes. When combined, users must adjust the homing cycle mask in config.h to not home the axes on a shared pin at the same time. Don't worry; hard limits and the homing cycle still work just like they did before.
-* **Additional Compile-Time Feature Options:** Line number tracking, real-time feed rate reporting, and more.
+* **Additional Compile-Time Feature Options:** Limit/control pin state reporting, line number tracking, real-time feed rate reporting, and more.
 
 
 ### New features in v0.8!

@@ -3,7 +3,7 @@ _Welcome to the grbl wiki! Please feel free to modify these pages to help keep g
 ### About Grbl
 Grbl is a free, open source, high performance software for controlling the motion of machines that move, that make things, or that make things move, and will run on a straight Arduino. If the maker movement was an industry, Grbl would be the industry standard.
 
-Most MakerBots and open source 3D printers have Grbl in their hearts. It has been adapted for use in hundreds of projects including laser cutters, automatic hand writers, hole drillers, graffiti painters and oddball drawing machines. Due to its performance, simplicity and frugal hardware requirements Grbl has grown into a little open source phenomenon.
+Most open source 3D printers have Grbl in their hearts. It has been adapted for use in hundreds of projects including laser cutters, automatic hand writers, hole drillers, graffiti painters and oddball drawing machines. Due to its performance, simplicity and frugal hardware requirements Grbl has grown into a little open source phenomenon.
 
 In 2009, **Simen Svale Skogsrud** (**http://bengler.no/grbl**) graced the open-source community by writing and releasing the early versions of Grbl to everyone. Since 2011, Grbl is pushing ahead as a community-driven open-source project under the pragmatic leadership of **Sungeun K. Jeon Ph.D.** (**@chamnit**).
 
@@ -28,7 +28,11 @@ Grbl is for three axis machines. No rotation axes (yet) – just X, Y, and Z.
 
 The G-code interpreter implements a subset of the NIST rs274/ngc standard and is tested with the output of a number of CAM-tools with no issues. Linear, circular and helical motion are all fully supported.
 
-* Supported G-Codes in **v0.9**
+* Supported G-Codes in **v0.9i**
+ * **G38.3, G38.4, G38.5:** _Probing_ 
+ * **G40:** _Cutter Radius Compensation Modes_
+ * **G91.1:** _Arc IJK Distance Modes_
+* Supported G-Codes in **v0.9h**
  * **G38.2:** _Probing_ 
  * **G43.1, G49:** _Dynamic Tool Length Offsets_
 * Supported G-Codes in **v0.8** (and **v0.9**)
@@ -55,7 +59,7 @@ Most configuration options can be set at runtime and is saved in eeprom between 
 
 ###Acceleration management
 
-In the early days, Arduino-based CNC controllers did not have acceleration planning and couldn't run at full speed without some kind of easing. Grbl’s constant acceleration-management with look ahead planner solved this issue and has been replicated everywhere in the micro controller CNC world, from Marlin to TinyG. Grbl intentionally uses a simpler constant acceleration model, which is more than adequate for home CNC use. Because of this, we were able to invest our time optimizing the our planning algorithms and making sure motions are solid and reliable. When the installation of all the feature sets we think are critical are complete and no longer requires use to modify our planner to accommodate them, we intend to transfer over to more-advanced 3rd-order S-curve acceleration profiles, which are generally helpful for machines only with very high feed rates (i.e. pick-and-place) or in production environments. Lastly, here's a [link](http://onehossshay.wordpress.com/2011/09/24/improving_grbl_cornering_algorithm/) describing the basis of our high speed cornering algorithm so motions ease into the fastest feed rates and brake before sharp corners for fast yet jerk free operation. 
+In the early days, Arduino-based CNC controllers did not have acceleration planning and couldn't run at full speed without some kind of easing. Grbl’s constant acceleration-management with look ahead planner solved this issue and has been replicated everywhere in the micro controller CNC world, from Marlin to TinyG. Grbl intentionally uses a simpler constant acceleration model, which is more than adequate for home CNC use. Because of this, we were able to invest our time optimizing the our planning algorithms and making sure motions are solid and reliable. When the installation of all the feature sets we think are critical are complete and no longer requires use to modify our planner to accommodate them, we intend to research and implement more-advanced motion control algorithms, which are usually reserved for machines only with very high feed rates (i.e. pick-and-place) or in production environments. Lastly, here's a [link](http://onehossshay.wordpress.com/2011/09/24/improving_grbl_cornering_algorithm/) describing the basis of our high speed cornering algorithm so motions ease into the fastest feed rates and brake before sharp corners for fast yet jerk free operation. 
 
 ###Limitations by design
 
@@ -64,18 +68,25 @@ We have limited g-code-support by design. This keeps the Grbl source code simple
 ### New features in v0.9!
 Has it really be a year and a half since the last version? Oh my how time flies.. Anyhow, this is a **HUGE** update! Stability and performance was honed in and sharpened to make Grbl production quality. Here's a summary of the new changes:
 
-* **IMPORTANT: Default serial baudrate is now 115200! (Up from 9600)**
+* **IMPORTANT:**
+ * **Default serial baudrate is now 115200! (Up from 9600)**
+ * **Z-Axis limit input on D11 has swapped with spindle enable D12 to support variable spindle PWM output.**
 * **_NEW_ Super Smooth Stepper Algorithm:**  Complete overhaul of the handling of the stepper driver to simplify and reduce task time per ISR tick. Much smoother operation with the new Adaptive Multi-Axis Step Smoothing (AMASS) algorithm which does what its name implies (see stepper.c source for details). Users should immediately see significant improvements in how their machines move and overall performance!
 * **Stability and Robustness Updates:** Grbl's overall stability has been focused on for this version. The planner and step-execution interface has been completely re-written for robustness and incorruptibility by the introduction of an intermediate step segment buffer that "checks-out" steps from the planner buffer in real-time. This means we can now fearlessly drive Grbl to it's highest limits. Combined with the new stepper algorithm and planner optimizations, this translated to **5x to 10x** overall performance increases in our testing! Also, stability and robustness tests have been reported to easily take 1.4 million (yes, **million**) line g-code programs like a champ!
 * **(x4)+ Faster Planner:** Planning computations improved four-fold or more by optimizing end-to-end operations, which included streamlining the computations and introducing a planner pointer to locate un-improvable portions of the buffer and not waste cycles recomputing them.
+* **Variable Spindle Speed Output:** Enables a hardware PWM output for 'S' g-code commands. **NOTE:** This feature requires a pin swap with the Z-limit D11 pin and spindle enable D12 pin to access the hardware PWM on pin D12. The Z-limit pin, now on D12, should work just as it did before.
 * **G-Code Parser Overhaul:** Completely re-written from the ground-up for 100%-compliance* to the g-code standard and is complete with full-error checking.
 * **Independent Acceleration and Velocity Settings:** Each axes may be defined with unique acceleration and velocity parameters and Grbl will automagically calculate the maximum acceleration and velocity through a path depending on the direction traveled.
 * **Soft Limits:** Checks if any motion command exceeds workspace limits before executing it, and alarms out, if detected. 
-* **Probing:** The G38.2 straight probe g-code command is now supported and connected through the A5 pin.
+* **Probing:** The G38.2, G38.3, G38.4, & G38.5 straight probe g-code commands are now supported and connected through the A5 pin.
 * **Tool Length Offsets:** Probing doesn't make sense without tool length offsets(TLO), so we added G43.1/49 too!
 * **New Grbl SIMULATOR! (by @jgeisler and @ashelly):** A completely independent wrapper of the Grbl main source code that may be compiled as an executable on a computer. No Arduino required. Simply simulates the responses of Grbl as if it was on an Arduino.
 * **Configurable Real-time Status Reporting:** Users can now customize the type of real-time data Grbl reports back when they issue a '?' status report. This includes data such as: machine position, work position, planner buffer usage, serial RX buffer usage.
-* **And Much More!**
+* **Updated Homing Routine:** Sets workspace volume in all negative space regardless of limit switch position. Common on pro CNCs. But, the behavior may be changed by a compile-time option though. Now tied directly into the main planner and stepper modules to reduce flash space and allow maximum speeds during seeking.
+* **CoreXY Support:** Grbl now supports CoreXY kinematics on an introductory-level. Most functions have been verified to work, but there may be bugs here or there. Please report any problems you find!
+* **Full Limit and Control Pin Configurability:** Limits and control pins operation can now be interpreted by Grbl however you'd like, with the internal pull-up resistors enabled or disabled, or reading a high or low as a trigger. This should cover all wiring and NO or NC switch scenarios.
+* **Optional Limit Pin Sharing:** Limit switches can be combined to share the same pins to free up precious I/O pins for other purposes. When combined, users must adjust the homing cycle mask in config.h to not home the axes on a shared pin at the same time. Don't worry; hard limits and the homing cycle still work just like they did before.
+* **Additional Compile-Time Feature Options:** Line number tracking, real-time feed rate reporting, and more.
 
 
 ### New features in v0.8!

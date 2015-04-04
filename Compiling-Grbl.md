@@ -14,7 +14,7 @@ _NOTE: Before starting, make sure that any older installation of Grbl has been c
 2. Make sure you are using the most recent version of the Arduino IDE (last tested on v1.61).
 3. Load Grbl into the Arduino IDE as a Library.
  * Launch the Arduino IDE.
- * Click the ```Sketch``` drop-down menu, navigate to ```Import Library...```, and click ```Add Library...```.
+ * Click the ```Sketch``` drop-down menu, navigate to ```Include Library```, and click ```Add .ZIP Library```, note that this still works with a folder (prior to IDE version 1.6.2 this will be ```Import Library...```, and click ```Add Library...```).
  * Select the ```Grbl``` folder **_inside_** the ```grbl-master``` folder when asked to select a library folder you'd like to add. The correct folder **only** contains the source files and an example directory.
  * It may take a few seconds for the Arduino IDE to import it.
  * _NOTE: For pre-v1.05 Arduino IDE users, you will need to manually add Grbl into your Arduino libraries, so that it will appear in the `Import Library...` menu. Search the internet for how to install, then skip to step 4._

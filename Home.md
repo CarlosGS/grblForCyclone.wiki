@@ -55,7 +55,7 @@ The G-code interpreter implements a subset of the NIST rs274/ngc standard and is
  * **M3, M4, M5:** _Spindle Control_ 
  * **M8, M9:** _Coolant Control_ 
 
-Most configuration options can be set at runtime and are saved in eeprom between sessions and even retained between different versions of Grbl as you upgrade the firmware. For descriptions of these G-codes, we follow the [NIST G-code guidelines](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.15.7813) and LinuxCNC.org also provides great documentation for these as well. [(G-codes)](http://www.linuxcnc.org/docs/2.5/html/gcode/gcode.html) [(M-codes)](http://www.linuxcnc.org/docs/2.5/html/gcode/m-code.html) [(Other codes)] (http://www.linuxcnc.org/docs/2.5/html/gcode/other-code.html)
+Most configuration options can be set at runtime and are saved in eeprom between sessions and even retained between different versions of Grbl as you upgrade the firmware. For descriptions of these G-codes, we follow the [NIST G-code guidelines](http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.15.7813) and LinuxCNC.org also provides great documentation for these as well. [(G-codes)](http://www.linuxcnc.org/docs/2.5/html/gcode/gcode.html) [(M-codes)](http://www.linuxcnc.org/docs/2.5/html/gcode/m-code.html) [(Other codes)] (http://www.linuxcnc.org/docs/2.5/html/gcode/other-code.html) and the [Shapeoko wiki](http://www.shapeoko.com/wiki/index.php/G-Code) attempts to list all codes supported by Grbl with appropriate commentary.
 
 ###Acceleration management
 

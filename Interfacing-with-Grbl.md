@@ -140,9 +140,11 @@ Feedback messages provide non-critical information on what Grbl is doing and/or 
 
 _**Other Messages:**_
 
-* **`[PRB:0.000,0.000,1.492]`**: This is a little out of place, but as a service to GUIs, Grbl will immediately send a feedback message containing the triggered probe position upon a successful `G38.2` straight probe command. This data can also be viewed in the parameters print out called by `$#`.
+* **`[PRB:0.000,0.000,1.492:1]`**: This is a little out of place, but as a service to GUIs, Grbl will immediately send a feedback message containing the triggered probe position upon a successful `G38.2` straight probe command. This data can also be viewed in the parameters print out called by `$#`.
+ * NOTE: _(Grbl v0.9i or later) The `:1` suffix value is a boolean that denotes whether the last probe cycle was successful or not.
 
-* **`[G0 G54 G17 G21 G90 G94 M0 M5 M9 T0 F0.]`**: When a `$G` system command is sent, Grbl replies with a message containing the current G-code parser modal state.
+* **`[G0 G54 G17 G21 G90 G94 M0 M5 M9 T0 F0. S0.]`**: When a `$G` system command is sent, Grbl replies with a message containing the current G-code parser modal state.
+ * NOTE: _(Grbl 0.9i and later)_ `S0.` denotes spindle speed and prints only if variable spindle speed is enabled.
 
 * **`$# View Parameters`**: When a `$#` system command is sent, Grbl replies with several messages containing the current G-code parameter, which includes the work coordinate offsets, pre-defined positions, G92 coordinate offset, tool length offset, and last probe position. All of this data is printed with the feedback message `[]` brackets.
 

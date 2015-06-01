@@ -168,6 +168,7 @@ This setting determines what Grbl real-time data it reports back to the user whe
 | 14 | 00001110 |N | Y | Y | Y |
 | 15 | 00001111 |Y | Y | Y | Y |
 
+Note: beginning from Grbl 0.9i, a new bit 4 has been added which enables reporting of the status of the limit switches (see closed issue #240).
 
 #### $11 - Junction deviation, mm
 

@@ -117,7 +117,7 @@ The last 2 steps need to be done for both Debug and Release configurations
 Enjoy the benefits of Visual Studio for Atmel/AVR
 
 # For Linux:
-_Last updated: 2012-03-02 by speters. (Tested on ???)
+_Last updated: 2012-03-02 by speters. (Tested on ???)_
 
 Make sure you have the prerequisite libraries installed: _avr-gcc_ and _arduino_ (_sudo aptitude install arduino_)
 
@@ -128,7 +128,7 @@ make grbl.hex
 ```
 
 # For Ubuntu:
-_Last updated: 2014-01-20 by EliteEng.
+_Last updated: 2014-01-20 by EliteEng._
 
 The following has been tested on Ubuntu 11.10 and an Arduino Uno.  It will compile grbl from source code and flash it to your Arduino.  It should in theory work with other flavours of debian too.
 

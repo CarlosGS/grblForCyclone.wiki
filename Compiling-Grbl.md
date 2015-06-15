@@ -1,7 +1,7 @@
 _This wiki is intended to provide various instructions on how to compile grbl. Once compiled, you should have a brand new .hex file to flash to your Arduino. Please feel free to contribute more up-to-date or alternative methods._
 
 #Via the Arduino IDE (All Platforms):
-_Last updated: 2015-03-15 by chamnit. (Tested on OS X 10.10 and Windows 7 with Arduino IDE v1.61)_
+_Last updated: 2015-06-15 by chamnit. (Tested on OS X 10.10 with Arduino IDE v1.65)_
 
 Thanks to the great people working on the Arduino IDE, it has everything you need to compile grbl included in their [software](http://arduino.cc/en/Main/Software) package. 
 NOTE: This method compiles the source code into a new hex and automatically uploads it to an Arduino. You can't directly flash a pre-compiled .hex file through the IDE interface. See our [Flashing Grbl to an Arduino](https://github.com/grbl/grbl/wiki/Flashing-Grbl-to-an-Arduino) wiki page for how to do this if you only have a .hex file.

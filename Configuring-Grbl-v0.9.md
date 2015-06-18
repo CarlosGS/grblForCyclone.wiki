@@ -370,6 +370,10 @@ This command is the only way to perform the homing cycle in Grbl. Some other mot
 
 TIP: After running a homing cycle, rather jogging manually all the time to a position in the middle of your workspace volume. You can set a G28 or G30 pre-defined position to be your post-homing position, closer to where you'll be machining. To set these, you'll first need to jog your machine to where you would want it to move to after homing. Type G28.1 (or G30.1) to have Grbl store that position. So then after '$H' homing, you could just enter 'G28' (or 'G30') and it'll move there auto-magically. In general, I would just move the XY axis to the center and leave the Z-axis up. This ensures that there isn't a chance the tool in the spindle will interfere and that it doesn't catch on anything.
 
+
+#### `$RST` - Restore Grbl settings to defaults
+This command is not listed in the main Grbl `$` help message, but is available to allow users to restore their default settings, which is defined by the default settings file used when compiling Grbl. Often OEMs will build their Grbl firmwares with their machine-specific recommended settings. This provides users and OEMs as a way to quickly get back to square-one, if something went awry.
+
 ***
 
 ##  Real-Time Commands: `~, !, ?, and Ctrl-X`

@@ -147,26 +147,19 @@ NOTE: If you invert your probe pin, you will need an external pull-down resistor
 
 #### $10 - Status report mask:binary
 
-This setting determines what Grbl real-time data it reports back to the user when a '?' status report is sent. By default, Grbl will send back its running state (can't be turned off), machine position, and work position (machine position with coordinate offsets and other offsets applied). Two additional reporting features are available that are useful for interfaces, which include the serial RX buffer and planner block buffer usage. To set them, use the table below to determine what data you'd like Grbl to send back. In general, keep this data to a minimum, since it take resources to print and send this data back.
+This setting determines what Grbl real-time data it reports back to the user when a '?' status report is sent. By default, Grbl will send back its running state (can't be turned off), machine position, and work position (machine position with coordinate offsets and other offsets applied). Three additional reporting features are available that are useful for interfaces or users setting up their machines, which include the serial RX buffer, planner block buffer usage, and limit pin states (as high or low, shown in the order ZYX). 
 
-| Setting Value | Mask |Machine Position|Work Position | Planner Buffer| RX Buffer |
-|:-------------:|:----:|:-------:|:--------:|:--------:|:--------:|
-| 0 | 00000000 |N | N | N | N |
-| 1 | 00000001 |Y | N | N | N |
-| 2 | 00000010 |N | Y | N | N |
-| 3 | 00000011 |Y | Y | N | N |
-| 4 | 00000100 |N | N | Y | N |
-| 5 | 00000101 |Y | N | Y | N |
-| 6 | 00000110 |N | Y | Y | N |
-| 7 | 00000111 |Y | Y | Y | N |
-| 8 | 00001000 |N | N | N | Y |
-| 9 | 00001001 |Y | N | N | Y |
-| 10 | 00001010 |N | Y | N | Y |
-| 11 | 00001011 |Y | Y | N | Y |
-| 12 | 00001100 |N | N | Y | Y |
-| 13 | 00001101 |Y | N | Y | Y |
-| 14 | 00001110 |N | Y | Y | Y |
-| 15 | 00001111 |Y | Y | Y | Y |
+To set them, use the table below to determine what data you'd like Grbl to send back. Select the report types you'd like to see in the status reports and add their values together. This is the value you use to send to Grbl. For example, if you need machine and work positions, add the values 1 and 2 and send Grbl `$10=3` to set it. Or, if you need machine position only and limit pin state, add the values 1 and 16 and send Grbl `$10=17`. 
+
+In general, keep this real-time status data to a minimum, since it takes resources to print and send this data back at a high rate. For example, limit pins reporting is generally only needed when users are setting up their machine. Afterwards, it's recommended to disable it, as it isn't very useful once you've got everything figured out.
+
+| Report Type | Value |
+|:-------------:|:----:|
+| Machine Position | 1 |
+| Work Position | 2 |
+| Planner Buffer | 4 |
+| RX Buffer | 8 |
+| Limit Pins | 16 |
 
 Note: beginning from Grbl 0.9i, a new bit 4 has been added which enables reporting of the status of the limit switches (see closed issue #240).
 

@@ -161,8 +161,6 @@ In general, keep this real-time status data to a minimum, since it takes resourc
 | RX Buffer | 8 |
 | Limit Pins | 16 |
 
-Note: beginning from Grbl 0.9i, a new bit 4 has been added which enables reporting of the status of the limit switches (see closed issue #240).
-
 #### $11 - Junction deviation, mm
 
 Junction deviation is used by the acceleration manager to determine how fast it can move through line segment junctions of a G-code program path. For example, if the G-code path has a sharp 10 degree turn coming up and the machine is moving at full speed, this setting helps determine how much the machine needs to slow down to safely go through the corner without losing steps.

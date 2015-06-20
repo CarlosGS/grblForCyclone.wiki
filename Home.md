@@ -8,11 +8,12 @@ Most open source 3D printers have Grbl in their hearts. It has been adapted for 
 In 2009, **Simen Svale Skogsrud** (**http://bengler.no/grbl**) graced the open-source community by writing and releasing the early versions of Grbl to everyone ([inspired by the Arduino GCode Interpreter by Mike Ellery](http://www.contraptor.org/grbl-gcode-interpreter)). Since 2011, Grbl is pushing ahead as a community-driven open-source project under the pragmatic leadership of **Sungeun K. Jeon Ph.D.** (**@chamnit**).
 
 -----
-
+### Official Supporters of the Grbl CNC Project
+[![Inventables](https://dzevsq2emy08i.cloudfront.net/paperclip/press_image_uploads/62/low_res/inventables-logo.png)](http://inventables.com) [![Carbide3D](http://carbide3d.com/files/logo_240px.png)](http://carbide3d.com)  
+-----
 _Grbl is an open-source project and fueled by the free-time of our intrepid administrators and altruistic users. If you'd like to donate, all proceeds will be used to help keep this project sustainable and to fund supporting equipment. Thank you!_
 
-| [![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=EBQWAWQAAT878) | [![Flattr Grbl](http://api.flattr.com/button/flattr-badge-large.png)](https://flattr.com/submit/auto?user_id=chamnit&url=github.com/grbl/grbl&title=Grbl&language=&tags=github&category=software) | [![Support via Gratipay](https://cdn.rawgit.com/gratipay/gratipay-badge/2.1.3/dist/gratipay.png)](https://gratipay.com/chamnit/) |
-|:--:|:--:|:--:|
+[![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=EBQWAWQAAT878) 
 
 -----
 
@@ -31,6 +32,7 @@ The G-code interpreter implements a subset of the NIST rs274/ngc standard and is
 * Supported G-Codes in **v0.9i**
  * **G38.3, G38.4, G38.5:** _Probing_ 
  * **G40:** _Cutter Radius Compensation Modes_
+ * **G61:** _Path Control Modes_
  * **G91.1:** _Arc IJK Distance Modes_
 * Supported G-Codes in **v0.9h**
  * **G38.2:** _Probing_ 

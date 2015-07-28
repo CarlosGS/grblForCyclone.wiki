@@ -390,7 +390,7 @@ The `?` command immediately returns Grbl's active state and the real-time curren
 <Idle,MPos:5.529,0.560,7.000,WPos:1.529,-5.440,-0.000>
 ```
 
-The active states Grbl can be in are: **Idle, Queue, Run, Hold, Home, Alarm, Check** 
+The active states Grbl can be in are: **Idle, Run, Hold, Door, Home, Alarm, Check** 
 - **Idle**:  All systems are go, no motions queued, and it's ready for anything.
 - **Run**: Indicates a cycle is running.
 - **Hold**: A feed hold is in process of executing, or slowing down to a stop. After the hold is complete, Grbl will remain in Hold and wait for a cycle start to resume the program.

@@ -12,7 +12,8 @@ In 2009, **Simen Svale Skogsrud** (**http://bengler.no/grbl**) graced the open-s
 -----
 ### Official Supporters of the Grbl CNC Project
 
-<p align="center"> [![Inventables](https://dzevsq2emy08i.cloudfront.net/paperclip/press_image_uploads/62/low_res/inventables-logo.png)](http://inventables.com)</p> <p align="center">[![Carbide3D](http://carbide3d.com/files/logo_240px.png)](http://carbide3d.com)</p>_Grbl is an open-source project and fueled by the free-time of our intrepid administrators and altruistic users. If you'd like to donate, all proceeds will be used to help keep this project sustainable and to fund supporting equipment. Thank you!_
+<p align="center">![Official Supporters](https://dl.dropboxusercontent.com/u/2221997/Contributors.png)
+</p>_Grbl is an open-source project and fueled by the free-time of our intrepid administrators and altruistic users. If you'd like to donate, all proceeds will be used to help keep this project sustainable and to fund supporting equipment. Thank you!_
 
 [![Donate](https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=EBQWAWQAAT878) 
 

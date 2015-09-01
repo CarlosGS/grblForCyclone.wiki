@@ -52,6 +52,17 @@ _Last Updated: 2012-02-03 by edwardrford._
 
 ***
 
+# Method Four : Arduino CNC Shield or Raspberry Pi CNC Board/Hat
+_Last Updated: 2015-09-01 by Protoneer._
+
+[Arduino CNC Shield](http://blog.protoneer.co.nz/arduino-cnc-shield/) - 3 independent axes and one clone axis.Uses Pololu Stepper Drivers with all GRBL pins exposed. GRBL 0.9 Compatible.
+![Arduino CNC Shield](http://blog.protoneer.co.nz/wp-content/uploads/2013/07/Arduino_CNC_Sheild_V310_Populated.jpg)
+
+[Raspberry Pi CNC board/hat](http://wiki.protoneer.co.nz/Raspberry_Pi_CNC) - 3 independent axes and with removable screw terminals.Uses Pololu Stepper Drivers with all GRBL pins exposed. GRBL 0.9 Compatible.
+![Raspberry Pi CNC board/hat](http://wiki.protoneer.co.nz/images/a/aa/Raspberry-Pi-CNC-Board-1.jpg)
+
+***
+
 # NOT SUPPORTED: H-bridge drivers.
 
 _Some early work on supporting this can be found [here](http://ssecganesh.blogspot.de/2008/05/driving-stepper-motor-using-uln2003.html). It is out-dated and uses Grbl v0.7._

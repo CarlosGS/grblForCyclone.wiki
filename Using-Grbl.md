@@ -52,6 +52,21 @@ Maintained by retired computer professional @gerritv, **GrblPanel** is a GUI tha
 
 -----------
 
+### grblControl [Windows]
+![screenshot_heightmap_original](https://cloud.githubusercontent.com/assets/5119037/9604203/7e979a52-50cf-11e5-8b10-23e54977a782.png)
+
+GUI application for GRBL-based CNC-machines with G-Code visualizer.
+
+Supported functions:
+* Controlling GRBL-based cnc-machine via console commands, buttons on form, numpad.
+* Monitoring cnc-machine state.
+* Loading, editing, saving and sending of G-code files to cnc-machine.
+* Visualizing G-code files.
+* Autoleveling Z-axis for PCB milling.
+
+
+-----------
+
 ### Python Streaming Scripts _(Officially Supported by Grbl)_ [Cross-Platform]
 
 __NOTE: If you are having difficulties with streaming to Grbl, we will ask you to use this Python streaming script to eliminate the GUI you are using as the source of the issue. Before posting to the issues thread, please use this script to run your G-code program.__

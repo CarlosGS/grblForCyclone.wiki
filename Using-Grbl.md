@@ -50,7 +50,7 @@ An advanced fully featured g-code sender for GRBL. bCNC is a cross platform prog
     - ...
 - G-Code editor and display
     - graphical display of the g-code, and workspace
-    - graphically moving
+    - graphically moving and editing g-code
     - reordering code and **rapid motion optimization**
     - moving, rotating, mirroring the g-code
 - web pendant to be used via smart phones

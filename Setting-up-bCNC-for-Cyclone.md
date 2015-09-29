@@ -23,4 +23,13 @@ These values will be good enough for most soft materials (wax, wood).
 
 Hello world! Milling a bowl
 --
-After re-starting bCNC with the new parameters, 
+Connect the machine to any USB port, and start bCNC.  
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_1_initial.png)
+
+Change to 3D view (optional):
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_2_connected.png)
+
+Generate the bowl from Tools->Bowl->Execute:
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_3_bowlGeneration.png)
+
+

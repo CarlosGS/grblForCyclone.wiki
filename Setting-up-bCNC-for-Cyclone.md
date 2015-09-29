@@ -2,3 +2,7 @@
 
 In first place, [**download and install bCNC**](https://github.com/vlachoudis/bCNC/wiki/OS).  
 
+Start bCNC and go to **Tools->Machine**. Update the parameters with the values for Cyclone:
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_initial.png)
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_Machine.png)
+**Note:** You can safely remove the header/footer gcodes.

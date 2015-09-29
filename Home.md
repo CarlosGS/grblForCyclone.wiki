@@ -1,1 +1,1 @@
-Welcome! Check the topics on the right for information regarding the use of GRBL firmware and Cyclone PCB Factory.
+Welcome! Check the **topics on the right** for information regarding the use of GRBL firmware and Cyclone PCB Factory.

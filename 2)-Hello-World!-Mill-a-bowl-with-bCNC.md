@@ -30,7 +30,7 @@ Connect the machine to any USB port, and start bCNC. Then click "**Open**" to se
 The machine should connect. Now change to 3D view and center the work area panning and zooming with the mouse:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_2_connected.png)  
 
-Loading the material stock and end-mill tool
+1) Loading the material stock and end-mill tool
 --
 Then go to the "Control" tab. **Make sure that the tool is raised before homing the machine**. You can do this pressing "Z up" multiple times. Now click "**Home**", the machine will move X & Y towards the origin.  
 **Note:** the motions will be **locked until a homing cycle is performed**. If an "**alarm**" message appears, read the description. You can reset alarms by pressing "**Unlock**". Be careful not to move XY before having homed the machine.  
@@ -40,10 +40,13 @@ Once the homing cycle is completed, **load the material stock into the machine**
 Also **change the end-mill tool** to the ball-end tool.  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_4_load_stock.jpg)  
 
-
+2) Generation of the gcode
+--
 Let's now generate the bowl. Go to **Tools->Bowl** and define the parameters. Once ready, press **Execute**:
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_5_bowlGeneration.png)  
 
+3) Milling the bowl
+--
 We have created the gcode for a bowl shape in XY=(0,0), **now we need to place it in the desired position** within the material stock. From the **Control** menu, move X & Y to the coordinates where the bowl will be milled.
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_6a_position.jpg)  
 
@@ -57,7 +60,7 @@ Once ready, lift the tool using the "Z up" button and **turn on the spindle** at
 If everything was correct, the result should be a bowl as in the picture:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_8_result.jpg)  
 
-Refining the bowl
+4) Refining the bowl
 --
 You can refine the bowl by doing a "**fine pass**". First **delete the gcode you have just milled**, and then **generate a new refined bowl** with the following parameters:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_9a_refined.png)  

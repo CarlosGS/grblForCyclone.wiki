@@ -44,7 +44,7 @@ Also **change the end-mill tool** to the ball-end tool.
 Let's now generate the bowl. Go to **Tools->Bowl** and define the parameters. Once ready, press **Execute**:
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_5_bowlGeneration.png)  
 
-We have created the gcode for a bowl shape, **now we need to place it in the desired position** within the material stock. From the **Control** menu, move X & Y to the coordinates where the bowl will be milled.
+We have created the gcode for a bowl shape in XY=(0,0), **now we need to place it in the desired position** within the material stock. From the **Control** menu, move X & Y to the coordinates where the bowl will be milled.
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_6a_position.jpg)  
 
 Once positioned, move Z down slowly until it barely touches the top surface of the material stock. **Then press X=0, Y=0, Z=0**, this will position the bowl 3D gcode right under the tool tip:

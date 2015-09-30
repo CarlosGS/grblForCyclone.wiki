@@ -7,6 +7,6 @@ Start bCNC and go to **Tools->Machine**. Update the values with the **parameters
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_Machine.png)  
 **Note:** You can safely remove the header/footer gcodes.  
 
-**Remember to restart bCNC so the new parameters take effect**
+* * Remember to restart bCNC so the new parameters take effect * *
 --
 

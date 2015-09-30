@@ -53,7 +53,7 @@ We have created the gcode for a bowl shape in XY=(0,0), **now we need to place i
 Once positioned, move Z down slowly until it barely touches the top surface of the material stock. **Then press X=0, Y=0, Z=0**, this will position the bowl 3D gcode right under the tool tip:
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_6b_position.png)  
 
-Once ready, lift the tool using the "Z up" button and click **scan**:  
+Once ready, lift the tool to a safe height using the "Z up" button and click **scan**:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_6c_position.png)  
 
 This will move the tool around the "bounding box" of the bowl, **this way we can be sure the machine will mill in the correct spot without crashing into the holding vise**.  

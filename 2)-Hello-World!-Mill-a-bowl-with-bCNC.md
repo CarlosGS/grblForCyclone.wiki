@@ -1,24 +1,24 @@
 Make sure you have [configured bCNC with Cyclone's parameters](https://github.com/carlosgs/grblForCyclone/wiki/Configure-bCNC-for-Cyclone) first.  
 
 To mill the bowl you will need:
-* Ball end-mill tool
+* Ball end-mill tool (D ≈ 2mm)
 * Piece of wood/wax of at least 20x20x20mm
 
 First step is to define a tool and material stock.  
 
-Create a new tool
+Define a new tool
 --
 In this case, we use the ball-end tool shown in the picture (you can use any similar endmill).
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/EndMills/2x10mm_ball.jpg)  
+Click "**End Mill->Add" and set the desired name and parameters:
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_EndMill.png)  
-**Restart bCNC so the new parameters take effect**
 
 Define a custom material
 --
 These values will be good enough for most soft materials (wax, wood).
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_Material.png)  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_Stock.png)  
-**Note:** Be careful when using pre-defined materials as they often have velocities that are too high for a DIY CNC machine. **Restart bCNC so the new parameters take effect**
+**Note:** Be careful when using pre-defined materials as they often have velocities that are too high for a DIY CNC machine.
 
 Hello world! Milling a bowl
 --

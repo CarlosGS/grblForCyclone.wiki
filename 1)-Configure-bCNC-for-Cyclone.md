@@ -10,3 +10,4 @@ Start bCNC and go to **Tools->Machine**. Update the values with the **parameters
 * * Remember to restart bCNC so the new parameters take effect * *
 --
 
+Now you can procceed to the [Hello world tutorial](https://github.com/carlosgs/grblForCyclone/wiki/2%29-Hello-World!-Mill-a-bowl-with-bCNC).

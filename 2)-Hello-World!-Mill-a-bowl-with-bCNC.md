@@ -52,6 +52,7 @@ Once positioned, move Z down slowly until it barely touches the top surface of t
 
 Once ready, lift the tool using the "Z up" button and **turn on the spindle** at the high velocity setting. Then click "**Start**" to begin the milling process:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_7_milling.jpg)  
+[**Video of the milling process (loud)**](https://www.youtube.com/watch?v=y6eOiGU3GBE)
 
 If everything was correct, the result should be a bowl as in the picture:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_8_result.jpg)  

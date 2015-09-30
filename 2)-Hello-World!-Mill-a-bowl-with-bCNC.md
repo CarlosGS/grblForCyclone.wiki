@@ -10,13 +10,15 @@ Define a new tool
 --
 In this case, we use the ball-end tool shown in the picture (you can use any similar endmill).
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/EndMills/2x10mm_ball.jpg)  
-Click "**End Mill->Add" and set the desired name and parameters:
+Click "**End Mill->Add**" and set the desired name and parameters:
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_EndMill.png)  
 
 Define a custom material
 --
-These values will be good enough for most soft materials (wax, wood).
+Now go to "**Material->Add**", set a name and define the settings. These values will be good enough for most soft materials (wax, wood):
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_Material.png)  
+
+Now click in "**Stock**" and select the material you have created. Define as well the travel Z height and thickness.  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_Stock.png)  
 **Note:** Be careful when using pre-defined materials as they often have velocities that are too high for a DIY CNC machine.
 

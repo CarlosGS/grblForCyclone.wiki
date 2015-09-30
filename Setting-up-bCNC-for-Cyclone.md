@@ -23,13 +23,21 @@ These values will be good enough for most soft materials (wax, wood).
 
 Hello world! Milling a bowl
 --
-Connect the machine to any USB port, and start bCNC.  
+Connect the machine to any USB port, and start bCNC. Then click "**Open**" to set up the connection:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_1_initial.png)
+
+Then go to the "Control" tab. Before homing, raise the Z axis (1) and change the tool to the ball end-mill we just configured. **Make sure that the tool is raised before homing**. Then click "**Home**" (2), the machine will move X & Y towards the origin.
+
+**Note:** the motions will be **locked until a homing cycle is performed**. If an "**alarm**" message appears, read the description. You can reset alarms by pressing "**Unlock**" or "**Reset**".
+
+Let's now generate the bowl. Go to **Tools->Bowl** and define the parameters. Once ready, press **Execute**:
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_3_bowlGeneration.png)
+We have created the gcode for a bowl shape, **now we need to place it in the desired position** within the material stock. From the **Control** menu, move X & Y to the coordinates where the bowl will be milled.
+
+Once positioned, move Z down slowly until it barely touches the top surface of the material stock. **Then press X=0, Y=0, Z=0**, this will position the bowl 3D gcode right under the tool tip.
 
 Change to 3D view (optional):
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_2_connected.png)
 
-Generate the bowl from Tools->Bowl->Execute:
-![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_3_bowlGeneration.png)
 
 

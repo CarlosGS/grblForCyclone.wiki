@@ -1,4 +1,4 @@
-Make sure you have [configured bCNC with Cyclone's parameters](https://github.com/carlosgs/grblForCyclone/wiki/Configure-bCNC-for-Cyclone) first.  
+Make sure you have [**configured bCNC with Cyclone's parameters**](https://github.com/carlosgs/grblForCyclone/wiki/Configure-bCNC-for-Cyclone) first.  
 
 To mill the bowl you will need:
 * Ball end-mill tool (D ≈ 2mm)
@@ -18,7 +18,7 @@ Define a custom material
 Now go to "**Material->Add**", set a name and define the settings. These values will be good enough for most soft materials (wax, wood):
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_Material.png)  
 
-Now click in "**Stock**" and select the material you have created. Define as well the travel Z height and thickness.  
+Now click in "**Stock**" and select the material you have created. Define as well the travel Z height and material thickness.  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/bCNC_settings_Stock.png)  
 **Note:** Be careful when using pre-defined materials as they often have velocities that are too high for a DIY CNC machine.
 
@@ -26,10 +26,12 @@ Hello world! Milling a bowl
 --
 Connect the machine to any USB port, and start bCNC. Then click "**Open**" to set up the connection:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_1_initial.png)  
-Change to 3D view:
+
+The machine should connect. Now change to 3D view and center the work area panning and zooming with the mouse:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_2_connected.png)  
 
-
+Loading the material stock and end-mill tool
+==
 Then go to the "Control" tab. Before homing, raise the Z axis (1) and change the tool to the ball end-mill we just configured. **Make sure that the tool is raised before homing**. Then click "**Home**" (2), the machine will move X & Y towards the origin.
 
 **Note:** the motions will be **locked until a homing cycle is performed**. If an "**alarm**" message appears, read the description. You can reset alarms by pressing "**Unlock**" or "**Reset**".

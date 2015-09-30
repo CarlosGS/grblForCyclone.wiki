@@ -37,15 +37,19 @@ Then go to the "Control" tab. **Make sure that the tool is raised before homing 
 
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_3_home.png)  
 
-Once the homing cycle is completed, **load the material stock into the machine**. In this case we have used a piece of wood, but you can use any other soft material (wax, carving foam...). We have cutted the stock to size so it press-fits into the jaws, but you may need to use screws or glue.  
+Once the homing cycle is completed, **load the material stock into the machine**. In this case we have used a piece of wood, but you can use any other soft material (wax, carving foam...). We have cut the stock to size so it press-fits into the jaws, but you may need to use screws or glue.  
 Also **change the end-mill tool** to the ball-end tool.  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_4_load_stock.jpg)  
 
 
 Let's now generate the bowl. Go to **Tools->Bowl** and define the parameters. Once ready, press **Execute**:
-![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_3_bowlGeneration.png)  
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_5_bowlGeneration.png)  
 We have created the gcode for a bowl shape, **now we need to place it in the desired position** within the material stock. From the **Control** menu, move X & Y to the coordinates where the bowl will be milled.
 
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_6a_position.jpg)  
+
 Once positioned, move Z down slowly until it barely touches the top surface of the material stock. **Then press X=0, Y=0, Z=0**, this will position the bowl 3D gcode right under the tool tip.
+
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_6b_position.png)  
 
 

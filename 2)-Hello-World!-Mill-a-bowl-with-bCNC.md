@@ -56,3 +56,4 @@ Once ready, lift the tool using the "Z up" button and **turn on the spindle** at
 If everything was correct, the result should be a bowl as in the picture:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_8_result.jpg)  
 
+Congratulations! You can now explore the rest of functionalities in bCNC: loading your own gcodes, edit them using the editor, etc.

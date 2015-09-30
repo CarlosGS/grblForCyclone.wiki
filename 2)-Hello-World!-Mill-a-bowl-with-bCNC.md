@@ -59,7 +59,7 @@ If everything was correct, the result should be a bowl as in the picture:
 
 Refining the bowl
 --
-You can refine the bowl by doing a "**fine pass**". First delete the gcode you have just milled, and generate a new bowl with the following parameters:  
+You can refine the bowl by doing a "**fine pass**". First **delete the gcode you have just milled**, and then **generate a new refined bowl** with the following parameters:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_9a_refined.png)  
 
 The result will be a bowl of much better resolution:  

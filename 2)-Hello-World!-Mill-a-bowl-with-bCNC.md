@@ -1,4 +1,4 @@
-Make sure you have [**configured bCNC with Cyclone's parameters**](https://github.com/carlosgs/grblForCyclone/wiki/Configure-bCNC-for-Cyclone) first.  
+Make sure you have [**configured bCNC with Cyclone's parameters**](https://github.com/carlosgs/grblForCyclone/wiki/1%29-Configure-bCNC-for-Cyclone) first.  
 
 To mill the bowl you will need:
 * Ball end-mill tool (D ≈ 2mm)

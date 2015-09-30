@@ -32,9 +32,16 @@ The machine should connect. Now change to 3D view and center the work area panni
 
 Loading the material stock and end-mill tool
 --
-Then go to the "Control" tab. Before homing, raise the Z axis (1) and change the tool to the ball end-mill we just configured. **Make sure that the tool is raised before homing**. Then click "**Home**" (2), the machine will move X & Y towards the origin.
+Then go to the "Control" tab. **Make sure that the tool is raised before homing the machine**. You can do this pressing (1) multiple times. Now click "**Home**" (2), the machine will move X & Y towards the origin.  
+**Note:** the motions will be **locked until a homing cycle is performed**. If an "**alarm**" message appears, read the description. You can reset alarms by pressing "**Unlock**" or "**Reset**".  
 
-**Note:** the motions will be **locked until a homing cycle is performed**. If an "**alarm**" message appears, read the description. You can reset alarms by pressing "**Unlock**" or "**Reset**".
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_3_home.png)  
+
+Once the homing cycle is completed, load the material stock into the machine. In this case we have used a piece of wood, but you can use any other soft material (wax, carving foam...). We have cutted the stock to size so it press-fits into the jaws, but you may need to use screws or glue.  
+
+Now pe and change the tool to the ball end-mill we just configured. 
+ Then 
+
 
 Let's now generate the bowl. Go to **Tools->Bowl** and define the parameters. Once ready, press **Execute**:
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_3_bowlGeneration.png)  

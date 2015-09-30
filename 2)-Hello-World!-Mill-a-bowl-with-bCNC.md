@@ -57,4 +57,13 @@ Once ready, lift the tool using the "Z up" button and **turn on the spindle** at
 If everything was correct, the result should be a bowl as in the picture:  
 ![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_8_result.jpg)  
 
-Congratulations! You can now explore the rest of functionalities in bCNC: load [your own gcodes](https://github.com/carlosgs/grblForCyclone/wiki/3%29-Software-for-Gcode-generation), edit them using the editor, etc.
+Refining the bowl
+--
+You can refine the bowl by doing a "**fine pass**". First delete the gcode you have just milled, and generate a new bowl with the following parameters:  
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_9a_refined.png)  
+
+The result will be a bowl of much better resolution:  
+![](https://raw.githubusercontent.com/carlosgs/grblForCyclone/pictures/bCNC/HelloWorld/bCNC_9b_refined.jpg)  
+
+Congratulations!!! :-)  
+You can now explore the rest of functionalities in bCNC: load [your own gcodes](https://github.com/carlosgs/grblForCyclone/wiki/3%29-Software-for-Gcode-generation), edit them using the editor, etc.

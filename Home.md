@@ -1,3 +1,14 @@
 Welcome! Check the **topics on the right** for information regarding the use of GRBL firmware and Cyclone PCB Factory.  
 
 You will need to have [**installed GRBL firmware**](https://github.com/carlosgs/grblForCyclone#how-to-flash-the-grbl-firmware) (**Marlin does not work with bCNC**).  
+
+
+Credits
+--
+* Carlos Garcia Saura
+* *Add your name here if you contribute to the wiki*
+License: **Attribution - Share Alike - Creative Commons (<http://creativecommons.org/licenses/by-sa/4.0/>)**  
+
+Disclaimer  
+--
+This hardware/software is provided "as is", and you use the hardware/software at your own risk. Under no circumstances shall any author be liable for direct, indirect, special, incidental, or consequential damages resulting from the use, misuse, or inability to use this hardware/software, even if the authors have been advised of the possibility of such damages.  

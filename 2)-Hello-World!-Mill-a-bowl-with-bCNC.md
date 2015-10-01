@@ -75,3 +75,9 @@ The result will be a bowl of much better resolution:
 
 Congratulations!!! :-)  
 You can now explore the rest of functionalities in bCNC: load [your own gcodes](https://github.com/carlosgs/grblForCyclone/wiki/3%29-Software-for-Gcode-generation), edit them using the editor, etc.
+
+
+License & disclaimer  
+--
+License: **Attribution - Share Alike - Creative Commons (<http://creativecommons.org/licenses/by-sa/4.0/>)** ([list of contributors](https://github.com/carlosgs/grblForCyclone/wiki))  
+Disclaimer: This hardware/software is provided "as is", and you use the hardware/software at your own risk. Under no circumstances shall any author be liable for direct, indirect, special, incidental, or consequential damages resulting from the use, misuse, or inability to use this hardware/software, even if the authors have been advised of the possibility of such damages.  

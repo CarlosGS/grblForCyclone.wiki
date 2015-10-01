@@ -1,4 +1,4 @@
-The Cyclone project supports only free software (free as in freedom). Here is a list of the recommended solutions:
+The Cyclone project supports only [free software](http://www.fsf.org/about/) (free as in freedom). Here is a list of the recommended solutions:
 
 JScut
 --

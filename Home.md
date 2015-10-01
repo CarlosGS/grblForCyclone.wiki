@@ -1,6 +1,6 @@
 Welcome! Check the following links for information regarding the use of GRBL firmware and Cyclone PCB Factory:  
 
-1. [Configure bCNC for Cyclone](https%3A%2F%2Fgithub.com%2Fcarlosgs%2FgrblForCyclone%2Fwiki%2F1)-Configure-bCNC-for-Cyclone)
+1. [Configure bCNC for Cyclone](https://github.com/carlosgs/grblForCyclone/wiki/1\)-Configure-bCNC-for-Cyclone)
 1. [Hello World! Mill a bowl with bCNC](https://github.com/carlosgs/grblForCyclone/wiki/2)-Hello-World!-Mill-a-bowl-with-bCNC)
 1. [Software for Gcode generation](https://github.com/carlosgs/grblForCyclone/wiki/3)-Software-for-Gcode-generation)
 

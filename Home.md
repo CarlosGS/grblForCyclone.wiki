@@ -1,9 +1,12 @@
-Welcome! Check the **topics on the right** for information regarding the use of GRBL firmware and Cyclone PCB Factory.  
+Welcome! Check the following links for information regarding the use of GRBL firmware and Cyclone PCB Factory:  
+1. [Configure bCNC for Cyclone](https://github.com/carlosgs/grblForCyclone/wiki/1)-Configure-bCNC-for-Cyclone)
+2. [Hello World! Mill a bowl with bCNC](https://github.com/carlosgs/grblForCyclone/wiki/2)-Hello-World!-Mill-a-bowl-with-bCNC)
+3. [Software for Gcode generation](https://github.com/carlosgs/grblForCyclone/wiki/3)-Software-for-Gcode-generation)
 
 You will need to have [**installed GRBL firmware**](https://github.com/carlosgs/grblForCyclone#how-to-flash-the-grbl-firmware) (**Marlin does not work with bCNC**).  
 
 
-Credits
+Contributors for these tutorials
 --
 * Carlos Garcia Saura
 * *Add your name here if you contribute to the wiki*

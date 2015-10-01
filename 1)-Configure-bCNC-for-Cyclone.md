@@ -12,12 +12,7 @@ Start bCNC and go to **Tools->Machine**. Update the values with the **parameters
 
 Now you can proceed to the [Hello world tutorial](https://github.com/carlosgs/grblForCyclone/wiki/2%29-Hello-World!-Mill-a-bowl-with-bCNC).
 
-
-Contributors
+License & disclaimer  
 --
-Check the [wiki home page](https://github.com/carlosgs/grblForCyclone/wiki) for authorship information.  
 License: **Attribution - Share Alike - Creative Commons (<http://creativecommons.org/licenses/by-sa/4.0/>)**  
-
-Disclaimer  
---
 This hardware/software is provided "as is", and you use the hardware/software at your own risk. Under no circumstances shall any author be liable for direct, indirect, special, incidental, or consequential damages resulting from the use, misuse, or inability to use this hardware/software, even if the authors have been advised of the possibility of such damages.  

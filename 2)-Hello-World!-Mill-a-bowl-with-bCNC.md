@@ -50,7 +50,8 @@ Let's now generate the bowl. Go to **Tools->Bowl** and define the parameters. On
 We have created the gcode for a bowl shape in XY=(0,0), **now we need to place it in the desired position** within the material stock. From the **Control** menu, move X & Y to the coordinates where the bowl will be milled.
 ![](https://github.com/carlosgs/grblForCyclone/blob/pictures/bCNC/HelloWorld/bCNC_6a_position.jpg)  
 
-Once positioned, move Z down slowly until it barely touches the top surface of the material stock. **Then press X=0, Y=0, Z=0**, this will position the bowl 3D gcode right under the tool tip:
+Once positioned, move Z down slowly (using small increments with the buttons in the 
+"control" tab) until it barely touches the top surface of the material stock. **Then press X=0, Y=0, Z=0**, this will position the bowl 3D gcode right under the tool tip:
 ![](https://github.com/carlosgs/grblForCyclone/blob/pictures/bCNC/HelloWorld/bCNC_6b_position.png)  
 
 Once ready, **lift the tool to a safe height** using the "Z up" button and click **scan**:  

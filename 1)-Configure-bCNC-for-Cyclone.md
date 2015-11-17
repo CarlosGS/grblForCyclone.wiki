@@ -1,4 +1,4 @@
-[**bCNC**](https://github.com/vlachoudis/bCNC) is the graphical interface that will control the CNC machine. If you use Cyclone PCB Factory, [**make sure GRBL is installed first**](https://github.com/carlosgs/grblForCyclone#how-to-flash-the-grbl-firmware) (**Marlin firmware does not work with bCNC**).  
+[**bCNC**](https://github.com/vlachoudis/bCNC) is the graphical interface that will control the CNC machine. It is fully open-source and maintained by Vasilis Vlachoudis and has plenty of contributors. If you use Cyclone PCB Factory, [**make sure GRBL is installed first**](https://github.com/carlosgs/grblForCyclone#how-to-flash-the-grbl-firmware) (**Marlin firmware does not work with bCNC**).  
 
 In first place, [**download and install bCNC**](https://github.com/vlachoudis/bCNC/wiki/OS).  
 

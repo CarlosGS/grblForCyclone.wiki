@@ -3,15 +3,9 @@ Welcome! Check the following links for information regarding the use of GRBL fir
 1. [Configure bCNC for Cyclone](1\)-Configure-bCNC-for-Cyclone)
 1. [Hello World! Mill a bowl with bCNC](2\)-Hello-World!-Mill-a-bowl-with-bCNC)
 1. [Software for Gcode generation](3\)-Software-for-Gcode-generation)
+1. [Tutorial: simple clamps](https://github.com/vlachoudis/bCNC/wiki/Simple-Clamps)
 
 You will need to have [**installed GRBL firmware**](https://github.com/carlosgs/grblForCyclone#how-to-flash-the-grbl-firmware) (**Marlin does not work with bCNC**).  
-
-
-Contributors
---
-Tutorials made by:  
-* Carlos Garcia Saura
-* *Add your name here if you contribute to the wiki*
 
 License: **Attribution - Share Alike - Creative Commons (<http://creativecommons.org/licenses/by-sa/4.0/>)**  
 

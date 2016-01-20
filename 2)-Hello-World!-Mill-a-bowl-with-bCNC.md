@@ -75,8 +75,12 @@ The result will be a bowl of much better resolution:
 ![](https://github.com/carlosgs/grblForCyclone/blob/pictures/bCNC/HelloWorld/bCNC_9b_refined.jpg)  
 
 Congratulations!!! :-)  
-You can now explore the rest of functionalities in bCNC: load [your own gcodes](https://github.com/carlosgs/grblForCyclone/wiki/3%29-Software-for-Gcode-generation), edit them using the editor, etc.
+You can now explore the rest of functionalities in bCNC:
+- Generate gcodes. [Tutorial: simple clamps](https://github.com/vlachoudis/bCNC/wiki/Simple-Clamps)
+- [edit gcode and DXF](https://github.com/vlachoudis/bCNC/wiki/Editor)
+- [load existing gcodes](https://github.com/carlosgs/grblForCyclone/wiki/3%29-Software-for-Gcode-generation)
 
+bCNC is developed and maintained by Vasilis Vlachoudis and other members of the community. Contributions are welcome: <https://github.com/vlachoudis/bCNC>
 
 License & disclaimer  
 --

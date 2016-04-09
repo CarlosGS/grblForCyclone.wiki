@@ -1,5 +1,7 @@
 [**bCNC**](https://github.com/vlachoudis/bCNC) is the graphical interface that will control the CNC machine. It is fully **open-source** and maintained by **Vasilis Vlachoudis** at CERN, and has plenty of contributors. If you use Cyclone PCB Factory, [**make sure GRBL is installed first**](https://github.com/carlosgs/grblForCyclone#how-to-flash-the-grbl-firmware) (**Marlin firmware does not work with bCNC**).  
 
+**NOTE:** A common problem is to forget erasing the EEPROM memory before flashing the GRBL firmware. This will reset the calibration values to zero, avoiding further issues (thanks to @cyryllo, Jungle and other people in the [mail list](https://groups.google.com/forum/#!forum/cyclone-pcb-factory) for submitting this issue)  
+
 In first place, [**download and install bCNC**](https://github.com/vlachoudis/bCNC/wiki/OS).  
 
 Start bCNC and go to **Tools->Machine**. Update the values with the **parameters for Cyclone**:
